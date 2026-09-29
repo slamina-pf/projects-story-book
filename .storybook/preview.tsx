@@ -33,7 +33,9 @@ const preview: Preview = {
     (Story, context) => (
       <ThemeProvider>
         <GlobalThemeSync theme={context.globals.theme}>
-          <Story />
+          <div className="min-h-screen bg-white p-6 transition-colors dark:bg-gray-900">
+            <Story />
+          </div>
         </GlobalThemeSync>
       </ThemeProvider>
     )
