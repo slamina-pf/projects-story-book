@@ -20,6 +20,26 @@ export const Secondary: Story = {
   args: { variant: 'secondary', label: 'Button' },
 };
 
+export const Success: Story = {
+  args: { variant: 'success', label: 'Button' },
+};
+
+export const Danger: Story = {
+  args: { variant: 'danger', label: 'Button' },
+};
+
+export const Warning: Story = {
+  args: { variant: 'warning', label: 'Button' },
+};
+
+export const Info: Story = {
+  args: { variant: 'info', label: 'Button' },
+};
+
+export const Medium: Story = {
+  args: { size: 'medium', label: 'Button' },
+};
+
 export const Large: Story = {
   args: { size: 'large', label: 'Button' },
 };
