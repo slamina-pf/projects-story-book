@@ -6,7 +6,16 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 10
+    ignore:
+      # TypeScript 7 (native compiler) has no JavaScript API yet, which vite-plugin-dts needs to
+      # generate the .d.ts files. Stay on 6.x until the tooling supports 7.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
+      # react and react-dom must always have the exact same version, so they update together.
+      # Listed first: a package goes to the first group that matches (before `types` below).
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom']
       storybook:
         patterns: ['storybook', '@storybook/*', '@chromatic-com/*']
       testing:
@@ -17,7 +26,7 @@ updates:
         patterns: ['vite', '@vitejs/*', 'vite-plugin-dts', 'typescript', 'oxlint']
       types:
         patterns: ['@types/*']
-    # @floating-ui/react (the runtime dependency) and react/react-dom get their own PRs.
+    # @floating-ui/react (the runtime dependency) gets its own PRs.
 
   - package-ecosystem: github-actions
     directory: /
