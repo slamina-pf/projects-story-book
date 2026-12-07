@@ -1,0 +1,270 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+import { BreakpointIndicator } from '../components/layout/BreakpointIndicator';
+
+<Meta title="Layout/Grid" />
+
+# Grid system
+
+A mobile-first, **12-column** grid with **six responsive tiers** and a **1.5rem gutter**: the same system as [Bootstrap 6](https://getbootstrap.com/docs/6.0/layout/grid/) (v6.0.0-alpha.2), **written with Tailwind's CSS grid utilities**. There are no Bootstrap classes (`.row`, `.col-4`) and no custom grid CSS.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="container">
+  <div class="row">
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+    <div class="col">Column</div>
+  </div>
+</div>`}
+    html={`<div class="container">
+  <div class="grid grid-flow-col auto-cols-fr gap-6">
+    <div>Column</div>
+    <div>Column</div>
+    <div>Column</div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## How it works
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| Flexbox row: `.row` (`display: flex; flex-wrap: wrap; gap: 1.5rem`) | CSS grid: `grid grid-cols-12 gap-6` |
+| Column width: `.col-4` = `(row width + gap) × 4/12 − gap` | `col-span-4`: spans 4 of 12 tracks, which gives the **same width** |
+| Responsive: `.md:col-6` | `md:col-span-6` |
+| Gutters with native `gap` (no negative margins) | `gap-*`, `gap-x-*`, `gap-y-*` (see [Gutters](?path=/docs/layout-gutters--docs)) |
+| Containers: `.container` | `container` (see [Containers](?path=/docs/layout-containers--docs)) |
+
+Bootstrap 6 already sizes columns from the row width *plus the gap*. That's exactly how CSS grid tracks work, so a Tailwind `col-span-n` column is the same width as a Bootstrap `.col-n`. (The tests in `src/tokens/layout.test.tsx` check this.)
+
+**Remember:** Tailwind's `col-4` is *not* Bootstrap's `.col-4`. In Tailwind it means `grid-column: 4` (place in column 4). The Bootstrap width is always `col-span-4`.
+
+## Grid options
+
+| | xs (&lt; 576px) | sm (≥ 576px) | md (≥ 768px) | lg (≥ 1024px) | xl (≥ 1280px) | 2xl (≥ 1536px) |
+|---|---|---|---|---|---|---|
+| `container` max-width | none (auto) | 540px | 720px | 960px | 1200px | 1440px |
+| Span prefix | `col-span-` | `sm:col-span-` | `md:col-span-` | `lg:col-span-` | `xl:col-span-` | `2xl:col-span-` |
+| Columns | 12 (`grid-cols-12`) | | | | | |
+| Gutter | 1.5rem (`gap-6`) | | | | | |
+| Custom gutters, nesting, ordering | yes | | | | | |
+
+<Unstyled>
+  <BreakpointIndicator />
+</Unstyled>
+
+## Auto-layout columns
+
+### Equal-width
+
+Bootstrap's `.col` shares the row equally. In Tailwind, make the grid flow into equal columns: `grid grid-flow-col auto-cols-fr`. To wrap onto a new line, start a new grid.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="col">1 of 2</div>
+  <div class="col">2 of 2</div>
+</div>
+<div class="row">
+  <div class="col">1 of 3</div>
+  <div class="col">2 of 3</div>
+  <div class="col">3 of 3</div>
+</div>`}
+    html={`<div class="grid grid-flow-col auto-cols-fr gap-6">
+  <div>1 of 2</div>
+  <div>2 of 2</div>
+</div>
+<div class="mt-6 grid grid-flow-col auto-cols-fr gap-6">
+  <div>1 of 3</div>
+  <div>2 of 3</div>
+  <div>3 of 3</div>
+</div>`}
+  />
+</Unstyled>
+
+### Setting one column width
+
+Give one column a span and let the others share the rest. On a 12-column grid, the remaining columns split the rest explicitly.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="col">1 of 3</div>
+  <div class="col-6">2 of 3 (wider)</div>
+  <div class="col">3 of 3</div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-3">1 of 3</div>
+  <div class="col-span-6">2 of 3 (wider)</div>
+  <div class="col-span-3">3 of 3</div>
+</div>`}
+  />
+</Unstyled>
+
+### Variable width content
+
+Bootstrap's `.col-auto` sizes a column to its content. In Tailwind, describe the tracks directly: `auto` for content-sized, `1fr` for the rest.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="col">1 of 3</div>
+  <div class="col-auto">Variable width content</div>
+  <div class="col">3 of 3</div>
+</div>`}
+    html={`<div class="grid grid-cols-[1fr_auto_1fr] gap-6">
+  <div>1 of 3</div>
+  <div>Variable width content</div>
+  <div>3 of 3</div>
+</div>`}
+  />
+</Unstyled>
+
+## Responsive classes
+
+### All breakpoints
+
+Unprefixed spans apply at every width.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="col-8">col-8</div>
+  <div class="col-4">col-4</div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-8">col-span-8</div>
+  <div class="col-span-4">col-span-4</div>
+</div>`}
+  />
+</Unstyled>
+
+### Stacked to horizontal
+
+Columns are full width (stacked) on small screens and become horizontal from `sm` up.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="sm:col-8">sm:col-8</div>
+  <div class="sm:col-4">sm:col-4</div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-12 sm:col-span-8">sm:col-span-8</div>
+  <div class="col-span-12 sm:col-span-4">sm:col-span-4</div>
+</div>`}
+  />
+</Unstyled>
+
+In Bootstrap a column with no width is full width. In a 12-column CSS grid, write the stacked state explicitly with `col-span-12`.
+
+### Mix and match
+
+Combine prefixes so columns change at several breakpoints.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="md:col-8">.md:col-8</div>
+  <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+</div>
+<div class="row">
+  <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+  <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+  <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-12 md:col-span-8">md:col-span-8</div>
+  <div class="col-span-6 md:col-span-4">col-span-6 md:col-span-4</div>
+</div>
+<div class="mt-6 grid grid-cols-12 gap-6">
+  <div class="col-span-6 md:col-span-4">col-span-6 md:col-span-4</div>
+  <div class="col-span-6 md:col-span-4">col-span-6 md:col-span-4</div>
+  <div class="col-span-6 md:col-span-4">col-span-6 md:col-span-4</div>
+</div>`}
+  />
+</Unstyled>
+
+### Row columns
+
+Bootstrap's `.row-cols-*` sets how many columns appear per row. In Tailwind that's simply the number of grid columns: `grid-cols-*`. Bootstrap's maximum is 6 (`$grid-row-columns`), but Tailwind lets you go up to 12.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row row-cols-1 sm:row-cols-2 md:row-cols-4">
+  <div class="col">Column</div>
+  <div class="col">Column</div>
+  <div class="col">Column</div>
+  <div class="col">Column</div>
+</div>`}
+    html={`<div class="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4">
+  <div>Column</div>
+  <div>Column</div>
+  <div>Column</div>
+  <div>Column</div>
+</div>`}
+  />
+</Unstyled>
+
+`.row-cols-auto` gives the columns their natural width. Use a wrapping flex row for that: `flex flex-wrap gap-6`.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row row-cols-auto">
+  <div class="col">Column</div>
+  <div class="col">Wider column</div>
+  <div class="col">Col</div>
+</div>`}
+    html={`<div class="flex flex-wrap gap-6">
+  <div>Column</div>
+  <div>Wider column</div>
+  <div>Col</div>
+</div>`}
+  />
+</Unstyled>
+
+## Nesting
+
+Put a new grid inside a column. A nested grid has its own 12 columns.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row">
+  <div class="sm:col-3">Level 1: .sm:col-3</div>
+  <div class="sm:col-9">
+    <div class="row">
+      <div class="col-8 sm:col-6">Level 2: .col-8 .sm:col-6</div>
+      <div class="col-4 sm:col-6">Level 2: .col-4 .sm:col-6</div>
+    </div>
+  </div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-6">
+  <div class="col-span-12 sm:col-span-3">Level 1: sm:col-span-3</div>
+  <div class="col-span-12 sm:col-span-9">
+    <div class="grid grid-cols-12 gap-6">
+      <div class="col-span-8 sm:col-span-6">Level 2: col-span-8 sm:col-span-6</div>
+      <div class="col-span-4 sm:col-span-6">Level 2: col-span-4 sm:col-span-6</div>
+    </div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `.row` | `grid grid-cols-12 gap-6` |
+| `.col` (equal width) | `grid grid-flow-col auto-cols-fr gap-6` on the row |
+| `.col-{n}` | `col-span-{n}` |
+| `.{bp}:col-{n}` | `{bp}:col-span-{n}` (plus `col-span-12` for the stacked state) |
+| `.col-auto` | an `auto` track: `grid-cols-[1fr_auto_1fr]`, or `flex flex-wrap` |
+| `.row-cols-{n}` / `.{bp}:row-cols-{n}` | `grid-cols-{n}` / `{bp}:grid-cols-{n}` |
+| `.row-cols-auto` | `flex flex-wrap gap-6` |
+| Sass `$grid-columns: 12` | `grid-cols-12` (any `grid-cols-{n}` works) |
+| Sass `$grid-gutter-x: 1.5rem` | `gap-6` |
+| Sass `make-row()` / `make-col(4)` | `grid grid-cols-12 gap-6` / `col-span-4` |
+
+Columns, alignment, ordering and offsets: see [Columns](?path=/docs/layout-columns--docs). Gutters: see [Gutters](?path=/docs/layout-gutters--docs).

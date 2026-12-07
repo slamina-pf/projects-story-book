@@ -1,0 +1,64 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ContainerDemo } from '../components/layout/ContainerDemo';
+import { ContainerTable } from '../components/layout/LayoutTables';
+import { BreakpointIndicator } from '../components/layout/BreakpointIndicator';
+
+<Meta title="Layout/Containers" />
+
+# Containers
+
+Containers center and horizontally pad your content. They're the outermost layout element and hold the [grid](?path=/docs/layout-grid--docs). Values come from [Bootstrap 6](https://getbootstrap.com/docs/6.0/layout/containers/) (v6.0.0-alpha.2), **transformed to Tailwind**: Tailwind's own `container` utility is extended to behave like Bootstrap's.
+
+## How they work
+
+There are three kinds of container, just like in Bootstrap:
+
+| Bootstrap 6 | Tailwind | Behavior |
+|---|---|---|
+| `.container` | `container` | `max-width` at each breakpoint, centered, padded |
+| `.{breakpoint}:container` | `w-full px-3 {breakpoint}:container` | `width: 100%` until the breakpoint, then like `container` |
+| `.container-fluid` | `w-full px-3` | `width: 100%` at all breakpoints |
+
+Tailwind's built-in `container` caps the width at the breakpoint itself (576px at `sm`). Ours uses **Bootstrap's max-widths** (540px at `sm`), plus `margin-inline: auto` and `padding-inline: 0.75rem`, so `container` alone gives you Bootstrap's `.container`.
+
+<Unstyled>
+  <BreakpointIndicator />
+</Unstyled>
+
+## Default container
+
+<Unstyled>
+  <ContainerDemo className="container" bootstrap=".container" />
+</Unstyled>
+
+## Responsive containers
+
+`w-full px-3 md:container` is 100% wide (and padded) until `md`, then follows the container widths. In Bootstrap 6 this is `.md:container`.
+
+<Unstyled>
+  <ContainerDemo className="w-full px-3 sm:container" bootstrap=".sm:container" />
+  <ContainerDemo className="w-full px-3 md:container" bootstrap=".md:container" />
+  <ContainerDemo className="w-full px-3 lg:container" bootstrap=".lg:container" />
+  <ContainerDemo className="w-full px-3 xl:container" bootstrap=".xl:container" />
+  <ContainerDemo className="w-full px-3 2xl:container" bootstrap=".2xl:container" />
+</Unstyled>
+
+## Fluid containers
+
+<Unstyled>
+  <ContainerDemo className="w-full px-3" bootstrap=".container-fluid" />
+</Unstyled>
+
+## Max-widths
+
+<Unstyled>
+  <ContainerTable />
+</Unstyled>
+
+> The widths above are measured in the Storybook canvas, which is narrower than your browser window. Resize the window to watch them change.
+
+## Customizing
+
+The max-widths and padding live in `src/tokens/layout.ts` (`containerMaxWidths`, `containerPaddingX`), and `npm run tokens:layout` regenerates the `@utility container` rule in `src/styles/layout.css`. Bootstrap's `make-container()` mixin becomes the `container` class, or these Tailwind utilities on any element: `w-full mx-auto px-3`.
+
+> **Padding:** Bootstrap 6's docs don't state `$container-padding-x`. We use 0.75rem (half the 1.5rem gutter), as Bootstrap 5 did.

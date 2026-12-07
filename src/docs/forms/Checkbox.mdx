@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/Checkbox/Checkbox.stories';
+
+<Meta title="Forms/Checkbox" />
+
+# Checkbox
+
+Bootstrap 6's `.checkbox` as the `Checkbox` component: the control, its label and an optional description in Bootstrap's two-column layout, wired together for screen readers.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Checked} />
+
+## Indeterminate
+
+The "some selected" state, shown as a dash and announced as "mixed". It's a DOM property in HTML (not an attribute), and the component sets it for you:
+
+<Canvas of={Stories.Indeterminate} />
+
+## Description
+
+<Canvas of={Stories.WithDescription} />
+
+## Theme colors
+
+<Canvas of={Stories.Success} />
+
+<Canvas of={Stories.Danger} />
+
+<Canvas of={Stories.Warning} />
+
+## Disabled
+
+The label is dimmed automatically.
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.DisabledChecked} />
+
+## Sizes
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<input type="checkbox" class="check">` + `<label>` | `<Checkbox label="…" />` |
+| `.indeterminate = true` (JS) | `indeterminate` |
+| `.form-field-content` + description | `description` |
+| `.theme-success` on `.check` | `variant="success"` |
+| `.check-sm` / `.check-lg` | `size="small"` / `"large"` (box 16/20/24px, label sized too) |
+| `.form-field-card` | `card` |
+| check mark: CSS mask (`--check-icon-checked`, `--check-icon-indeterminate`) | same technique, mark in the theme's contrast color |
+| box: 1.25rem, radius 33%, checked fill = theme base | `size-5 rounded-[33%] checked:bg-primary` |

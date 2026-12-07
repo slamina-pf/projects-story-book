@@ -27,3 +27,5 @@ export const Large: Story = {
 export const CustomLabel: Story = {
   args: { label: 'Dismiss notification' },
 };
+
+export const Disabled: Story = { args: { disabled: true } };

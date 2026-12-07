@@ -1,0 +1,123 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as TableStories from '../../components/Table/Table.stories';
+
+<Meta title="Content/Tables" />
+
+# Tables
+
+Every table feature from [Bootstrap 6](https://getbootstrap.com/docs/6.0/content/tables/) (v6.0.0-alpha.2) is in the [`Table`](?path=/docs/components-table--docs) component, styled with Tailwind. Bootstrap's table classes become **props** on `Table`. Options for a single row or cell become **data attributes**, because the rows are your own markup.
+
+```tsx
+<Table striped hover variant="primary" caption="Products in stock">
+  <thead>…</thead>
+  <tbody>
+    <tr data-active>…</tr>
+    <tr data-variant="danger">…</tr>
+  </tbody>
+</Table>
+```
+
+## Overview
+
+Tables are opt-in: a plain `<table>` gets only Tailwind's Preflight (and `prose` styles inside `prose`). Use `Table` for the Bootstrap look: `.5rem` cell padding, a bottom border per row, header cells aligned to the bottom, body cells to the top.
+
+<Canvas of={TableStories.Default} />
+
+## Variants
+
+Theme colors for the whole table (`variant`), or for single rows and cells (`data-variant`). They follow dark mode automatically.
+
+<Canvas of={TableStories.Primary} />
+
+<Canvas of={TableStories.RowAndCellVariants} />
+
+## Accented tables
+
+<Canvas of={TableStories.Striped} />
+
+<Canvas of={TableStories.StripedColumns} />
+
+<Canvas of={TableStories.Hover} />
+
+<Canvas of={TableStories.Active} />
+
+### How the variants and accented tables work
+
+As in Bootstrap, each cell paints two layers, so variants, stripes, hover and active states combine:
+
+1. **background-color**: the theme's `bg-subtle` color (`data-variant` / `variant`), or the page background.
+2. **an inset box-shadow** on top: the tint for the cell's state. Tints mix the text color into transparency: stripes **5%**, hover **7.5%**, active **10%** (Bootstrap's `--table-*-bg-factor`). It's the same idea as Tailwind's `bg-foreground/5`.
+
+Row and cell states take priority over stripes, and nested tables reset their states so they don't inherit the parent's stripes.
+
+## Table borders
+
+<Canvas of={TableStories.Bordered} />
+
+<Canvas of={TableStories.Borderless} />
+
+## Card-like tables
+
+`card` wraps the table in a rounded frame with a translucent border (`rounded-xl border-foreground/15`). The frame clips the cell backgrounds and drops the last row's bottom border so it doesn't double up.
+
+<Canvas of={TableStories.Card} />
+
+## Small tables
+
+<Canvas of={TableStories.Small} />
+
+## Table group dividers
+
+Put `data-divider` on a `<thead>`, `<tbody>` or `<tfoot>` for a thicker (2px) separator in the text color above it.
+
+<Canvas of={TableStories.GroupDivider} />
+
+## Vertical alignment
+
+Header cells sit at the bottom, and body cells at the top by default. Change the body alignment with `align`. For one row or cell, use Tailwind's `align-middle` / `align-bottom` on it.
+
+<Canvas of={TableStories.AlignMiddle} />
+
+## Captions
+
+A caption describes the table, and screen readers announce it as the table's name. It sits below the table by default (Bootstrap's `caption-side: bottom`). Move it with `captionPosition="top"`.
+
+<Canvas of={TableStories.CaptionTop} />
+
+## Responsive tables
+
+`responsive` scrolls the table horizontally instead of overflowing its container: always (`true`) or only below a breakpoint (`"sm"` … `"2xl"`, which is Bootstrap's `.md:table-responsive`).
+
+<Canvas of={TableStories.Responsive} />
+
+## Stacked tables
+
+`stacked` turns rows into blocks when the **table's container** is narrow. It uses a container query, like Bootstrap 6, so it reacts to the space the table actually has, not the window. Each cell's `data-cell` attribute becomes its label, and the first cell becomes the row's title. The header row is hidden visually but kept for screen readers.
+
+<Canvas of={TableStories.Stacked} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | `Table` |
+|---|---|
+| `<table class="table">` | `<Table>` |
+| `.theme-primary` … on the table | `variant="primary"` |
+| `.theme-*` on a row / cell | `data-variant="danger"` on the `<tr>` / `<td>` |
+| `.table-striped` | `striped` |
+| `.table-striped-columns` | `stripedColumns` |
+| `.table-hover` | `hover` |
+| `.table-active` on a row / cell | `data-active` on the `<tr>` / `<td>` |
+| `.table-bordered` / `.table-borderless` | `bordered` / `borderless` |
+| `.table-sm` | `size="small"` |
+| `.table-group-divider` | `data-divider` on `<thead>` / `<tbody>` / `<tfoot>` |
+| `.align-middle` / `.align-bottom` on the table | `align="middle"` / `align="bottom"` |
+| `.caption-top` | `captionPosition="top"` |
+| `<div class="table-card">` | `card` |
+| `<div class="table-responsive">` / `.md:table-responsive` | `responsive` / `responsive="md"` |
+| `.table-stacked` / `.md:table-stacked` (+ `data-cell`) | `stacked` / `stacked="md"` (+ `data-cell`) |
+| `--table-cell-padding-y/x: .5rem` | `.5rem` (`size="small"`: `.25rem`) |
+| `--table-striped/hover/active-bg-factor`: 5% / 7.5% / 10% | same |
+
+**Differences:**
+- Variant text uses the theme's `fg-emphasis` instead of `fg`. On a tinted `bg-subtle` background, Bootstrap's `fg` (for example, warning's yellow-700) falls below WCAG AA contrast.
+- Like the other components, `Table` has no outer margin. Bootstrap adds `margin-bottom: 1rem`, but here the parent decides spacing (`gap-*`, `space-y-*`, or `prose`).

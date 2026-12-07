@@ -1,0 +1,137 @@
+/*
+ * Reboot: Bootstrap 6 (v6.0.0-alpha.2) scss/content/_reboot.scss, transformed to Tailwind.
+ *
+ * Tailwind's Preflight stays the global reset. This file only adds the Reboot rules that are safe
+ * on every element and don't fight Preflight or the components (body typography and colors,
+ * inline elements, form niceties). Element *spacing and sizing* (h1–h6 sizes, p/ul/ol margins,
+ * list bullets, link colors, blockquote, tables…) is opt-in with the `prose` utility (prose.css).
+ *
+ * Rules Preflight already covers identically are not repeated: box-sizing, b/strong (bolder),
+ * sub/sup, summary display, progress, [hidden], fieldset/legend resets, img/svg vertical-align.
+ */
+
+@layer base {
+  :root,
+  :host {
+    accent-color: var(--color-primary);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    font-weight: 400;
+    line-height: var(--text-md--line-height);
+    color: var(--color-foreground);
+    background-color: var(--color-background);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  iframe {
+    color-scheme: light dark;
+    border: 0;
+  }
+
+  hr {
+    border-color: var(--color-border);
+  }
+
+  abbr[title] {
+    text-decoration: underline dotted;
+    text-decoration-skip-ink: none;
+    cursor: help;
+  }
+
+  address {
+    font-style: normal;
+    line-height: inherit;
+  }
+
+  /* Bootstrap: 87.5% (Preflight: 80%) */
+  small {
+    font-size: 87.5%;
+  }
+
+  mark {
+    padding: 0.1875em;
+    color: var(--color-foreground);
+    background-color: var(--color-mark);
+  }
+
+  /* Bootstrap: monospace text is .875em (Preflight: 1em) */
+  pre,
+  code,
+  kbd,
+  samp {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+
+  code {
+    color: var(--color-fg-2);
+    overflow-wrap: break-word;
+  }
+
+  a > code {
+    color: inherit;
+  }
+
+  pre {
+    display: block;
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  pre code {
+    font-size: inherit;
+    color: inherit;
+    word-break: normal;
+  }
+
+  kbd {
+    padding: 0.125rem 0.25rem;
+    font-size: 0.75em;
+    color: var(--color-background);
+    background-color: var(--color-fg-2);
+    border-radius: 0.25rem;
+  }
+
+  kbd kbd {
+    padding: 0;
+    font-size: 1em;
+  }
+
+  table {
+    caption-side: bottom;
+  }
+
+  th {
+    text-align: inherit;
+    text-align: -webkit-match-parent;
+  }
+
+  label,
+  output {
+    display: inline-block;
+  }
+
+  /* Preflight sets `cursor: default` on buttons; Bootstrap uses a pointer */
+  button:not(:disabled),
+  [type='button']:not(:disabled),
+  [type='reset']:not(:disabled),
+  [type='submit']:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  button:focus:not(:focus-visible) {
+    outline: 0;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+}

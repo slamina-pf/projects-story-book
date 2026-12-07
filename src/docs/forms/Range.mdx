@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/Range/Range.stories';
+
+<Meta title="Forms/Range" />
+
+# Range
+
+**New in Bootstrap 6** (as a plugin). A native range input with Bootstrap's look: a `.5rem` pill track that **fills up to the thumb** in the theme color, and a `1rem` thumb. Bootstrap's JavaScript keeps a `--bs-range-fill` variable (0–1) in sync with the value. Here `Range` does that with React state, and the fill, value bubble and ticks are all derived from it.
+
+<Canvas of={Stories.Default} />
+
+## Theme colors and disabled
+
+<Canvas of={Stories.Success} />
+
+<Canvas of={Stories.Disabled} />
+
+## Min, max and steps
+
+<Canvas of={Stories.MinMaxStep} />
+
+## Value bubble
+
+Bootstrap's `data-bs-bubble`. `formatValue` formats the bubble *and* what screen readers announce (`aria-valuetext`):
+
+<Canvas of={Stories.ValueBubble} />
+
+## Tick marks
+
+Bootstrap draws ticks from a linked `<datalist>`. Here `ticks` renders both the datalist and the marks, with optional labels:
+
+<Canvas of={Stories.Ticks} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="form-range"><input type="range" class="form-range-input">` + JS | `<Range />` |
+| `--bs-range-fill` (set by the plugin) | computed from the value |
+| `.theme-*` | `variant` |
+| `data-bs-bubble`, formatter option | `showValue`, `formatValue` |
+| `list` + `<datalist>` ticks | `ticks` |
+| `changed.bs.range` event | `onChange(value, event)` |
+| track `.5rem` pill `bg-3`; thumb `1rem` circle | `h-2 rounded-full bg-surface-3`; `size-4 rounded-full` |
+| disabled fill `color-mix(bg-4, fg-3)` | `fg-4` (a palette color) |

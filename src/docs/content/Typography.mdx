@@ -1,0 +1,187 @@
+import { Meta, Unstyled, Canvas } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+import { FontSizeTable, HeadingTable } from '../components/content/TypographyTables';
+import * as BlockquoteStories from '../../components/Blockquote/Blockquote.stories';
+
+<Meta title="Content/Typography" />
+
+# Typography
+
+Fonts, sizes, headings, inline text, blockquotes and lists from [Bootstrap 6](https://getbootstrap.com/docs/6.0/content/typography/) (v6.0.0-alpha.2), **transformed to Tailwind**: Bootstrap's fonts and type scale are Tailwind's `--font-*` and `--text-*` theme variables, so you use them as `font-sans`, `font-mono` and `text-xs` … `text-6xl`.
+
+## Global settings
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| Native font stack, `--body-font-family` | `--font-sans` (`font-sans`), also the page font |
+| `--font-mono` | `--font-mono` (`font-mono`), used by `code`, `kbd`, `pre`, `samp` |
+| `--body-font-size: 1rem`, `--body-line-height: 1.5` | `text-md` (= `text-base`) on the body |
+| `--font-weight-light … bold` (300–700) | `font-light`, `font-normal`, `font-medium`, `font-semibold`, `font-bold`: same values |
+| Root font size: the browser's (16px) | same |
+
+## Headings
+
+Bootstrap sizes `<h1>`–`<h6>` (and `.h1`–`.h6`) from its type scale, in weight 500 with a 1.2 line height and `.375rem` below. Here, plain headings are unstyled outside [`prose`](?path=/docs/content-prose--docs) (Tailwind's Preflight), so use the class recipe. It works on any element, like Bootstrap's `.h1` classes.
+
+<Unstyled>
+  <HeadingTable />
+</Unstyled>
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<h3>Fancy display heading <small class="text-body-secondary">With faded secondary text</small></h3>
+<p class="h1">h1. Bootstrap heading</p>`}
+    html={`<h3 class="mb-1.5 text-xl leading-heading font-medium">Fancy display heading <small class="text-fg-3">With faded secondary text</small></h3>
+<p class="mb-1.5 text-3xl leading-heading font-medium">h1. Bootstrap heading</p>`}
+  />
+</Unstyled>
+
+> Bootstrap 6 dropped `.display-1`…`.display-6` and `.lead`. For large text, use the top of the scale (`text-4xl`…`text-6xl`). For a lead paragraph, use `text-lg`.
+
+## Global font sizes
+
+Bootstrap's `$font-sizes` **replace Tailwind's text scale**. Sizes from `lg` up are **responsive**: they grow with the viewport between a minimum and a maximum (`clamp()`), so headings scale on small screens without extra classes. Each size has its own line height. Override it with `leading-*` (for example `text-3xl/tight`).
+
+<Unstyled>
+  <FontSizeTable />
+</Unstyled>
+
+Tailwind's `text-base` is kept as an alias of `text-md`. Tailwind's `text-7xl` … `text-9xl` no longer exist, because Bootstrap stops at `6xl`.
+
+## Inline text elements
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<p>You can use the mark tag to <mark>highlight</mark> text.</p>
+<p><del>This line of text is meant to be treated as deleted text.</del></p>
+<p><s>This line of text is meant to be treated as no longer accurate.</s></p>
+<p><ins>This line of text is meant to be treated as an addition to the document.</ins></p>
+<p><u>This line of text will render as underlined.</u></p>
+<p><small>This line of text is meant to be treated as fine print.</small></p>
+<p><strong>This line rendered as bold text.</strong></p>
+<p><em>This line rendered as italicized text.</em></p>`}
+    html={`<p>You can use the mark tag to <mark>highlight</mark> text.</p>
+<p><del>This line of text is meant to be treated as deleted text.</del></p>
+<p><s>This line of text is meant to be treated as no longer accurate.</s></p>
+<p><ins>This line of text is meant to be treated as an addition to the document.</ins></p>
+<p><u>This line of text will render as underlined.</u></p>
+<p><small>This line of text is meant to be treated as fine print.</small></p>
+<p><strong>This line rendered as bold text.</strong></p>
+<p><em>This line rendered as italicized text.</em></p>`}
+  />
+</Unstyled>
+
+Bootstrap's classes that apply these styles to other elements become Tailwind utilities:
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `.mark` | `bg-mark p-[.1875em] text-foreground` |
+| `.small` | `text-[87.5%]` |
+| `.text-decoration-underline` | `underline` |
+| `.text-decoration-line-through` | `line-through` |
+
+Bootstrap's [text utilities](https://getbootstrap.com/docs/6.0/utilities/text/) are Tailwind's: `font-*`, `text-*`, `italic`, `font-bold`, `leading-*`, `text-start/center/end`, `uppercase`, `underline`, `text-wrap`, `align-*`.
+
+## Abbreviations
+
+`<abbr title="…">` gets a dotted underline and a help cursor everywhere. Bootstrap's `.initialism` (slightly smaller and uppercase) is `text-xs uppercase`.
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<p><abbr title="attribute">attr</abbr></p>
+<p><abbr title="HyperText Markup Language" class="initialism">HTML</abbr></p>`}
+    html={`<p><abbr title="attribute">attr</abbr></p>
+<p><abbr title="HyperText Markup Language" class="text-xs uppercase">HTML</abbr></p>`}
+  />
+</Unstyled>
+
+## Blockquotes
+
+Bootstrap's `.blockquote` (a `<figure>` with a `<blockquote>` and a `.blockquote-footer` caption) is the [`Blockquote`](?path=/docs/components-blockquote--docs) component:
+
+<Canvas of={BlockquoteStories.WithSource} />
+
+| Bootstrap 6 | `Blockquote` |
+|---|---|
+| `<figure class="blockquote"><blockquote>…</blockquote>` | `<Blockquote>…</Blockquote>` |
+| `<figcaption class="blockquote-footer">Someone famous in <cite title="Source Title">Source Title</cite>` | `footer="Someone famous" cite="Source Title"` |
+| `text-center` / `align-items-end` on the figure | `align="center"` / `align="end"` |
+| inline-start border `.25rem`, padding `1rem`, gap `.5rem`, font-size `md`; footer `sm` in `fg-3` with "— " | `border-s-4 border-border ps-4 gap-2 text-md`; footer `text-sm text-fg-3` |
+
+<Canvas of={BlockquoteStories.Centered} />
+
+## Lists
+
+### Unstyled
+
+Bootstrap's `.list-unstyled` removes the bullets and indentation. Tailwind's Preflight already does that for every list, so outside `prose` a plain `<ul>` *is* unstyled. Nested lists stay unstyled too. Add bullets back with `list-disc ps-6`.
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<ul class="list-unstyled">
+<li>This is a list.</li>
+<li>It appears completely unstyled.</li>
+</ul>`}
+    html={`<ul>
+<li>This is a list.</li>
+<li>It appears completely unstyled.</li>
+</ul>
+<ul class="mt-4 list-disc ps-6">
+<li>With bullets: list-disc ps-6</li>
+</ul>`}
+  />
+</Unstyled>
+
+### Inline
+
+Bootstrap's `.list-inline` + `.list-inline-item` (`margin-inline-end: .5rem`) becomes a wrapping flex row with the same gap:
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<ul class="list-inline">
+<li class="list-inline-item">This is a list item.</li>
+<li class="list-inline-item">And another one.</li>
+<li class="list-inline-item">But they're displayed inline.</li>
+</ul>`}
+    html={`<ul class="flex flex-wrap gap-x-2">
+<li>This is a list item.</li>
+<li>And another one.</li>
+<li>But they're displayed inline.</li>
+</ul>`}
+  />
+</Unstyled>
+
+### Description list alignment
+
+Align terms and descriptions with the [grid](?path=/docs/layout-grid--docs). Truncate long terms with `truncate` (Bootstrap's `.text-truncate`).
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<dl class="row">
+<dt class="sm:col-3">Description lists</dt>
+<dd class="sm:col-9">A description list is perfect for defining terms.</dd>
+<dt class="sm:col-3 text-truncate">Truncated term is truncated</dt>
+<dd class="sm:col-9">This can be useful when space is tight.</dd>
+</dl>`}
+    html={`<dl class="grid grid-cols-12 gap-x-6 gap-y-1.5">
+<dt class="col-span-12 font-bold sm:col-span-3">Description lists</dt>
+<dd class="col-span-12 sm:col-span-9">A description list is perfect for defining terms.</dd>
+<dt class="col-span-12 truncate font-bold sm:col-span-3">Truncated term is truncated</dt>
+<dd class="col-span-12 sm:col-span-9">This can be useful when space is tight.</dd>
+</dl>`}
+  />
+</Unstyled>
+
+## Responsive font sizes
+
+Bootstrap 6 makes the larger sizes responsive with CSS `clamp()`. That's built into `text-lg` … `text-6xl` here, so there's nothing to enable. For example, `text-3xl` goes from 2rem on small screens to 2.5rem on wide ones.
+
+## Customizing
+
+Sizes, line heights and font stacks live in `src/tokens/typography.ts`. `npm run tokens:typography` regenerates `src/styles/typography.css`. The heading recipes (`headingClasses`) live in the same file.

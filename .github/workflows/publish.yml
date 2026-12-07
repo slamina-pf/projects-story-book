@@ -1,28 +1,51 @@
 name: Publish package
 
+# Push a version tag (npm version patch|minor|major && git push --follow-tags) to release:
+# the full CI runs first, then the package is published to GitHub Packages and a GitHub Release
+# with generated notes is created.
 on:
   push:
     tags:
       - 'v*'
 
 jobs:
-  publish:
-    runs-on: ubuntu-latest
+  checks:
+    uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
+
+  publish:
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
       packages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24
+          cache: npm
           registry-url: https://npm.pkg.github.com
 
       - run: npm ci
+
+      - name: Tag matches package.json version
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "$GITHUB_REF_NAME" != "$expected" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match package.json version ($expected). Use 'npm version' to create tags."
+            exit 1
+          fi
 
       - run: npm run build
 
       - run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create GitHub Release
+        run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}

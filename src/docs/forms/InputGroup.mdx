@@ -1,0 +1,48 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/InputGroup/InputGroup.stories';
+
+<Meta title="Forms/Input group" />
+
+# Input group
+
+Put text, buttons or selects on either side of a control so they read as one. The children join: inner corners are square, borders overlap, and the focused control is raised so its focus ring isn't hidden.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.BothSides} />
+
+## Buttons and selects
+
+<Canvas of={Stories.WithButton} />
+
+<Canvas of={Stories.WithSelect} />
+
+## Sizing
+
+`size` on the group sizes every control and addon in it:
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+## In a field
+
+```tsx
+<FormField label="Your vanity URL" description="Example help text goes outside the input group.">
+  <InputGroup>
+    <InputGroupText>https://example.com/users/</InputGroupText>
+    <Input />
+  </InputGroup>
+</FormField>
+```
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="input-group">` | `<InputGroup>` (`role="group"`) |
+| `<span class="input-group-text">` | `<InputGroupText>` (`bg-surface-2`, control metrics) |
+| `.btn` inside the group | `<InputGroupButton label variant />` (Button's colors, control metrics) |
+| `.input-group-sm` / `-lg` | `size="small"` / `"large"` |
+| joined corners and `-1px` overlap | `[&>*:not(:first-child)]:rounded-s-none -ms-px …` |
+| validation styles only with a single input | same |

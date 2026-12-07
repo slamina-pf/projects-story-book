@@ -1,28 +1,45 @@
+import type { ReactNode } from 'react';
+import { staticOutlineClasses, staticSolidClasses, staticSubtleClasses, type ThemeVariant } from '../variantStyles';
+
 export interface BadgeProps {
-  /** Visual style of the badge */
-  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info';
-  /** Badge label text */
-  label: string;
+  /** Badge content (a label or a count) */
+  label: ReactNode;
+  /** Theme color */
+  variant?: ThemeVariant;
+  /** Style: solid fill (default), subtle tint, or outline */
+  appearance?: 'solid' | 'subtle' | 'outline';
+  /** Fully rounded ends */
+  pill?: boolean;
+  /** Size: `medium` scales with the surrounding text, `large` is roomier */
+  size?: 'medium' | 'large';
+  /** Extra text for screen readers only, e.g. "unread messages" after a count */
+  srLabel?: string;
 }
 
-const variantClasses: Record<NonNullable<BadgeProps['variant']>, string> = {
-  primary: 'bg-blue-50 text-blue-800 border-blue-200 dark:bg-blue-950 dark:text-blue-200 dark:border-blue-800',
-  secondary: 'bg-gray-50 text-gray-800 border-gray-200 dark:bg-gray-800 dark:text-gray-100 dark:border-gray-700',
-  success: 'bg-green-50 text-green-800 border-green-200 dark:bg-green-950 dark:text-green-200 dark:border-green-800',
-  danger: 'bg-red-50 text-red-800 border-red-200 dark:bg-red-950 dark:text-red-200 dark:border-red-800',
-  warning: 'bg-amber-50 text-amber-900 border-amber-200 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-800',
-  info: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950 dark:text-sky-200 dark:border-sky-800'
+/*
+ * Bootstrap 6 .badge (scss/_badge.scss): inline-flex, gap .375em, padding .25em .625em, font-size
+ * .75em of the parent (at least 12px), semibold, line-height 1, min-height 1.375rem, radius .75rem.
+ * Solid by default; `.badge-subtle` and `.badge-outline` modifiers. `.badge-lg`: padding .5rem 1rem.
+ */
+const appearanceMap = { solid: staticSolidClasses, subtle: staticSubtleClasses, outline: staticOutlineClasses };
+
+const sizeClasses: Record<NonNullable<BadgeProps['size']>, string> = {
+  medium: 'px-[0.625em] py-[0.25em]',
+  large: 'px-4 py-2'
 };
 
-export const Badge = ({ variant = 'primary', label }: BadgeProps) => {
+export const Badge = ({ label, variant = 'primary', appearance = 'solid', pill = false, size = 'medium', srLabel }: BadgeProps) => {
   return (
     <span
       className={[
-        'inline-flex items-center rounded-full border px-2.5 py-0.5 font-sans text-xs font-semibold leading-none',
-        variantClasses[variant]
+        'inline-flex min-h-[1.375rem] items-center justify-center gap-[0.375em] border font-sans text-[max(12px,0.75em)] leading-none font-semibold whitespace-nowrap',
+        pill ? 'rounded-full' : 'rounded-xl',
+        sizeClasses[size],
+        appearanceMap[appearance][variant]
       ].join(' ')}
     >
       {label}
+      {srLabel && <span className="sr-only">{` ${srLabel}`}</span>}
     </span>
   );
 };

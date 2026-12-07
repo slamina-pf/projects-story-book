@@ -1,0 +1,30 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/Input/Input.stories';
+
+<Meta title="Forms/Form adorn" />
+
+# Form adorn
+
+**New in Bootstrap 6.** Icons or text *inside* the control frame (a search icon, a unit, a currency). Bootstrap builds it from a `.form-control.form-adorn` label wrapping a frameless `.form-ghost` input. Here it's two props on `Input`, `startAdornment` and `endAdornment`, which render that same structure, so a click anywhere on the frame focuses the input.
+
+<Canvas of={Stories.Search} />
+
+<Canvas of={Stories.WithUnit} />
+
+```tsx
+<Input type="search" aria-label="Search" placeholder="Search…" startAdornment={<SearchIcon aria-hidden />} />
+<Input type="number" aria-label="Weight" endAdornment="kg" />
+```
+
+Adornments are decorative. Make sure the input's label says what they say (for example "Weight (kg)") when it matters.
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<label class="form-control form-adorn">` + `<input class="form-ghost">` | `<Input startAdornment=… />` / `endAdornment` |
+| `.form-adorn-icon` (1rem, `fg-2`) | any icon: `[&_svg]:size-4 text-fg-2` |
+| `.form-adorn-text` | a string adornment |
+| `.form-adorn-end` | `endAdornment` |
+| sizing via `.form-control-sm/-lg` on the wrapper | `size` on `Input` |
+| `--form-adorn-gap: .5rem` | `gap-2` |

@@ -1,3 +1,9 @@
 @import "tailwindcss";
+@import "./colors.css";
+@import "./theme.css";
+@import "./layout.css";
+@import "./typography.css";
+@import "./reboot.css";
+@import "./prose.css";
 
 @custom-variant dark (&:where(.dark, .dark *));

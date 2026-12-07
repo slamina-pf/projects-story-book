@@ -1,0 +1,106 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ColorPalette } from '../components/ColorPalette';
+import { ThemeColors } from '../components/ThemeColors';
+
+<Meta title="Customize/Color" />
+
+# Color
+
+The library uses the color system from [Bootstrap 6](https://getbootstrap.com/docs/6.0/customize/color/) (v6.0.0-alpha.2): **13 shades of 16 colors**, 208 in total, plus white and black. Every color is available as a Tailwind utility (`bg-blue-500`, `text-red-800`, …) and as a CSS variable (`var(--color-blue-500)`).
+
+Tailwind's default palette is turned off, so only the colors on this page exist. Classes such as `bg-sky-500` or `text-slate-700` generate nothing.
+
+## Colors
+
+Each swatch shows its class name, its computed value, and its [WCAG contrast ratio](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) against white and against black. **AA** (4.5:1) is the minimum for normal text. **AAA** is 7:1. Large text and UI parts such as borders and icons need 3:1. Check contrast whenever you pair two colors.
+
+<Unstyled>
+  <ColorPalette />
+</Unstyled>
+
+## How it works
+
+Each color is defined by one base value, its **500** shade, written in [`oklch()`](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch). The other twelve shades are generated from it with `color-mix(in oklch, …)`. Lighter shades mix in white, and darker shades mix in black:
+
+| Shade | 25 | 50 | 100 | 200 | 300 | 400 | **500** | 600 | 700 | 800 | 900 | 950 | 975 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Mixed with | white 94% | white 90% | white 80% | white 60% | white 40% | white 20% | **base** | black 16% | black 32% | black 48% | black 64% | black 70% | black 76% |
+
+```css
+--color-blue-500: oklch(60% 0.24 240);
+--color-blue-100: color-mix(in oklch, var(--color-white) 80%, var(--color-blue-500));
+--color-blue-800: color-mix(in oklch, var(--color-black) 48%, var(--color-blue-500));
+```
+
+### Base colors
+
+| Color | Base (500) | Color | Base (500) |
+|---|---|---|---|
+| blue | `oklch(60% 0.24 240)` | amber | `oklch(79% 0.2 78)` |
+| indigo | `oklch(56% 0.26 288)` | yellow | `oklch(88% 0.24 88)` |
+| violet | `oklch(56% 0.24 300)` | lime | `oklch(65% 0.24 135)` |
+| purple | `oklch(56% 0.24 320)` | green | `oklch(64% 0.22 160)` |
+| pink | `oklch(60% 0.22 4)` | teal | `oklch(68% 0.22 190)` |
+| red | `oklch(60% 0.22 20)` | cyan | `oklch(69% 0.22 220)` |
+| orange | `oklch(70% 0.22 52)` | brown | `oklch(60% 0.12 54)` |
+| | | gray | `oklch(60% 0.02 245)` |
+| | | pewter | `oklch(65% 0.01 290)` |
+
+> **Differences from Bootstrap:** shade names follow Tailwind's style (`25`, `50`) instead of Bootstrap's (`025`, `050`). For the 975 shade we use 76% black, as in Bootstrap's Sass source. One example in Bootstrap's docs shows 88%.
+
+## Theme colors
+
+Components don't pick colors freely. Each `variant` maps to one palette color, following Bootstrap's theme. Solid fills (Button) use a shade dark enough for white text to pass AA. Warning and info are light, so they use dark text instead, as Bootstrap does. Subtle surfaces (Alert, Badge) follow Bootstrap's `bg-subtle`, `fg-emphasis` and `border` roles, with their own values for dark mode.
+
+<Unstyled>
+  <ThemeColors />
+</Unstyled>
+
+## Using colors
+
+Bootstrap is only the source of the values. The palette is **Tailwind theme colors**, so you use it with Tailwind utilities, not Bootstrap classes or variables:
+
+| Bootstrap | Tailwind |
+|---|---|
+| Sass `$blue`, `$colors` map | `src/tokens/colors.ts` → `@theme` in `src/styles/colors.css` |
+| `--bs-blue-500` | `--color-blue-500` |
+| `--bs-blue-025`, `--bs-blue-050` | `--color-blue-25`, `--color-blue-50` |
+| `.fg-purple-300` (utilities API) | `text-purple-300` |
+| `.bg-purple-300` (utilities API) | `bg-purple-300` |
+| (none) | `border-*`, `outline-*`, `ring-*`, `fill-*`, opacity modifiers like `bg-blue-500/50`, … |
+
+
+```tsx
+// Tailwind utilities: any color × any shade, with any prefix
+<div className="bg-blue-100 text-blue-800 border border-blue-300" />
+
+// Opacity modifier
+<div className="bg-blue-500/50" />
+
+// Dark mode: the library toggles a `dark` class on <html> (see ThemeProvider)
+<p className="text-gray-800 dark:text-gray-200" />
+
+// Plain CSS
+.my-element { color: var(--color-red-700); }
+```
+
+Inside the library, always use the theme mapping above for variants, and give every color class a `dark:` counterpart (see `CLAUDE.md`).
+
+## Customizing
+
+The palette lives in **`src/tokens/colors.ts`**, which is the single source of truth. `src/styles/colors.css` is generated from it, so never edit that file by hand.
+
+1. Change a base value, or add or remove a color, in `baseColors` in `src/tokens/colors.ts`:
+   ```ts
+   export const baseColors = {
+     // …
+     slate: 'oklch(55% 0.03 255)', // new color: gets all 13 shades
+   } as const;
+   ```
+2. Regenerate the CSS:
+   ```sh
+   npm run tokens:colors
+   ```
+3. Run `npm test`. The token tests check that every shade exists and matches `colors.ts`.
+
+Changing a base value changes every shade, and every component that uses that color. Re-check contrast on this page afterwards.

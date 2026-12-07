@@ -1,0 +1,302 @@
+/* GENERATED from src/tokens/theme.ts by `npm run tokens:theme`. Do not edit by hand. */
+/* Theme: Bootstrap 6 (v6.0.0-alpha.2) values, as Tailwind theme variables:                */
+/*   bg-primary-bg, text-primary-fg, bg-primary-bg-subtle, border-primary-border, …        */
+/*   bg-background, text-foreground                                                         */
+
+/* Light mode: Tailwind theme defaults (generate the utilities). */
+@theme static {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-gray-900);
+  --color-fg-1: var(--color-gray-800);
+  --color-fg-2: var(--color-gray-700);
+  --color-fg-3: var(--color-gray-600);
+  --color-fg-4: var(--color-gray-500);
+  --color-surface-1: var(--color-gray-25);
+  --color-surface-2: var(--color-gray-50);
+  --color-surface-3: var(--color-gray-100);
+  --color-surface-4: var(--color-gray-200);
+  --color-border: var(--color-gray-200);
+  --color-mark: var(--color-yellow-100);
+  --color-heading: var(--color-gray-900);
+  --color-link: var(--color-blue-600);
+  --color-link-hover: var(--color-blue-700);
+
+  --color-primary: var(--color-blue-500);
+  --color-primary-fg: var(--color-blue-600);
+  --color-primary-fg-emphasis: var(--color-blue-800);
+  --color-primary-bg: var(--color-blue-500);
+  --color-primary-bg-subtle: var(--color-blue-100);
+  --color-primary-bg-muted: var(--color-blue-200);
+  --color-primary-border: var(--color-blue-300);
+  --color-primary-focus-ring: color-mix(in oklch, var(--color-blue-500) 50%, var(--color-background));
+  --color-primary-contrast: var(--color-white);
+
+  --color-accent: var(--color-indigo-500);
+  --color-accent-fg: var(--color-indigo-600);
+  --color-accent-fg-emphasis: var(--color-indigo-800);
+  --color-accent-bg: var(--color-indigo-500);
+  --color-accent-bg-subtle: var(--color-indigo-100);
+  --color-accent-bg-muted: var(--color-indigo-200);
+  --color-accent-border: var(--color-indigo-300);
+  --color-accent-focus-ring: color-mix(in oklch, var(--color-indigo-500) 50%, var(--color-background));
+  --color-accent-contrast: var(--color-white);
+
+  --color-success: var(--color-green-500);
+  --color-success-fg: var(--color-green-600);
+  --color-success-fg-emphasis: var(--color-green-800);
+  --color-success-bg: var(--color-green-500);
+  --color-success-bg-subtle: var(--color-green-100);
+  --color-success-bg-muted: var(--color-green-200);
+  --color-success-border: var(--color-green-300);
+  --color-success-focus-ring: color-mix(in oklch, var(--color-green-500) 50%, var(--color-background));
+  --color-success-contrast: var(--color-white);
+
+  --color-danger: var(--color-red-500);
+  --color-danger-fg: var(--color-red-600);
+  --color-danger-fg-emphasis: var(--color-red-800);
+  --color-danger-bg: var(--color-red-500);
+  --color-danger-bg-subtle: var(--color-red-100);
+  --color-danger-bg-muted: var(--color-red-200);
+  --color-danger-border: var(--color-red-300);
+  --color-danger-focus-ring: color-mix(in oklch, var(--color-red-500) 50%, var(--color-background));
+  --color-danger-contrast: var(--color-white);
+
+  --color-warning: var(--color-yellow-500);
+  --color-warning-fg: var(--color-yellow-700);
+  --color-warning-fg-emphasis: var(--color-yellow-800);
+  --color-warning-bg: var(--color-yellow-500);
+  --color-warning-bg-subtle: var(--color-yellow-100);
+  --color-warning-bg-muted: var(--color-yellow-200);
+  --color-warning-border: var(--color-yellow-300);
+  --color-warning-focus-ring: color-mix(in oklch, var(--color-yellow-500) 50%, var(--color-background));
+  --color-warning-contrast: var(--color-gray-900);
+
+  --color-info: var(--color-cyan-500);
+  --color-info-fg: var(--color-cyan-600);
+  --color-info-fg-emphasis: var(--color-cyan-800);
+  --color-info-bg: var(--color-cyan-500);
+  --color-info-bg-subtle: var(--color-cyan-100);
+  --color-info-bg-muted: var(--color-cyan-200);
+  --color-info-border: var(--color-cyan-300);
+  --color-info-focus-ring: color-mix(in oklch, var(--color-cyan-500) 50%, var(--color-background));
+  --color-info-contrast: var(--color-gray-900);
+
+  --color-inverse: var(--color-gray-900);
+  --color-inverse-fg: var(--color-gray-900);
+  --color-inverse-fg-emphasis: var(--color-gray-975);
+  --color-inverse-bg: var(--color-gray-900);
+  --color-inverse-bg-subtle: var(--color-gray-100);
+  --color-inverse-bg-muted: var(--color-gray-200);
+  --color-inverse-border: var(--color-gray-400);
+  --color-inverse-focus-ring: color-mix(in oklch, var(--color-gray-900) 50%, var(--color-background));
+  --color-inverse-contrast: var(--color-white);
+
+  --color-secondary: var(--color-gray-200);
+  --color-secondary-fg: var(--color-gray-600);
+  --color-secondary-fg-emphasis: var(--color-gray-800);
+  --color-secondary-bg: var(--color-gray-100);
+  --color-secondary-bg-subtle: var(--color-gray-50);
+  --color-secondary-bg-muted: var(--color-gray-100);
+  --color-secondary-border: var(--color-gray-300);
+  --color-secondary-focus-ring: color-mix(in oklch, var(--color-gray-500) 50%, var(--color-background));
+  --color-secondary-contrast: var(--color-gray-900);
+}
+
+/* Dark mode: same variables, dark values. `.dark` is set on <html> by ThemeProvider and is the */
+/* class Tailwind's `dark:` variant uses. data-theme forces a mode for one subtree.           */
+.dark,
+[data-theme='dark'] {
+  --color-background: var(--color-gray-900);
+  --color-foreground: var(--color-gray-100);
+  --color-fg-1: var(--color-gray-200);
+  --color-fg-2: var(--color-gray-300);
+  --color-fg-3: var(--color-gray-400);
+  --color-fg-4: var(--color-gray-600);
+  --color-surface-1: var(--color-gray-950);
+  --color-surface-2: var(--color-gray-900);
+  --color-surface-3: var(--color-gray-800);
+  --color-surface-4: var(--color-gray-700);
+  --color-border: var(--color-gray-700);
+  --color-mark: var(--color-yellow-900);
+  --color-heading: var(--color-white);
+  --color-link: var(--color-blue-400);
+  --color-link-hover: var(--color-blue-300);
+
+  --color-primary: var(--color-blue-500);
+  --color-primary-fg: var(--color-blue-400);
+  --color-primary-fg-emphasis: var(--color-blue-200);
+  --color-primary-bg: var(--color-blue-500);
+  --color-primary-bg-subtle: var(--color-blue-900);
+  --color-primary-bg-muted: var(--color-blue-800);
+  --color-primary-border: var(--color-blue-600);
+  --color-primary-focus-ring: color-mix(in oklch, var(--color-blue-500) 75%, var(--color-background));
+  --color-primary-contrast: var(--color-white);
+
+  --color-accent: var(--color-indigo-500);
+  --color-accent-fg: color-mix(in oklch, var(--color-indigo-400) 50%, var(--color-indigo-300));
+  --color-accent-fg-emphasis: var(--color-indigo-300);
+  --color-accent-bg: var(--color-indigo-500);
+  --color-accent-bg-subtle: var(--color-indigo-900);
+  --color-accent-bg-muted: var(--color-indigo-800);
+  --color-accent-border: var(--color-indigo-600);
+  --color-accent-focus-ring: color-mix(in oklch, var(--color-indigo-500) 75%, var(--color-background));
+  --color-accent-contrast: var(--color-white);
+
+  --color-success: var(--color-green-500);
+  --color-success-fg: var(--color-green-400);
+  --color-success-fg-emphasis: var(--color-green-300);
+  --color-success-bg: var(--color-green-500);
+  --color-success-bg-subtle: var(--color-green-900);
+  --color-success-bg-muted: var(--color-green-800);
+  --color-success-border: var(--color-green-600);
+  --color-success-focus-ring: color-mix(in oklch, var(--color-green-500) 75%, var(--color-background));
+  --color-success-contrast: var(--color-white);
+
+  --color-danger: var(--color-red-500);
+  --color-danger-fg: var(--color-red-400);
+  --color-danger-fg-emphasis: var(--color-red-300);
+  --color-danger-bg: var(--color-red-500);
+  --color-danger-bg-subtle: var(--color-red-900);
+  --color-danger-bg-muted: var(--color-red-800);
+  --color-danger-border: var(--color-red-600);
+  --color-danger-focus-ring: color-mix(in oklch, var(--color-red-500) 75%, var(--color-background));
+  --color-danger-contrast: var(--color-white);
+
+  --color-warning: var(--color-yellow-500);
+  --color-warning-fg: var(--color-yellow-400);
+  --color-warning-fg-emphasis: var(--color-yellow-300);
+  --color-warning-bg: var(--color-yellow-500);
+  --color-warning-bg-subtle: var(--color-yellow-900);
+  --color-warning-bg-muted: var(--color-yellow-800);
+  --color-warning-border: var(--color-yellow-600);
+  --color-warning-focus-ring: color-mix(in oklch, var(--color-yellow-400) 85%, var(--color-background));
+  --color-warning-contrast: var(--color-gray-900);
+
+  --color-info: var(--color-cyan-500);
+  --color-info-fg: var(--color-cyan-400);
+  --color-info-fg-emphasis: var(--color-cyan-300);
+  --color-info-bg: var(--color-cyan-500);
+  --color-info-bg-subtle: var(--color-cyan-900);
+  --color-info-bg-muted: var(--color-cyan-800);
+  --color-info-border: var(--color-cyan-600);
+  --color-info-focus-ring: color-mix(in oklch, var(--color-cyan-500) 75%, var(--color-background));
+  --color-info-contrast: var(--color-gray-900);
+
+  --color-inverse: var(--color-gray-900);
+  --color-inverse-fg: var(--color-gray-200);
+  --color-inverse-fg-emphasis: var(--color-white);
+  --color-inverse-bg: var(--color-gray-25);
+  --color-inverse-bg-subtle: var(--color-gray-900);
+  --color-inverse-bg-muted: var(--color-gray-300);
+  --color-inverse-border: var(--color-gray-100);
+  --color-inverse-focus-ring: color-mix(in oklch, var(--color-gray-100) 50%, var(--color-background));
+  --color-inverse-contrast: var(--color-gray-900);
+
+  --color-secondary: var(--color-gray-200);
+  --color-secondary-fg: var(--color-gray-400);
+  --color-secondary-fg-emphasis: var(--color-gray-200);
+  --color-secondary-bg: var(--color-gray-600);
+  --color-secondary-bg-subtle: var(--color-gray-800);
+  --color-secondary-bg-muted: var(--color-gray-700);
+  --color-secondary-border: var(--color-gray-600);
+  --color-secondary-focus-ring: color-mix(in oklch, var(--color-gray-300) 50%, var(--color-background));
+  --color-secondary-contrast: var(--color-white);
+}
+
+[data-theme='light'] {
+  --color-background: var(--color-white);
+  --color-foreground: var(--color-gray-900);
+  --color-fg-1: var(--color-gray-800);
+  --color-fg-2: var(--color-gray-700);
+  --color-fg-3: var(--color-gray-600);
+  --color-fg-4: var(--color-gray-500);
+  --color-surface-1: var(--color-gray-25);
+  --color-surface-2: var(--color-gray-50);
+  --color-surface-3: var(--color-gray-100);
+  --color-surface-4: var(--color-gray-200);
+  --color-border: var(--color-gray-200);
+  --color-mark: var(--color-yellow-100);
+  --color-heading: var(--color-gray-900);
+  --color-link: var(--color-blue-600);
+  --color-link-hover: var(--color-blue-700);
+
+  --color-primary: var(--color-blue-500);
+  --color-primary-fg: var(--color-blue-600);
+  --color-primary-fg-emphasis: var(--color-blue-800);
+  --color-primary-bg: var(--color-blue-500);
+  --color-primary-bg-subtle: var(--color-blue-100);
+  --color-primary-bg-muted: var(--color-blue-200);
+  --color-primary-border: var(--color-blue-300);
+  --color-primary-focus-ring: color-mix(in oklch, var(--color-blue-500) 50%, var(--color-background));
+  --color-primary-contrast: var(--color-white);
+
+  --color-accent: var(--color-indigo-500);
+  --color-accent-fg: var(--color-indigo-600);
+  --color-accent-fg-emphasis: var(--color-indigo-800);
+  --color-accent-bg: var(--color-indigo-500);
+  --color-accent-bg-subtle: var(--color-indigo-100);
+  --color-accent-bg-muted: var(--color-indigo-200);
+  --color-accent-border: var(--color-indigo-300);
+  --color-accent-focus-ring: color-mix(in oklch, var(--color-indigo-500) 50%, var(--color-background));
+  --color-accent-contrast: var(--color-white);
+
+  --color-success: var(--color-green-500);
+  --color-success-fg: var(--color-green-600);
+  --color-success-fg-emphasis: var(--color-green-800);
+  --color-success-bg: var(--color-green-500);
+  --color-success-bg-subtle: var(--color-green-100);
+  --color-success-bg-muted: var(--color-green-200);
+  --color-success-border: var(--color-green-300);
+  --color-success-focus-ring: color-mix(in oklch, var(--color-green-500) 50%, var(--color-background));
+  --color-success-contrast: var(--color-white);
+
+  --color-danger: var(--color-red-500);
+  --color-danger-fg: var(--color-red-600);
+  --color-danger-fg-emphasis: var(--color-red-800);
+  --color-danger-bg: var(--color-red-500);
+  --color-danger-bg-subtle: var(--color-red-100);
+  --color-danger-bg-muted: var(--color-red-200);
+  --color-danger-border: var(--color-red-300);
+  --color-danger-focus-ring: color-mix(in oklch, var(--color-red-500) 50%, var(--color-background));
+  --color-danger-contrast: var(--color-white);
+
+  --color-warning: var(--color-yellow-500);
+  --color-warning-fg: var(--color-yellow-700);
+  --color-warning-fg-emphasis: var(--color-yellow-800);
+  --color-warning-bg: var(--color-yellow-500);
+  --color-warning-bg-subtle: var(--color-yellow-100);
+  --color-warning-bg-muted: var(--color-yellow-200);
+  --color-warning-border: var(--color-yellow-300);
+  --color-warning-focus-ring: color-mix(in oklch, var(--color-yellow-500) 50%, var(--color-background));
+  --color-warning-contrast: var(--color-gray-900);
+
+  --color-info: var(--color-cyan-500);
+  --color-info-fg: var(--color-cyan-600);
+  --color-info-fg-emphasis: var(--color-cyan-800);
+  --color-info-bg: var(--color-cyan-500);
+  --color-info-bg-subtle: var(--color-cyan-100);
+  --color-info-bg-muted: var(--color-cyan-200);
+  --color-info-border: var(--color-cyan-300);
+  --color-info-focus-ring: color-mix(in oklch, var(--color-cyan-500) 50%, var(--color-background));
+  --color-info-contrast: var(--color-gray-900);
+
+  --color-inverse: var(--color-gray-900);
+  --color-inverse-fg: var(--color-gray-900);
+  --color-inverse-fg-emphasis: var(--color-gray-975);
+  --color-inverse-bg: var(--color-gray-900);
+  --color-inverse-bg-subtle: var(--color-gray-100);
+  --color-inverse-bg-muted: var(--color-gray-200);
+  --color-inverse-border: var(--color-gray-400);
+  --color-inverse-focus-ring: color-mix(in oklch, var(--color-gray-900) 50%, var(--color-background));
+  --color-inverse-contrast: var(--color-white);
+
+  --color-secondary: var(--color-gray-200);
+  --color-secondary-fg: var(--color-gray-600);
+  --color-secondary-fg-emphasis: var(--color-gray-800);
+  --color-secondary-bg: var(--color-gray-100);
+  --color-secondary-bg-subtle: var(--color-gray-50);
+  --color-secondary-bg-muted: var(--color-gray-100);
+  --color-secondary-border: var(--color-gray-300);
+  --color-secondary-focus-ring: color-mix(in oklch, var(--color-gray-500) 50%, var(--color-background));
+  --color-secondary-contrast: var(--color-gray-900);
+}

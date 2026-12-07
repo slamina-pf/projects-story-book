@@ -1,0 +1,90 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { FormField } from '../../components/FormField/FormField';
+import { Input } from '../../components/Input/Input';
+import { Select } from '../../components/Select/Select';
+import { Checkbox } from '../../components/Checkbox/Checkbox';
+import { Radio } from '../../components/Radio/Radio';
+import { Button } from '../../components/Button/Button';
+
+<Meta title="Forms/Layout" />
+
+# Form layout
+
+Bootstrap lays out forms with its grid and utilities, and so does this library. It uses Tailwind's grid and spacing (see [Layout](?path=/docs/layout-grid--docs)). There are no form-specific layout classes.
+
+## Stacked
+
+Stack fields with a gap:
+
+<Unstyled>
+  <form className="grid max-w-md gap-4">
+    <FormField label="Example label"><Input placeholder="Example input placeholder" /></FormField>
+    <FormField label="Another label"><Input placeholder="Another input placeholder" /></FormField>
+  </form>
+</Unstyled>
+
+```tsx
+<form className="grid gap-4">…</form>
+```
+
+## Form grid
+
+<Unstyled>
+  <form className="grid grid-cols-12 gap-4">
+    <div className="col-span-12 md:col-span-6"><FormField label="Email"><Input type="email" /></FormField></div>
+    <div className="col-span-12 md:col-span-6"><FormField label="Password"><Input type="password" /></FormField></div>
+    <div className="col-span-12"><FormField label="Address"><Input placeholder="1234 Main St" /></FormField></div>
+    <div className="col-span-12 md:col-span-6"><FormField label="City"><Input /></FormField></div>
+    <div className="col-span-12 md:col-span-4"><FormField label="State"><Select><option>Choose…</option></Select></FormField></div>
+    <div className="col-span-12 md:col-span-2"><FormField label="Zip"><Input /></FormField></div>
+    <div className="col-span-12"><Checkbox label="Check me out" /></div>
+    <div className="col-span-12"><Button label="Sign in" /></div>
+  </form>
+</Unstyled>
+
+```tsx
+<form className="grid grid-cols-12 gap-4">
+  <div className="col-span-12 md:col-span-6"><FormField label="Email"><Input type="email" /></FormField></div>
+  …
+</form>
+```
+
+## Horizontal form
+
+Labels beside the controls. Bootstrap's `.col-form-label` pads the label to line up with the control's text: `py-[calc(0.375rem+1px)]` (the control's padding plus its border). Here the label sits in its own column:
+
+<Unstyled>
+  <form className="grid max-w-2xl gap-4">
+    <div className="grid grid-cols-12 gap-x-6">
+      <label htmlFor="h-email" className="col-span-12 py-[calc(0.375rem+1px)] font-medium sm:col-span-2">Email</label>
+      <div className="col-span-12 sm:col-span-10"><Input id="h-email" type="email" /></div>
+    </div>
+    <fieldset className="grid grid-cols-12 gap-x-6">
+      <legend className="float-left col-span-12 py-[calc(0.375rem+1px)] font-medium sm:col-span-2">Radios</legend>
+      <div className="col-span-12 grid gap-2 sm:col-span-10">
+        <Radio name="h-radio" label="First radio" defaultChecked />
+        <Radio name="h-radio" label="Second radio" />
+      </div>
+    </fieldset>
+  </form>
+</Unstyled>
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `.col-form-label` | `py-[calc(0.375rem+1px)]` |
+| `.col-form-label-sm` / `-lg` | `py-[calc(0.25rem+1px)] text-sm` / `py-[calc(0.5rem+1px)]` |
+
+## Auto-sizing and inline forms
+
+Bootstrap's `.col-auto` and inline forms become a wrapping flex row with an aligned bottom edge:
+
+<Unstyled>
+  <form className="flex flex-wrap items-end gap-3">
+    <div className="w-48"><FormField label="Name"><Input placeholder="Jane Doe" /></FormField></div>
+    <div className="w-48"><FormField label="Username"><Input placeholder="Username" /></FormField></div>
+    <Checkbox label="Remember me" />
+    <Button label="Submit" />
+  </form>
+</Unstyled>
+
+Bootstrap hides labels with `.visually-hidden` in very compact inline forms. Prefer visible labels. If you must hide one, use `aria-label` on the control.

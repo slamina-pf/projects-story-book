@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-component-tests.sh",
+            "timeout": 180,
+            "statusMessage": "Checking component tests..."
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/check-component-tests.sh",
+            "timeout": 180,
+            "statusMessage": "Checking component tests..."
+          }
+        ]
+      }
+    ]
+  }
+}

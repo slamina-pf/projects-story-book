@@ -1,56 +1,144 @@
-import type { AriaAttributes } from 'react';
+import { useContext, type AriaAttributes, type ReactNode } from 'react';
+import { ButtonGroupContext } from '../ButtonGroup/buttonGroupContext';
+import {
+  appearanceClasses,
+  buttonBaseClasses,
+  buttonSizeClasses,
+  focusRingClasses,
+  type Appearance,
+  type ButtonSize,
+  type ThemeVariant
+} from '../variantStyles';
 
 export interface ButtonProps {
-  /** Visual style of the button */
-  variant?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info';
-  /** Size of the button */
-  size?: 'small' | 'medium' | 'large';
-  /** Button label */
+  /** Button text (for icon-only buttons it becomes the accessible name) */
   label: string;
-  /** Optional click handler */
+  /** Theme color */
+  variant?: ThemeVariant;
+  /** Style: solid fill, outline, subtle tint, text-only, or a link */
+  appearance?: Appearance | 'link';
+  /** Size */
+  size?: ButtonSize;
+  /** Icon shown before the label */
+  icon?: ReactNode;
+  /** Show only the icon (square button); the label is still announced */
+  iconOnly?: boolean;
+  /** Toggle button: pressed state (sets `aria-pressed`) */
+  pressed?: boolean;
+  /** Disabled state */
+  disabled?: boolean;
+  /** Render as a link (<a href>) that looks like a button */
+  href?: string;
+  /** Native button type */
+  type?: 'button' | 'submit' | 'reset';
+  /** Stretch to the full width of the parent (Bootstrap block buttons) */
+  fullWidth?: boolean;
+  /** Subtle gradient and shadow on solid buttons (Bootstrap `.btn-styled`) */
+  styled?: boolean;
+  /** Click handler */
   onClick?: () => void;
   'aria-expanded'?: boolean;
   'aria-haspopup'?: AriaAttributes['aria-haspopup'];
+  'aria-controls'?: string;
 }
 
-const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400',
-  secondary:
-    'bg-transparent text-gray-800 shadow-[inset_0_0_0_1px_rgba(0,0,0,0.15)] hover:bg-gray-50 dark:text-gray-100 dark:shadow-[inset_0_0_0_1px_rgba(255,255,255,0.25)] dark:hover:bg-gray-800',
-  success: 'bg-green-600 text-white hover:bg-green-700 dark:bg-green-500 dark:hover:bg-green-400',
-  danger: 'bg-red-600 text-white hover:bg-red-700 dark:bg-red-500 dark:hover:bg-red-400',
-  warning:
-    'bg-amber-500 text-gray-900 hover:bg-amber-600 dark:bg-amber-400 dark:hover:bg-amber-300 dark:text-gray-900',
-  info: 'bg-sky-600 text-white hover:bg-sky-700 dark:bg-sky-500 dark:hover:bg-sky-400'
+/*
+ * Bootstrap 6 buttons (scss/buttons/_button.scss): control metrics (--btn-input-*), regular weight,
+ * radius .5rem, border 1px, gap .375rem; disabled opacity .65; focus ring offset 1px.
+ * Colors: see variantStyles.ts.
+ */
+const baseClasses = buttonBaseClasses;
+
+const linkClasses = 'border-transparent bg-transparent text-link underline hover:text-link-hover';
+
+const pressedClasses: Record<Appearance | 'link', string> = {
+  solid: 'shadow-[inset_0_2px_4px_rgb(0_0_0/0.15)]',
+  outline: 'shadow-[inset_0_2px_4px_rgb(0_0_0/0.15)]',
+  subtle: 'shadow-[inset_0_2px_4px_rgb(0_0_0/0.15)]',
+  text: 'shadow-[inset_0_2px_4px_rgb(0_0_0/0.15)]',
+  link: 'font-semibold'
 };
 
-const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {
-  small: 'px-4 py-2.5 text-xs',
-  medium: 'px-5 py-2.75 text-sm',
-  large: 'px-6 py-3 text-base'
-};
+const styledClasses =
+  'bg-linear-to-b from-white/[0.125] to-black/[0.075] shadow-[0_1px_2px_rgb(0_0_0/0.15),inset_0_1px_0_rgb(255_255_255/0.1)]';
+
+const disabledClasses = 'pointer-events-none opacity-65';
 
 export const Button = ({
-  variant = 'primary',
-  size = 'medium',
   label,
+  variant = 'primary',
+  appearance = 'solid',
+  size: sizeProp,
+  icon,
+  iconOnly = false,
+  pressed,
+  disabled = false,
+  href,
+  type = 'button',
+  fullWidth = false,
+  styled = false,
   onClick,
   'aria-expanded': ariaExpanded,
-  'aria-haspopup': ariaHaspopup
+  'aria-haspopup': ariaHaspopup,
+  'aria-controls': ariaControls
 }: ButtonProps) => {
+  const group = useContext(ButtonGroupContext);
+  const size = sizeProp ?? group?.size ?? 'medium';
+
+  const className = [
+    baseClasses,
+    buttonSizeClasses[size],
+    appearance === 'link' ? linkClasses : appearanceClasses[appearance][variant],
+    iconOnly && 'aspect-square px-0',
+    fullWidth && 'w-full',
+    styled && appearance === 'solid' && styledClasses,
+    pressed && pressedClasses[appearance],
+    disabled && disabledClasses,
+    focusRingClasses
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  const content = (
+    <>
+      {icon && (
+        <span aria-hidden="true" className="flex shrink-0 [&_svg]:size-[1em]">
+          {icon}
+        </span>
+      )}
+      {iconOnly ? null : label}
+    </>
+  );
+
+  if (href !== undefined) {
+    return (
+      <a
+        href={disabled ? undefined : href}
+        role={disabled ? 'link' : undefined}
+        aria-disabled={disabled || undefined}
+        aria-label={iconOnly ? label : undefined}
+        tabIndex={disabled ? -1 : undefined}
+        onClick={onClick}
+        className={className}
+      >
+        {content}
+      </a>
+    );
+  }
+
   return (
     <button
-      type="button"
+      type={type}
       onClick={onClick}
+      disabled={disabled}
+      aria-label={iconOnly ? label : undefined}
+      aria-pressed={pressed}
       aria-expanded={ariaExpanded}
       aria-haspopup={ariaHaspopup}
-      className={[
-        'inline-block cursor-pointer rounded-full border-0 font-bold leading-none font-sans transition-colors',
-        variantClasses[variant],
-        sizeClasses[size]
-      ].join(' ')}
+      aria-controls={ariaControls}
+      className={className}
     >
-      {label}
+      {content}
     </button>
   );
 };

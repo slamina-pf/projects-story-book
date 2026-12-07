@@ -1,0 +1,43 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/Radio/Radio.stories';
+
+<Meta title="Forms/Radio" />
+
+# Radio
+
+Bootstrap 6's `.radio` as the `Radio` component: the control, its label and an optional description in Bootstrap's two-column layout, wired together for screen readers.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Checked} />
+
+Radios with the same `name` form one group, where arrow keys move the selection. Put them in a `FormGroup` so the group has a name:
+
+<Canvas of={Stories.Group} />
+
+## Theme colors
+
+<Canvas of={Stories.Success} />
+
+<Canvas of={Stories.Warning} />
+
+## Disabled and sizes
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+## Cards
+
+<Canvas of={Stories.Cards} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<input type="radio" class="radio">` + `<label>` | `<Radio name="…" label="…" />` |
+| `.theme-*` on `.radio` | `variant` |
+| `.radio-sm` / `.radio-lg` | `size="small"` / `"large"` |
+| dot: `::before` inset 25% in `currentcolor` | same (`before:inset-[25%] before:bg-current`) |
