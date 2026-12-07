@@ -8,7 +8,7 @@ describe('Alert', () => {
 
     const alert = screen.getByRole('alert');
     await expect.element(alert).toBeVisible();
-    await expect.element(alert).toHaveTextContent('Changes saved');
+    await expect.element(alert).toMatchTextContent('Changes saved');
   });
 
   test('has no dismiss button when onClose is not provided', async () => {
@@ -30,7 +30,7 @@ describe('Alert', () => {
     'renders the %s variant',
     async (variant) => {
       const screen = await render(<Alert message="Hello" variant={variant} />);
-      await expect.element(screen.getByRole('alert')).toHaveTextContent('Hello');
+      await expect.element(screen.getByRole('alert')).toMatchTextContent('Hello');
     }
   );
 
@@ -44,8 +44,8 @@ describe('Alert', () => {
     );
     const alert = screen.getByRole('alert');
 
-    await expect.element(alert).toHaveTextContent('Well done!');
-    await expect.element(alert).toHaveTextContent('More details and a link.');
+    await expect.element(alert).toMatchTextContent('Well done!');
+    await expect.element(alert).toMatchTextContent('More details and a link.');
     expect(screen.getByTestId('icon').element().closest('[aria-hidden=true]')).not.toBeNull();
     expect(getComputedStyle(screen.getByRole('link').element()).fontWeight).toBe('600');
   });

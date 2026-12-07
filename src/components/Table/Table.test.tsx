@@ -329,4 +329,29 @@ describe('Table', () => {
 
     expect(tint(nested)).not.toBe(tint(outer));
   });
+
+  test('a responsive table is a keyboard-focusable region named after its caption, so it can be scrolled with the keyboard', async () => {
+    const screen = await render(
+      <div style={{ width: 200 }}>
+        <Table responsive caption="Quarterly results">
+          <tbody>
+            <tr>
+              <td style={{ minWidth: 500 }}>Wide</td>
+            </tr>
+          </tbody>
+        </Table>
+      </div>
+    );
+    const region = screen.getByRole('region', { name: 'Quarterly results' });
+
+    await userEvent.tab();
+    await expect.element(region).toHaveFocus();
+    expect(getComputedStyle(region.element()).outlineStyle).toBe('solid');
+  });
+
+  test('stacked-only tables are not made focusable (they do not scroll)', async () => {
+    const screen = await render(<Table stacked>{rows}</Table>);
+
+    expect(screen.container.querySelector('[data-table-wrapper]')!.hasAttribute('tabindex')).toBe(false);
+  });
 });

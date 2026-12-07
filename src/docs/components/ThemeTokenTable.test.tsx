@@ -26,8 +26,8 @@ describe('ThemeTokenTable', () => {
     const screen = await render(<ThemeTokenTable color="warning" />);
 
     const fgRow = screen.getByRole('row').filter({ hasText: /--color-warning-fg(?!-)/ });
-    await expect.element(fgRow).toHaveTextContent(/yellow-700.*yellow-400/);
+    await expect.element(fgRow).toMatchTextContent(/yellow-700.*yellow-400/);
     const ringRow = screen.getByRole('row').filter({ hasText: '--color-warning-focus-ring' });
-    await expect.element(ringRow).toHaveTextContent(/yellow-500 50% \+ background.*yellow-400 85% \+ background/);
+    await expect.element(ringRow).toMatchTextContent(/yellow-500 50% \+ background.*yellow-400 85% \+ background/);
   });
 });
