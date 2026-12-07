@@ -27,8 +27,8 @@ describe('ColorPalette', () => {
     const screen = await render(<ColorScale name="blue" />);
 
     const swatch = screen.getByRole('listitem', { name: 'blue-600' });
-    await expect.element(swatch).toHaveTextContent(/on white \d+\.\d\d:1/);
-    await expect.element(swatch).toHaveTextContent(/on black \d+\.\d\d:1/);
+    await expect.element(swatch).toMatchTextContent(/on white \d+\.\d\d:1/);
+    await expect.element(swatch).toMatchTextContent(/on black \d+\.\d\d:1/);
   });
 
   test('can be limited to a subset of colors', async () => {

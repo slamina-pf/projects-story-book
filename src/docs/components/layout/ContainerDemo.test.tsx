@@ -10,16 +10,16 @@ describe('ContainerDemo', () => {
     await page.viewport(1100, 800);
     const screen = await render(<ContainerDemo className="container" bootstrap=".container" />);
 
-    await expect.element(screen.getByTestId('container-size')).toHaveTextContent('width 960px · max-width 960px');
+    await expect.element(screen.getByTestId('container-size')).toMatchTextContent('width 960px · max-width 960px');
   });
 
   test('updates when the viewport crosses a breakpoint', async () => {
     await page.viewport(800, 800);
     const screen = await render(<ContainerDemo className="container" bootstrap=".container" />);
-    await expect.element(screen.getByTestId('container-size')).toHaveTextContent('max-width 720px');
+    await expect.element(screen.getByTestId('container-size')).toMatchTextContent('max-width 720px');
 
     await page.viewport(1300, 800);
-    await expect.element(screen.getByTestId('container-size')).toHaveTextContent('max-width 1200px');
+    await expect.element(screen.getByTestId('container-size')).toMatchTextContent('max-width 1200px');
   });
 
   test('labels the Tailwind classes and the Bootstrap class they replace', async () => {

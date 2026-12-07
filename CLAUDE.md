@@ -214,7 +214,7 @@ import { Alert } from './Alert';
 describe('Alert', () => {
   test('renders the message inside an alert region', async () => {
     const screen = await render(<Alert message="Changes saved" />);
-    await expect.element(screen.getByRole('alert')).toHaveTextContent('Changes saved');
+    await expect.element(screen.getByRole('alert')).toMatchTextContent('Changes saved');
   });
 
   test('has no dismiss button when onClose is not provided', async () => {
@@ -233,6 +233,7 @@ describe('Alert', () => {
 
 Rules:
 - One `describe('<Name>')` per file, with each `test` named for the behavior it checks ("closes on Escape", not "test 3").
+- Text assertions (Vitest 5): `toHaveTextContent('…')` matches the **whole** text; use `toMatchTextContent('…' | /regex/)` for partial text or a regular expression.
 - Always `await render(...)`. Use `await expect.element(locator)` for DOM assertions, because it retries until the UI settles. Use plain `expect` for mocks and values.
 - Use `userEvent` from `vitest/browser` for the keyboard (`userEvent.tab()`, `userEvent.keyboard('{Escape}')`). Use `locator.click()` for clicks.
 - Query like a user would: `getByRole` with `{ name }` first, then `getByLabelText` or `getByText`. Never query by CSS class, and don't add `data-testid` unless there is no accessible alternative.

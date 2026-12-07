@@ -29,3 +29,6 @@ storybook-static
 # Vitest browser-mode failure artifacts
 __screenshots__/
 .vitest-attachments/
+
+# Vitest 5 cache
+.vitest/

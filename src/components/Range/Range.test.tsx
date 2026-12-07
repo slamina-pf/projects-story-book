@@ -47,7 +47,7 @@ describe('Range', () => {
     await screen.getByRole('slider').click();
     await userEvent.keyboard('{ArrowLeft}');
 
-    await expect.element(screen.getByTestId('out')).toHaveTextContent('49');
+    await expect.element(screen.getByTestId('out')).toMatchTextContent('49');
   });
 
   test('showValue shows the formatted value in a bubble, and screen readers get the same text', async () => {

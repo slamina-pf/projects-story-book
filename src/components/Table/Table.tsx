@@ -195,9 +195,23 @@ export const Table = ({
   );
 
   // Stacked tables need a query container: the responsive wrapper (as in Bootstrap).
+  // A scrolling wrapper must be reachable by keyboard (WCAG 2.1.1, axe `scrollable-region-focusable`),
+  // so responsive wrappers are a focusable, named region with a visible focus ring.
   if (responsiveKey || stackedKey) {
     table = (
-      <div data-table-wrapper="" className={['@container', responsiveKey ? responsiveClasses[responsiveKey] : ''].filter(Boolean).join(' ')}>
+      <div
+        data-table-wrapper=""
+        {...(responsiveKey
+          ? { tabIndex: 0, role: 'region', 'aria-label': typeof caption === 'string' ? caption : 'Table' }
+          : {})}
+        className={[
+          '@container',
+          responsiveKey ? responsiveClasses[responsiveKey] : '',
+          responsiveKey ? 'focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-fg' : ''
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {table}
       </div>
     );

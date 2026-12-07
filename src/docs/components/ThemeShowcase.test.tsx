@@ -66,8 +66,8 @@ describe('ThemeShowcase', () => {
 
     expect(screen.getByRole('listitem').elements()).toHaveLength(themeRoles.length * 2);
     const fgChips = screen.getByRole('listitem', { name: 'primary fg', exact: true }).elements();
-    expect(fgChips[0]).toHaveTextContent('text-primary-fg');
-    expect(fgChips[0]).toHaveTextContent('blue-600');
-    expect(fgChips[1]).toHaveTextContent('blue-400');
+    expect(fgChips[0]).toMatchTextContent('text-primary-fg');
+    expect(fgChips[0]).toMatchTextContent('blue-600');
+    expect(fgChips[1]).toMatchTextContent('blue-400');
   });
 });

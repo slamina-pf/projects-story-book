@@ -33,9 +33,9 @@ describe('Menu', () => {
     const screen = await render(<Menu label="Options" items={items()} />);
     await screen.getByRole('button', { name: 'Options' }).click();
 
-    await expect.element(menu()).toHaveTextContent('Actions');
+    await expect.element(menu()).toMatchTextContent('Actions');
     await expect.element(menu().getByRole('separator')).toBeInTheDocument();
-    await expect.element(page.getByRole('menuitem', { name: /Duplicate/ })).toHaveTextContent('Make a copy');
+    await expect.element(page.getByRole('menuitem', { name: /Duplicate/ })).toMatchTextContent('Make a copy');
     await expect.element(item('Settings')).toHaveAttribute('href', '/settings');
   });
 
