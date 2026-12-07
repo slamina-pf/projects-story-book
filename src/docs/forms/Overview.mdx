@@ -1,0 +1,76 @@
+import { Meta, Canvas, Unstyled } from '@storybook/addon-docs/blocks';
+import * as FieldStories from '../../components/FormField/FormField.stories';
+import { FormField } from '../../components/FormField/FormField';
+import { Input } from '../../components/Input/Input';
+import { Checkbox } from '../../components/Checkbox/Checkbox';
+import { Button } from '../../components/Button/Button';
+
+<Meta title="Forms/Overview" />
+
+# Forms
+
+Form controls from [Bootstrap 6](https://getbootstrap.com/docs/6.0/forms/overview/) (v6.0.0-alpha.2), **transformed to Tailwind and React**. Bootstrap's form classes became components, styled with Tailwind using Bootstrap's values. The behavior of Bootstrap's form plugins (range fill, OTP slots, password scoring) is React state, so there's no extra JavaScript to load.
+
+<Unstyled>
+  <form className="grid max-w-md gap-4" onSubmit={(event) => event.preventDefault()}>
+    <FormField label="Email address" description="We'll never share your email with anyone else.">
+      <Input type="email" />
+    </FormField>
+    <FormField label="Password">
+      <Input type="password" />
+    </FormField>
+    <Checkbox label="Check me out" />
+    <div>
+      <Button label="Submit" />
+    </div>
+  </form>
+</Unstyled>
+
+```tsx
+<form className="grid gap-4">
+  <FormField label="Email address" description="We'll never share your email with anyone else.">
+    <Input type="email" />
+  </FormField>
+  <FormField label="Password">
+    <Input type="password" />
+  </FormField>
+  <Checkbox label="Check me out" />
+  <Button label="Submit" />
+</form>
+```
+
+## Components
+
+| Bootstrap 6 | Component | Page |
+|---|---|---|
+| `.form-field`, `.form-label`, `.form-text`, `.form-group` | `FormField`, `FormGroup` | [Field](?path=/docs/forms-field--docs) |
+| `.form-control` (input, textarea, select) | `Input`, `Textarea`, `Select` | [Form control](?path=/docs/forms-form-control--docs) |
+| `.check` | `Checkbox` | [Checkbox](?path=/docs/forms-checkbox--docs) |
+| `.radio` | `Radio` | [Radio](?path=/docs/forms-radio--docs) |
+| `.switch` | `Switch` | [Switch](?path=/docs/forms-switch--docs) |
+| `.form-range` (+ JS plugin) | `Range` | [Range](?path=/docs/forms-range--docs) |
+| `.input-group`, `.input-group-text` | `InputGroup`, `InputGroupText`, `InputGroupButton` | [Input group](?path=/docs/forms-input-group--docs) |
+| `.form-floating` | `FloatingLabel` | [Floating labels](?path=/docs/forms-floating-labels--docs) |
+| `.form-adorn` | `Input` with `startAdornment` / `endAdornment` | [Form adorn](?path=/docs/forms-form-adorn--docs) |
+| `.otp` (+ JS plugin) | `OtpInput` | [OTP input](?path=/docs/forms-otp-input--docs) |
+| `.strength` (+ JS plugin) | `PasswordStrength`, `scorePassword()` | [Password strength](?path=/docs/forms-password-strength--docs) |
+| `.combobox`, datepicker | Phase 2 (coming next) | |
+
+All controls accept their native HTML attributes (`name`, `value`, `onChange`, `required`, `autoComplete`…) and forward `ref`, so they work with plain forms and form libraries alike.
+
+## Disabled forms
+
+Use the native `disabled` attribute on a control. A `<fieldset disabled>` disables every native control inside it, which is browser behavior, so it works the same here.
+
+```tsx
+<fieldset disabled>
+  <FormField label="Disabled input"><Input placeholder="Disabled input" /></FormField>
+  <Checkbox label="Can't check this" />
+</fieldset>
+```
+
+## Accessibility
+
+- Every control needs a label. Wrap it in `FormField` (visible label, recommended), or give it `aria-label` when there's no room for one (Bootstrap's `.visually-hidden` label or `aria-label` fallbacks).
+- `FormField` connects the label, the description and the error to the control (`id`, `aria-describedby`, `aria-invalid`), so screen readers announce them together.
+- Focus is always visible: a 2px outline in `primary-fg`. This differs from Bootstrap's 3px translucent ring, which is under 3:1 against white.

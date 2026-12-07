@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as FieldStories from '../../components/FormField/FormField.stories';
+import * as CheckboxStories from '../../components/Checkbox/Checkbox.stories';
+import * as RadioStories from '../../components/Radio/Radio.stories';
+
+<Meta title="Forms/Field" />
+
+# Field
+
+**New in Bootstrap 6.** `.form-field` is a wrapper that lays out a label, a control, a description and validation feedback. Here it is the `FormField` component, which also *wires them together* for assistive technology: it generates the `id`, links the label, and sets `aria-describedby` and `aria-invalid` on the control inside.
+
+<Canvas of={FieldStories.WithDescription} />
+
+```tsx
+<FormField label="Email address" description="We'll never share your email with anyone else.">
+  <Input type="email" />
+</FormField>
+```
+
+## How it works
+
+- A grid with a `.5rem` gap (`grid gap-2`). The label is weight 500 (`font-medium`), and the description (Bootstrap's `.form-text`) is `text-sm text-fg-2`.
+- Any control works inside it: `Input`, `Textarea`, `Select`, `Range`, `InputGroup`, `OtpInput`. It receives the field's `id`, `size`, `required` and validation state.
+- Checkboxes, radios and switches lay themselves out in Bootstrap's two-column form (control | label + description), so they don't need a `FormField`.
+
+## Grouped
+
+Bootstrap's `.form-group` puts several fields under one label. Use `FormGroup`, a `<fieldset>` with a `<legend>`, so screen readers announce the group name with each control:
+
+<Canvas of={FieldStories.Group} />
+
+<Canvas of={RadioStories.Group} />
+
+## Group cards
+
+Bootstrap's `.form-field-card`: the whole card is clickable, and it's tinted when checked. Use `card` on `Checkbox`, `Radio` or `Switch`:
+
+<Canvas of={RadioStories.Cards} />
+
+## Descriptions and validation
+
+<Canvas of={FieldStories.Invalid} />
+
+<Canvas of={FieldStories.Valid} />
+
+See [Validation](?path=/docs/forms-validation--docs).
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="form-field">` | `<FormField label="…">` |
+| `<label class="form-label" for="id">` | the `label` prop (the `for`/`id` pair is generated) |
+| `<div class="form-text" id="help">` + `aria-describedby="help"` | the `description` prop (linked automatically) |
+| `.invalid-feedback` / `.valid-feedback` | `error` / `validFeedback` |
+| `.form-group` + label | `<FormGroup legend="…">` (a fieldset) |
+| `.form-field-card` / `.form-field-content` | `card` on `Checkbox` / `Radio` / `Switch`; `description` |

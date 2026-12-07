@@ -39,3 +39,6 @@ export const DeepTrail: Story = {
     ]
   }
 };
+
+export const TextDivider: Story = { args: { ...Default.args, divider: '/' } };
+export const CustomDivider: Story = { args: { ...Default.args, divider: '›' } };

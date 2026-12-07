@@ -1,0 +1,111 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+
+<Meta title="Content/Prose" />
+
+# Prose
+
+**New in Bootstrap 6.** Wrap long-form content (articles, docs, CMS or Markdown output) in `prose`, and plain HTML gets readable typography without a class on every element. [Bootstrap's `.prose`](https://getbootstrap.com/docs/6.0/content/prose/) (v6.0.0-alpha.2) is a **Tailwind utility** here (`@utility prose` in `src/styles/prose.css`), with Bootstrap's values.
+
+## How it works
+
+- It sets a base font size and line height, and stacks its children in a flex column with one shared **gap** (`1rem × 1.5 = 1.5rem`) instead of margins.
+- On large screens (`lg`, 1024px and up) the line height opens up to `1.625`.
+- Headings get medium weight and tighter line height. They pull the next element closer (negative bottom margin) and get extra space above when they start a new section.
+- It normalizes list spacing, spaces the children of blockquotes and `<details>`, and keeps images and videos inside the content width without distorting them.
+- Its width is capped at `1000px` and centered.
+- Because Tailwind's Preflight (not Bootstrap's Reboot) is the global reset, `prose` also brings back the Reboot element styles it relies on: list bullets and indentation, description-list spacing, and link colors.
+
+## Example
+
+<Unstyled>
+  <LayoutExample
+    plain
+    html={`<article class="prose">
+<h1>Getting started with the design system</h1>
+<p>This page is plain HTML inside <code>prose</code>. Headings, paragraphs, <a href="#">links</a>, <strong>strong text</strong>, <em>emphasis</em> and <mark>highlights</mark> are all styled, with no classes on the elements.</p>
+<h2>Why prose?</h2>
+<p>Long-form content often comes from Markdown or a CMS, where you can't add classes. Prose gives it consistent spacing and typography.</p>
+<ul>
+<li>Lists get bullets and indentation</li>
+<li>Items are spaced evenly
+<ul>
+<li>Nested lists too</li>
+</ul>
+</li>
+</ul>
+<ol>
+<li>Ordered lists are numbered</li>
+<li>Second step</li>
+</ol>
+<blockquote>
+<p>Good typography is invisible. Bad typography is everywhere.</p>
+</blockquote>
+<h3>A table</h3>
+<table>
+<caption>Plain tables get simple borders</caption>
+<thead><tr><th>Token</th><th>Value</th></tr></thead>
+<tbody><tr><td>content-gap</td><td>1.5rem</td></tr><tr><td>max-width</td><td>1000px</td></tr></tbody>
+</table>
+<h3>Description list</h3>
+<dl>
+<dt>Prose</dt>
+<dd>A wrapper that styles long-form HTML.</dd>
+<dt>not-prose</dt>
+<dd>Opts a subtree out.</dd>
+</dl>
+<hr>
+<h4>Code</h4>
+<pre><code>&lt;article class="prose"&gt;…&lt;/article&gt;</code></pre>
+<details>
+<summary>A disclosure</summary>
+<p>Paragraphs inside it keep space between them.</p>
+<p>Like this one.</p>
+</details>
+</article>`}
+  />
+</Unstyled>
+
+## Inline HTML elements
+
+Inline elements (`mark`, `kbd`, `code`, `abbr`, `small`, `sub`, `sup`, `strong`, `em`, `del`, `ins`) look the same inside and outside `prose`, because they're styled globally by [Reboot](?path=/docs/content-reboot--docs).
+
+## Opting out with `not-prose`
+
+Anything inside a `not-prose` element is left alone, for example a component or a card in the middle of an article. Elements with their own `class` are also left alone (headings, lists, links and tables), so your classes always win. A `prose` inside a `not-prose` does **not** turn prose back on.
+
+<Unstyled>
+  <LayoutExample
+    plain
+    html={`<article class="prose">
+<p>This paragraph is prose.</p>
+<div class="not-prose rounded-lg border border-border p-4">
+<h2>Not prose</h2>
+<ul><li>This list keeps Tailwind's defaults.</li></ul>
+</div>
+<p>Back to prose.</p>
+</article>`}
+  />
+</Unstyled>
+
+## Images
+
+Images and videos keep their aspect ratio when the content gets narrower, and small images keep their own width instead of stretching. No classes are needed.
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `<div class="prose">` | `<div class="prose">`, a Tailwind utility with Bootstrap's values |
+| `.not-prose` | `not-prose` |
+| `--content-font-size: 1rem`, `--content-line-height: 1.5` (`1.625` from 1024px) | same, as CSS variables on the wrapper (`lg:` from 1024px) |
+| `--content-gap: font-size × line-height` | same |
+| `--heading-color: light-dark(gray-900, white)` | `text-heading` (switches in dark mode) |
+| `--link-color`, `--link-hover-color` | `text-link`, `text-link-hover` |
+| `max-width: 1000px; margin-inline: auto` | same |
+
+> Tailwind's official typography plugin also uses the class name `prose`. This library doesn't use that plugin. Its `prose` is Bootstrap's, so the two shouldn't be combined.
+
+## Customizing
+
+Change the variables on the wrapper, for example `prose [--content-font-size:1.125rem]` or `prose [--content-line-height:1.75]`. The colors come from the theme (`heading`, `link`, `border`, `fg-3`), so they follow dark mode and the [Theme](?path=/docs/customize-theme--docs) tokens.

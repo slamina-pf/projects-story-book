@@ -1,0 +1,45 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/Switch/Switch.stories';
+
+<Meta title="Forms/Switch" />
+
+# Switch
+
+Bootstrap 6's `.switch` as the `Switch` component: the control, its label and an optional description in Bootstrap's two-column layout, wired together for screen readers.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Checked} />
+
+A real checkbox with `role="switch"` (announced as "on/off"), invisible, laid over the drawn track. The thumb is the track's `::before`.
+
+## Description and disabled
+
+<Canvas of={Stories.WithDescription} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.DisabledChecked} />
+
+## Theme colors
+
+<Canvas of={Stories.Success} />
+
+<Canvas of={Stories.Info} />
+
+## Sizes
+
+Track height 1rem / 1.25rem / 1.5rem, width ×1.75 (Bootstrap's `--switch-height` / `--switch-width`):
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="switch"><input type="checkbox" role="switch" switch></div>` + `<label>` | `<Switch label="…" />` |
+| `.theme-*` on `.switch` | `variant` |
+| `.switch-sm` / `.switch-lg` | `size="small"` / `"large"` |
+| `--switch-width`, `--switch-indicator-width` (custom width) | the `--switch-h` variable drives all sizes |

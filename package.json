@@ -2,6 +2,9 @@
   "name": "@slamina-pf/projects-story-book",
   "version": "0.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"
   },
@@ -23,16 +26,27 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "typecheck": "tsc -b",
     "preview": "vite preview",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "test": "vitest --run",
+    "test:unit": "vitest --run --project unit",
+    "tokens": "npm run tokens:colors && npm run tokens:theme && npm run tokens:layout && npm run tokens:typography",
+    "tokens:colors": "node scripts/generate-color-css.ts",
+    "tokens:theme": "node scripts/generate-theme-css.ts",
+    "tokens:layout": "node scripts/generate-layout-css.ts",
+    "tokens:typography": "node scripts/generate-typography-css.ts",
+    "check:tokens": "node scripts/check-tokens.mjs",
+    "check:dts": "node scripts/check-dts.mjs",
+    "ci": "npm run lint && npm run typecheck && npm run check:tokens && npm test && npm run build && npm run check:dts && npm run build-storybook"
   },
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@chromatic-com/storybook": "latest",
+    "@chromatic-com/storybook": "^5.3.1",
     "@storybook/addon-a11y": "^10.6.0",
     "@storybook/addon-docs": "^10.6.0",
     "@storybook/addon-mcp": "^10.6.0",
@@ -43,10 +57,10 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
-    "@vitest/browser-playwright": "latest",
-    "@vitest/coverage-v8": "latest",
+    "@vitest/browser-playwright": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.11",
     "oxlint": "^1.81.0",
-    "playwright": "latest",
+    "playwright": "^1.63.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "storybook": "^10.6.0",
@@ -54,6 +68,10 @@
     "typescript": "~6.0.2",
     "vite": "^8.3.0",
     "vite-plugin-dts": "^5.1.1",
-    "vitest": "latest"
+    "vitest": "^4.1.11",
+    "vitest-browser-react": "^2.3.0"
+  },
+  "dependencies": {
+    "@floating-ui/react": "^0.27.20"
   }
 }

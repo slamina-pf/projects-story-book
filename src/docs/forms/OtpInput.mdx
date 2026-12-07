@@ -1,0 +1,62 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/OtpInput/OtpInput.stories';
+
+<Meta title="Forms/OTP input" />
+
+# OTP input
+
+**New in Bootstrap 6.** A field for one-time codes and PINs. Like Bootstrap's, it is **one real input** laid over the visual slots. That way:
+- phones can autofill the code from an SMS (`autocomplete="one-time-code"`),
+- pasting works (non-matching characters are dropped: "123-456" becomes 123456),
+- screen readers see one ordinary text field.
+
+Clicking a slot puts the caret there, and typing over a filled slot replaces that character.
+
+<Canvas of={Stories.Default} />
+
+## Connected inputs
+
+<Canvas of={Stories.Connected} />
+
+## Four-digit PIN, separators, alphanumeric
+
+<Canvas of={Stories.FourDigitPin} />
+
+<Canvas of={Stories.WithSeparator} />
+
+<Canvas of={Stories.Alphanumeric} />
+
+## Masking
+
+<Canvas of={Stories.Masked} />
+
+## Sizes, disabled, validation
+
+<Canvas of={Stories.Small} />
+
+<Canvas of={Stories.Large} />
+
+<Canvas of={Stories.Disabled} />
+
+<Canvas of={Stories.Invalid} />
+
+## With a label
+
+```tsx
+<FormField label="Verification code" description="We sent it to your phone." error="That code didn't work." invalid={failed}>
+  <OtpInput onComplete={verify} />
+</FormField>
+```
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="otp" data-bs-otp><input class="otp-input" maxlength="6">` | `<OtpInput length={6} />` |
+| `.otp-connected` | `connected` |
+| `data-bs-groups="[3,3]"` (+ separator) | `groups={[3, 3]}`, `separator` |
+| `data-bs-type` numeric / alphanumeric / alpha | `type` |
+| `data-bs-mask="true"` | `mask` |
+| `.otp-sm` / `.otp-lg` | `size="small"` / `"large"` (Bootstrap's `lg` equals the default, so here `large` is 3.25rem) |
+| `input.bs.otpInput` / `complete.bs.otpInput` | `onChange(value)` / `onComplete(value)` |
+| slot 2.75rem, gap .5rem, active slot gets the focus ring | `size-(--otp-size)`, `gap-2`, `outline-primary-fg` |

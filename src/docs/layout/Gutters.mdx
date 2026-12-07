@@ -1,0 +1,149 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+import { GutterTable } from '../components/layout/LayoutTables';
+
+<Meta title="Layout/Gutters" />
+
+# Gutters
+
+Gutters are the space between columns. [Bootstrap 6](https://getbootstrap.com/docs/6.0/layout/gutters/) (v6.0.0-alpha.2) builds them with native CSS `gap` on the row: no negative margins, no column padding. That's exactly Tailwind's `gap` utilities, so gutters are **plain Tailwind `gap-*`**.
+
+## How they work
+
+- **The default gutter is 1.5rem (24px): `gap-6`.**
+- Bootstrap's `.g-*`, `.gx-*` and `.gy-*` use its spacer scale. Every Bootstrap spacer lands exactly on Tailwind's spacing scale (multiples of 0.25rem), so each one has an exact Tailwind class. See the [table below](#spacer-scale).
+- Columns have no padding and rows have no negative margins, so nothing overflows the container.
+
+## Horizontal gutters
+
+Bootstrap's `.gx-*` sets the space between columns: Tailwind's `gap-x-*`.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="container">
+  <div class="row gx-5">
+    <div class="col">Custom column padding</div>
+    <div class="col">Custom column padding</div>
+  </div>
+</div>`}
+    html={`<div class="container">
+  <div class="grid grid-flow-col auto-cols-fr gap-x-4">
+    <div>gap-x-4 (Bootstrap gx-5 = 1rem)</div>
+    <div>gap-x-4</div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## Vertical gutters
+
+Bootstrap's `.gy-*` sets the space between rows of wrapped columns: Tailwind's `gap-y-*`.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="container">
+  <div class="row gy-5">
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+  </div>
+</div>`}
+    html={`<div class="container">
+  <div class="grid grid-cols-12 gap-y-4">
+    <div class="col-span-6">gap-y-4 (Bootstrap gy-5)</div>
+    <div class="col-span-6">gap-y-4</div>
+    <div class="col-span-6">gap-y-4</div>
+    <div class="col-span-6">gap-y-4</div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## Horizontal and vertical gutters
+
+Bootstrap's `.g-*` sets both: Tailwind's `gap-*`.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="container">
+  <div class="row g-2">
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+    <div class="col-6">Custom column padding</div>
+  </div>
+</div>`}
+    html={`<div class="container">
+  <div class="grid grid-cols-12 gap-1.5">
+    <div class="col-span-6">gap-1.5 (Bootstrap g-2 = 0.375rem)</div>
+    <div class="col-span-6">gap-1.5</div>
+    <div class="col-span-6">gap-1.5</div>
+    <div class="col-span-6">gap-1.5</div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## Row columns gutters
+
+Gutters work with row columns, and they're responsive.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="container">
+  <div class="row row-cols-2 lg:row-cols-5 g-2 lg:g-3">
+    <div class="col">Row column</div>
+    <div class="col">Row column</div>
+    …
+  </div>
+</div>`}
+    html={`<div class="container">
+  <div class="grid grid-cols-2 gap-1.5 lg:grid-cols-5 lg:gap-2">
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+    <div>Row column</div>
+  </div>
+</div>`}
+  />
+</Unstyled>
+
+## No gutters
+
+Bootstrap's `.g-0` removes the gaps: Tailwind's `gap-0`.
+
+<Unstyled>
+  <LayoutExample
+    bootstrap={`<div class="row g-0">
+  <div class="sm:col-6 md:col-8">.sm:col-6 .md:col-8</div>
+  <div class="col-6 md:col-4">.col-6 .md:col-4</div>
+</div>`}
+    html={`<div class="grid grid-cols-12 gap-0">
+  <div class="col-span-12 sm:col-span-6 md:col-span-8">sm:col-span-6 md:col-span-8</div>
+  <div class="col-span-6 md:col-span-4">col-span-6 md:col-span-4</div>
+</div>`}
+  />
+</Unstyled>
+
+## Column widths and offsets
+
+Column widths and offsets already take the gap into account. In Bootstrap 6 a span of *s* columns is `(row width + gap) × s / 12 − gap`. CSS grid tracks follow the same formula, so `col-span-*` and `col-start-*` stay aligned with any `gap-*`.
+
+## Spacer scale
+
+The full mapping, generated from `src/tokens/layout.ts`:
+
+<Unstyled>
+  <GutterTable />
+</Unstyled>
+
+## Change the gutters
+
+There's no Sass map to edit. Change the gutter by changing the class: `gap-6` is the default, and any Tailwind spacing value works, including responsive ones (`gap-4 lg:gap-8`) and arbitrary ones (`gap-[1.125rem]`). For a custom value in your own CSS, use `gap: --spacing(6)`. Bootstrap's `--bs-gutter-x` / `--bs-gutter-y` custom properties have no equivalent, because a Tailwind class sets `column-gap` / `row-gap` directly.

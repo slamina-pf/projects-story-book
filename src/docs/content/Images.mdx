@@ -1,0 +1,79 @@
+import { Meta, Unstyled, Canvas } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+import * as ImageStories from '../../components/Image/Image.stories';
+import * as FigureStories from '../../components/Figure/Figure.stories';
+
+<Meta title="Content/Images" />
+
+# Images
+
+Responsive images, thumbnails, alignment and figures from [Bootstrap 6](https://getbootstrap.com/docs/6.0/content/images/) (v6.0.0-alpha.2), **transformed to Tailwind**: the [`Image`](?path=/docs/components-image--docs) and [`Figure`](?path=/docs/components-figure--docs) components, plus Tailwind utilities.
+
+## Responsive images
+
+Bootstrap makes images responsive with the opt-in `.img-fluid` (`max-width: 100%; height: auto`). **In Tailwind that's the default**: Preflight gives every `<img>` and `<video>` exactly these styles, so images never overflow their container and keep their aspect ratio. To let an image overflow on purpose, use `max-w-none`.
+
+<Canvas of={ImageStories.Fluid} />
+
+Always pass `width` and `height` (the intrinsic size). The browser then reserves the right space before the image loads.
+
+## Image thumbnails
+
+Bootstrap's `.img-thumbnail` (padding `.25rem`, 1px border, `.5rem` radius, small shadow) is `thumbnail` on `Image`:
+
+<Canvas of={ImageStories.Thumbnail} />
+
+## Aligning images
+
+Use Tailwind's float, margin and text utilities, as in Bootstrap:
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<img src="…" class="rounded float-start" alt="…">
+<img src="…" class="rounded float-end" alt="…">
+<img src="…" class="rounded mx-auto d-block" alt="…">
+<div class="text-center"><img src="…" class="rounded" alt="…"></div>`}
+    html={`<div class="flow-root">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='100%25' height='100%25' fill='oklch(0.6 0.02 245)'/%3E%3C/svg%3E" width="160" height="100" class="float-start rounded-lg" alt="Left">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='100%25' height='100%25' fill='oklch(0.6 0.02 245)'/%3E%3C/svg%3E" width="160" height="100" class="float-end rounded-lg" alt="Right">
+</div>
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='100%25' height='100%25' fill='oklch(0.6 0.02 245)'/%3E%3C/svg%3E" width="160" height="100" class="mx-auto mt-4 rounded-lg" alt="Centered block">
+<div class="mt-4 text-center">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='100'%3E%3Crect width='100%25' height='100%25' fill='oklch(0.6 0.02 245)'/%3E%3C/svg%3E" width="160" height="100" class="inline-block rounded-lg" alt="Centered inline">
+</div>`}
+  />
+</Unstyled>
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `.float-start` / `.float-end` | `float-start` / `float-end` (wrap in `flow-root` to contain the floats; Bootstrap's `.d-flow-root`) |
+| `.mx-auto .d-block` | `mx-auto` (Preflight already makes images `block`) |
+| `.text-center` on the parent | `text-center` on the parent, plus `inline-block` on the image |
+| `.rounded` | `rounded-lg`, or `rounded` on `Image` |
+
+## Figures
+
+Bootstrap's `.figure`, `.figure-img` and `.figure-caption` are the `Figure` component: a flex column with a `.5rem` gap, a fluid image, and a small caption in `fg-3`.
+
+<Canvas of={FigureStories.Default} />
+
+<Canvas of={FigureStories.CaptionEnd} />
+
+| Bootstrap 6 | `Figure` |
+|---|---|
+| `<figure class="figure">` | `<Figure src alt caption />` |
+| `<img class="figure-img img-fluid rounded">` | always fluid; `rounded` |
+| `<figcaption class="figure-caption text-end">` | `captionAlign="end"` |
+| `--figure-gap: .5rem`, caption `font-size: sm`, `color: fg-3` | `gap-2`, `text-sm text-fg-3` |
+
+## Picture
+
+With `<picture>` and several `<source>`s, put the classes on the `<img>`, never on `<picture>` (same advice as Bootstrap). The `Image` component renders a plain `<img>`, so for art direction write the markup directly:
+
+```html
+<picture>
+  <source srcset="photo.avif" type="image/avif">
+  <img src="photo.jpg" width="800" height="600" class="rounded-lg" alt="…">
+</picture>
+```

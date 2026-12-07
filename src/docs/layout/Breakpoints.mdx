@@ -1,0 +1,80 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { BreakpointIndicator } from '../components/layout/BreakpointIndicator';
+import { BreakpointTable } from '../components/layout/LayoutTables';
+
+<Meta title="Layout/Breakpoints" />
+
+# Breakpoints
+
+Breakpoints are the widths at which the layout changes. We use the values from [Bootstrap 6](https://getbootstrap.com/docs/6.0/layout/breakpoints/) (v6.0.0-alpha.2), **transformed to Tailwind**: they are Tailwind's `--breakpoint-*` theme variables, so you use them as Tailwind's responsive variants (`sm:`, `md:`, …).
+
+<Unstyled>
+  <BreakpointIndicator />
+</Unstyled>
+
+Resize the browser, or use Storybook's viewport toolbar, to watch the indicator change. It is built only from Tailwind variants (`hidden sm:inline md:hidden`, …).
+
+## Core concepts
+
+- **Mobile first:** unprefixed classes apply at every width. A prefixed class such as `md:grid-cols-2` applies from that breakpoint **up**.
+- **Six tiers:** five breakpoints plus "extra small" (everything below `sm`).
+- **Same numbers as Tailwind, except `sm`:** Bootstrap's `sm` is **576px** (Tailwind's default is 640px). `md`, `lg`, `xl` and `2xl` are identical in both.
+
+## Available breakpoints
+
+<Unstyled>
+  <BreakpointTable />
+</Unstyled>
+
+The values live in `src/tokens/layout.ts` and are generated into `src/styles/layout.css` (`npm run tokens:layout`). They're stored in rem (px ÷ 16), like Tailwind's own breakpoints, so the variants sort correctly.
+
+## Media queries
+
+Bootstrap's Sass mixins become Tailwind variants. In markup:
+
+| Bootstrap 6 mixin | Media query | Tailwind variant | Example |
+|---|---|---|---|
+| `media-breakpoint-up(md)` | `(width >= 768px)` | `md:` | `md:grid-cols-2` |
+| `media-breakpoint-down(md)` | `(width < 768px)` | `max-md:` | `max-md:hidden` |
+| `media-breakpoint-only(md)` | `(width >= 768px) and (width < 1024px)` | `md:max-lg:` | `md:max-lg:text-sm` |
+| `media-breakpoint-between(md, xl)` | `(width >= 768px) and (width < 1280px)` | `md:max-xl:` | `md:max-xl:gap-4` |
+
+> Bootstrap 6 names its `down` mixins by the breakpoint they stop *at*, using the modern range syntax `(width < 768px)`. Tailwind's `max-md:` produces exactly the same query.
+
+In your own CSS, use Tailwind's `@variant` (or `theme()` for the raw value) instead of Bootstrap's mixins:
+
+```css
+.sidebar {
+  display: none;
+
+  @variant md {            /* @include media-breakpoint-up(md) */
+    display: block;
+  }
+  @variant max-lg {        /* @include media-breakpoint-down(lg) */
+    width: 100%;
+  }
+}
+
+@media (width >= theme(--breakpoint-xl)) { /* … */ }
+```
+
+## Container queries
+
+Bootstrap 6 adds container queries that reuse the breakpoint values. Tailwind has container queries built in: `@container` marks the container, and `@`-prefixed variants respond to its width.
+
+| Bootstrap 6 | Tailwind |
+|---|---|
+| `@include set-container()` (`container-type: inline-size`) | `@container` |
+| `@include set-container(inline-size, sidebar)` | `@container/sidebar` |
+| `container-breakpoint-up(md)` → `@container (width >= 768px)` | `@min-[768px]:` |
+| `container-breakpoint-down(lg)` → `@container (width < 1024px)` | `@max-[1024px]:` |
+| `container-breakpoint-between(md, xl)` | `@min-[768px]:@max-[1280px]:` |
+| named: `@container sidebar (width >= 768px)` | `@min-[768px]/sidebar:` |
+
+Tailwind's named container sizes (`@md:`, `@lg:`, …) are **not** Bootstrap's breakpoints (for example, `@md` is 28rem / 448px). To match Bootstrap exactly, use the arbitrary `@min-[768px]:` form above.
+
+```html
+<div class="@container">
+  <div class="grid grid-cols-1 @min-[768px]:grid-cols-3">…</div>
+</div>
+```

@@ -1,49 +1,42 @@
+import { focusRingClasses } from '../variantStyles';
+
 export interface ButtonCloseProps {
-  /** Size of the button (affects hit-target padding and icon size) */
+  /** Size of the icon: 1rem, 1.25rem (Bootstrap's default) or 1.5rem */
   size?: 'small' | 'medium' | 'large';
-  /** Accessible label (also used as aria-label since this is icon-only) */
+  /** Accessible name (the button only shows an icon) */
   label?: string;
-  /** Optional click handler */
+  /** Disabled state */
+  disabled?: boolean;
+  /** Click handler */
   onClick?: () => void;
 }
 
+/*
+ * Bootstrap 6 .btn-close (scss/buttons/_close.scss): an icon-only button in the body text color at
+ * 50% opacity (75% on hover, 85% on focus, 25% disabled), radius .375rem, no padding.
+ * The icon inherits the color, so it works in dark mode and inside colored components.
+ */
 const sizeClasses: Record<NonNullable<ButtonCloseProps['size']>, string> = {
-  small: 'p-1',
-  medium: 'p-1.5',
-  large: 'p-2'
+  small: 'size-4',
+  medium: 'size-5',
+  large: 'size-6'
 };
 
-const iconSizeClasses: Record<NonNullable<ButtonCloseProps['size']>, string> = {
-  small: 'h-3.5 w-3.5',
-  medium: 'h-4 w-4',
-  large: 'h-5 w-5'
-};
-
-export const ButtonClose = ({ size = 'medium', label = 'Close', onClick }: ButtonCloseProps) => {
+export const ButtonClose = ({ size = 'medium', label = 'Close', disabled = false, onClick }: ButtonCloseProps) => {
   return (
     <button
       type="button"
       aria-label={label}
       onClick={onClick}
+      disabled={disabled}
       className={[
-        'inline-flex cursor-pointer items-center justify-center rounded-full border-0 bg-transparent text-gray-500 transition-colors',
-        'hover:bg-gray-200 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-200',
-        'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600',
-        sizeClasses[size]
+        'inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md border-0 bg-transparent p-0 text-current opacity-50 transition-opacity',
+        'hover:opacity-75 focus-visible:opacity-85 disabled:pointer-events-none disabled:opacity-25',
+        focusRingClasses
       ].join(' ')}
     >
-      <svg
-        className={iconSizeClasses[size]}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth={2}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <line x1="18" y1="6" x2="6" y2="18" />
-        <line x1="6" y1="6" x2="18" y2="18" />
+      <svg className={sizeClasses[size]} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden="true">
+        <path d="m4.5 4.5 7 7m0-7-7 7" />
       </svg>
     </button>
   );

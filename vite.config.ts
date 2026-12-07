@@ -19,9 +19,14 @@ export default defineConfig({
     dts({
       tsconfigPath: path.resolve(dirname, 'tsconfig.app.json'),
       include: ['src'],
-      exclude: ['**/*.stories.tsx', 'src/App.tsx', 'src/main.tsx']
+      exclude: ['**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx', 'src/test/**', 'src/docs/**', 'src/tokens/**', 'src/App.tsx', 'src/main.tsx']
     })
   ],
+  // Pre-bundle runtime deps up front: if Vite discovers them mid-test-run it re-optimizes and the
+  // browser ends up with two copies of React ("Cannot read properties of null (reading 'useContext')").
+  optimizeDeps: {
+    include: ['@floating-ui/react']
+  },
   build: {
     lib: {
       entry: path.resolve(dirname, 'src/index.ts'),
@@ -29,12 +34,28 @@ export default defineConfig({
       fileName: (format) => `index.${format === 'es' ? 'mjs' : 'cjs'}`
     },
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime']
+      external: ['react', 'react-dom', 'react/jsx-runtime', /^@floating-ui\//]
     },
     copyPublicDir: false
   },
   test: {
     projects: [{
+      // Component tests: src/components/<Name>/<Name>.test.tsx, rendered in a real browser
+      extends: true,
+      test: {
+        name: 'unit',
+        include: ['src/**/*.test.{ts,tsx}'],
+        setupFiles: [path.join(dirname, 'src/test/setup.ts')],
+        browser: {
+          enabled: true,
+          headless: true,
+          provider: playwright({}),
+          instances: [{
+            browser: 'chromium'
+          }]
+        }
+      }
+    }, {
       extends: true,
       plugins: [
       // The plugin will run tests for the stories defined in your Storybook config

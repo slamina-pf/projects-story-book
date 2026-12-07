@@ -1,0 +1,135 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { LayoutExample } from '../components/layout/LayoutExample';
+
+<Meta title="Content/Reboot" />
+
+# Reboot
+
+[Bootstrap 6's Reboot](https://getbootstrap.com/docs/6.0/content/reboot/) (v6.0.0-alpha.2) is its element-level reset: it normalizes browsers *and* gives plain HTML sensible styles (heading sizes, paragraph margins, list bullets, link colors…). **Transformed to Tailwind**, it works in two layers:
+
+1. **Tailwind's [Preflight](https://tailwindcss.com/docs/preflight)** stays the global reset. It deliberately strips element styles (an `<h1>` looks like text, a `<ul>` has no bullets), so components and layouts start from zero.
+2. **Bootstrap's additions**, split by how safe they are:
+   - **Global** (`src/styles/reboot.css`, Tailwind's `@layer base`): body typography and colors, inline elements (`mark`, `kbd`, `code`, `abbr`, `small`), and form details. These never fight a component.
+   - **Opt-in** with the [`prose`](?path=/docs/content-prose--docs) utility: heading sizes, paragraph and list spacing, list bullets, link colors, blockquotes, tables. Wrap long-form content in `<article class="prose">`.
+
+## Approach
+
+Bootstrap's Reboot guidelines are Tailwind's habits too:
+
+- Use `rem` for spacing, not `em`: Tailwind's spacing scale is rem.
+- Avoid `margin-top`: in Tailwind, space siblings with `gap-*`/`space-y-*` on the parent (this is also how `prose` spaces its children).
+- Keep `font` declarations to a minimum and inherit: Preflight sets `font: inherit` on form controls.
+
+## Page defaults
+
+| Bootstrap 6 | In this library |
+|---|---|
+| `box-sizing: border-box` on everything | Preflight (same) |
+| `body { font-family: var(--body-font-family) }` | `font-sans`: Bootstrap's native font stack (see [Typography](?path=/docs/content-typography--docs)) |
+| `body { font-size: 1rem; line-height: 1.5 }` | `text-md` (1rem / 1.5) |
+| `body { color: var(--fg-body); background-color: var(--bg-body) }` | `text-foreground bg-background`, switch with dark mode |
+| `-webkit-tap-highlight-color: transparent` | same |
+| `:root { accent-color: var(--primary-base) }` | `accent-color: var(--color-primary)` (checkboxes, radios, ranges) |
+| `iframe { color-scheme: light dark; border: 0 }` | same |
+
+## Native font stack
+
+Bootstrap picks the best system font per OS and skips `system-ui` on purpose. That stack is now Tailwind's `--font-sans`, so `font-sans` (and the page body) use it:
+
+```
+-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans',
+'Liberation Sans', Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+'Noto Color Emoji'
+```
+
+## Inline elements (global)
+
+These are styled everywhere, as in Bootstrap:
+
+<Unstyled>
+  <LayoutExample
+    plain
+    html={`<p>You can use the mark tag to <mark>highlight</mark> text.</p>
+<p>Press <kbd>Ctrl</kbd> + <kbd><kbd>Shift</kbd> + <kbd>P</kbd></kbd> to open the palette.</p>
+<p>Wrap inline snippets of code with <code>&lt;section&gt;</code>.</p>
+<p><abbr title="HyperText Markup Language">HTML</abbr> abbreviations get a dotted underline.</p>
+<p><small>This line of text is meant to be treated as fine print.</small></p>
+<p>H<sub>2</sub>O and E = mc<sup>2</sup></p>
+<p><samp>This text is meant to be treated as sample output from a computer program.</samp></p>
+<p><var>y</var> = <var>m</var><var>x</var> + <var>b</var></p>`}
+  />
+</Unstyled>
+
+| Element | Bootstrap 6 | In this library |
+|---|---|---|
+| `mark` | padding `.1875em`, bg yellow-100 / dark yellow-900 | same, with the `mark` theme color (`bg-mark`) |
+| `kbd` | padding `.125rem .25rem`, `.75em`, bg `fg-2`, text `bg-body`, radius `.25rem` | same (`bg-fg-2 text-background`) |
+| `code` | mono, `.875em`, color `fg-2`, break long words | same (`text-fg-2`) |
+| `pre`, `code`, `kbd`, `samp` | `font-family: var(--font-mono)`, `.875em` | `font-mono` (Bootstrap's stack), `.875em` |
+| `pre` | block, scrolls, `scrollbar-gutter: stable` | same (margins only inside `prose`) |
+| `abbr[title]` | dotted underline, `cursor: help` | same |
+| `small` | `87.5%` | `87.5%` (Preflight's 80% is overridden) |
+| `sub`, `sup` | `.75em`, no line-height, offset `-.25em` / `-.5em` | Preflight (identical) |
+| `b`, `strong` | `font-weight: bolder` | Preflight (identical) |
+| `address` | `font-style: normal` | same |
+
+## Headings, paragraphs, lists, links (opt-in)
+
+In Bootstrap these are styled globally. In this library they're styled **inside `prose`**, and outside it you use Tailwind classes:
+
+<Unstyled>
+  <LayoutExample
+    plain
+    bootstrap={`<h1>Heading</h1>
+<p>Paragraph with a <a href="#">link</a>.</p>
+<ul>
+<li>One</li>
+<li>Two</li>
+</ul>`}
+    html={`<article class="prose">
+<h1>Heading</h1>
+<p>Paragraph with a <a href="#">link</a>.</p>
+<ul>
+<li>One</li>
+<li>Two</li>
+</ul>
+</article>`}
+  />
+</Unstyled>
+
+| Bootstrap 6 Reboot | Outside `prose` (Tailwind classes) | Inside `prose` |
+|---|---|---|
+| `h1`–`h6`: sizes `3xl`…`sm`, weight 500, line-height 1.2, `margin-bottom: .375rem` | `text-3xl font-medium leading-heading mb-1.5` (see [Typography](?path=/docs/content-typography--docs)) | automatic |
+| `p { margin-bottom: 1rem }` | `mb-4`, or `space-y-4` / `gap-4` on the parent | automatic (`gap`) |
+| `ul, ol { padding-inline-start: 1.5rem; margin-bottom: 1rem }` | `list-disc ps-6 mb-4` / `list-decimal ps-6` | automatic |
+| `dt { font-weight: bold }`, `dd { margin-bottom: .375rem }` | `font-bold` / `mb-1.5` | automatic |
+| `a { color: var(--link-color); text-decoration: underline }` | `text-link underline hover:text-link-hover` | automatic |
+| `blockquote { margin: 0 0 1rem }` | the [`Blockquote`](?path=/docs/components-blockquote--docs) component | automatic |
+| `hr { border-top: 1px solid var(--border-color) }` | global border color; spacing `my-4` | automatic |
+| `table { caption-side: bottom; border-collapse: collapse }` | global `caption-side: bottom`; the [`Table`](?path=/docs/components-table--docs) component | automatic |
+| `figure { margin: 0 0 1rem }` | the [`Figure`](?path=/docs/components-figure--docs) component | automatic |
+
+## Forms
+
+| Bootstrap 6 | In this library |
+|---|---|
+| `fieldset`: no border, padding or margin | Preflight (same), plus `min-width: 0` |
+| `label { display: inline-block }` | same |
+| `input, button, select, textarea`: no margin, inherit font | Preflight (same) |
+| `textarea { resize: vertical }` | same |
+| `button:not(:disabled)`, `[role="button"]`: `cursor: pointer` | same (Preflight would show the default arrow) |
+| `button:focus:not(:focus-visible) { outline: 0 }` | same |
+| `legend` styled as a heading | not yet; comes with the Forms section |
+
+## Misc elements
+
+| Bootstrap 6 | In this library |
+|---|---|
+| `summary { cursor: pointer }` | same (Preflight already shows the marker) |
+| `[hidden] { display: none !important }` | Preflight (same) |
+| `iframe { color-scheme: light dark }`; `.color-scheme-light` for embeds without dark mode | global rule; use `scheme-light` (Tailwind) on such an iframe |
+| `img, svg { vertical-align: middle }` | Preflight makes them `display: block` instead, and every image is fluid (see [Images](?path=/docs/content-images--docs)) |
+
+## Customizing
+
+`src/styles/reboot.css` is hand-written CSS in Tailwind's `@layer base` that uses the theme variables (`--color-foreground`, `--font-mono`, …). Change the variables in `src/tokens/*.ts` (then `npm run tokens`), not the rules.

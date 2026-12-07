@@ -17,8 +17,71 @@ export type { BadgeProps } from './components/Badge/Badge';
 export { Breadcrumb } from './components/Breadcrumb/Breadcrumb';
 export type { BreadcrumbProps, BreadcrumbItem } from './components/Breadcrumb/Breadcrumb';
 
-export { Dropdown } from './components/Dropdown/Dropdown';
-export type { DropdownProps, DropdownItem } from './components/Dropdown/Dropdown';
+export { Menu } from './components/Menu/Menu';
+export type { MenuProps, MenuEntry } from './components/Menu/Menu';
+
+export { ButtonGroup, ButtonToolbar } from './components/ButtonGroup/ButtonGroup';
+export type { ButtonGroupProps, ButtonToolbarProps } from './components/ButtonGroup/ButtonGroup';
+export { ToggleButton } from './components/ButtonGroup/ToggleButton';
+export type { ToggleButtonProps } from './components/ButtonGroup/ToggleButton';
+
+export type { ThemeVariant, Appearance, ButtonSize } from './components/variantStyles';
+
+export { Table } from './components/Table/Table';
+export type { TableProps, TableVariant, TableBreakpoint } from './components/Table/Table';
+
+export { Image } from './components/Image/Image';
+export type { ImageProps } from './components/Image/Image';
+
+export { Figure } from './components/Figure/Figure';
+export type { FigureProps } from './components/Figure/Figure';
+
+export { Blockquote } from './components/Blockquote/Blockquote';
+export type { BlockquoteProps } from './components/Blockquote/Blockquote';
+
+// Forms
+export { FormField, FormGroup } from './components/FormField/FormField';
+export type { FormFieldProps, FormGroupProps } from './components/FormField/FormField';
+export type { ControlSize, ControlVariant } from './components/FormField/controlStyles';
+
+export { Input } from './components/Input/Input';
+export type { InputProps } from './components/Input/Input';
+
+export { Textarea } from './components/Textarea/Textarea';
+export type { TextareaProps } from './components/Textarea/Textarea';
+
+export { Select } from './components/Select/Select';
+export type { SelectProps } from './components/Select/Select';
+
+export { Checkbox } from './components/Checkbox/Checkbox';
+export type { CheckboxProps } from './components/Checkbox/Checkbox';
+
+export { Radio } from './components/Radio/Radio';
+export type { RadioProps } from './components/Radio/Radio';
+
+export { Switch } from './components/Switch/Switch';
+export type { SwitchProps } from './components/Switch/Switch';
+
+export { Range } from './components/Range/Range';
+export type { RangeProps, RangeTick } from './components/Range/Range';
+
+export { InputGroup } from './components/InputGroup/InputGroup';
+export type { InputGroupProps } from './components/InputGroup/InputGroup';
+export { InputGroupText } from './components/InputGroup/InputGroupText';
+export type { InputGroupTextProps } from './components/InputGroup/InputGroupText';
+export { InputGroupButton } from './components/InputGroup/InputGroupButton';
+export type { InputGroupButtonProps } from './components/InputGroup/InputGroupButton';
+
+export { FloatingLabel } from './components/FloatingLabel/FloatingLabel';
+export type { FloatingLabelProps } from './components/FloatingLabel/FloatingLabel';
+
+export { OtpInput } from './components/OtpInput/OtpInput';
+export type { OtpInputProps } from './components/OtpInput/OtpInput';
+
+export { PasswordStrength } from './components/PasswordStrength/PasswordStrength';
+export type { PasswordStrengthProps } from './components/PasswordStrength/PasswordStrength';
+export { scorePassword, passwordCriteria } from './components/PasswordStrength/scorePassword';
+export type { PasswordScore, PasswordStrengthLevel } from './components/PasswordStrength/scorePassword';
 
 export { ThemeProvider, useTheme } from './theme/ThemeProvider';
 export type { Theme } from './theme/ThemeProvider';

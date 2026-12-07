@@ -34,3 +34,22 @@ export const Warning: Story = {
 export const Info: Story = {
   args: { variant: 'info' },
 };
+
+export const Accent: Story = { args: { variant: 'accent' } };
+export const Inverse: Story = { args: { variant: 'inverse' } };
+export const SubtleAppearance: Story = { args: { appearance: 'subtle' } };
+export const OutlineAppearance: Story = { args: { appearance: 'outline' } };
+export const Pill: Story = { args: { pill: true, label: '99+' } };
+export const Large: Story = { args: { size: 'large' } };
+
+/** Badges scale with the surrounding text. */
+export const InHeading: Story = {
+  render: (args) => (
+    <h2 className="text-2xl font-medium">
+      Example heading <Badge {...args} />
+    </h2>
+  )
+};
+
+/** A count with screen-reader context. */
+export const WithScreenReaderLabel: Story = { args: { label: '4', srLabel: 'unread messages', variant: 'danger', pill: true } };

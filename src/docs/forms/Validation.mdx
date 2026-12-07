@@ -1,0 +1,57 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as FieldStories from '../../components/FormField/FormField.stories';
+import * as InputStories from '../../components/Input/Input.stories';
+import * as CheckboxStories from '../../components/Checkbox/Checkbox.stories';
+import * as OtpStories from '../../components/OtpInput/OtpInput.stories';
+
+<Meta title="Forms/Validation" />
+
+# Validation
+
+Two ways to show validation, as in Bootstrap 6.
+
+## Client-side (browser)
+
+Bootstrap 6 opts a form into styling with `data-bs-validate` and uses the browser's `:user-invalid` state. That state only applies *after the user has interacted*, so fields aren't red before anyone types. Here the attribute is `data-validate`, and the styling is Tailwind's `user-invalid:` variant. Add `noValidate` to replace the browser's own tooltips with your messages.
+
+<Canvas of={FieldStories.ClientSideValidation} />
+
+```tsx
+<form data-validate noValidate onSubmit={…}>
+  <FormField label="Name" required error="Please enter your name.">
+    <Input />
+  </FormField>
+</form>
+```
+
+`data-validate="valid"` also styles valid fields green (`:user-valid`) and shows their `validFeedback`.
+
+## Server-side
+
+When your own code decides (for example, after the server rejects a value), set `invalid` / `valid` on the `FormField` or on the control. The error is shown, the control gets `aria-invalid="true"`, and the message joins its accessible description.
+
+<Canvas of={FieldStories.Invalid} />
+
+<Canvas of={FieldStories.Valid} />
+
+## Supported controls
+
+Every control has an invalid state: border and focus outline in the danger color, and labels in danger for choices:
+
+<Canvas of={InputStories.Invalid} />
+
+<Canvas of={CheckboxStories.Invalid} />
+
+<Canvas of={OtpStories.Invalid} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<form data-bs-validate novalidate>` | `<form data-validate noValidate>` |
+| `data-bs-validate="valid"` | `data-validate="valid"` |
+| `:user-invalid` styling | `in-data-validate:user-invalid:border-danger-border` (built in) |
+| `.is-invalid` / `.is-valid` | `invalid` / `valid` (sets `aria-invalid` / `data-valid`) |
+| `.invalid-feedback` / `.valid-feedback` | `error` / `validFeedback` on `FormField` |
+| colors: danger / success `border`, `fg`, `focus-ring` | `border-danger-border`, `text-danger-fg`, `outline-danger-fg`; valid text uses `success-fg-emphasis` (Bootstrap's `success-fg` is 4.3:1, under AA) |
+| `.invalid-tooltip` / `.valid-tooltip` | not yet: comes with the tooltip component |

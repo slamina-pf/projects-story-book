@@ -1,0 +1,183 @@
+/*
+ * Prose: Bootstrap 6 (v6.0.0-alpha.2) scss/content/_prose.scss, as a Tailwind utility.
+ *
+ *   <article class="prose"> … long-form HTML … </article>
+ *
+ * Styles plain HTML (headings, paragraphs, lists, links, blockquotes, tables, images, code…) without
+ * classes on every element. Because Tailwind's Preflight (not Bootstrap's Reboot) is the global
+ * reset, the Reboot element styles Bootstrap's prose relies on (list bullets and padding, dl/dd,
+ * pre/address spacing) are included here, scoped to the wrapper.
+ *
+ * Opt out for a subtree with `not-prose`. Elements with a class keep their own styles where Bootstrap
+ * says so (headings, lists, links, tables).
+ */
+
+@utility prose {
+  --content-font-size: 1rem;
+  --content-line-height: 1.5;
+  --content-gap: calc(var(--content-font-size) * var(--content-line-height));
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  max-width: 1000px;
+  margin-inline: auto;
+  font-size: var(--content-font-size);
+  line-height: var(--content-line-height);
+  color: var(--color-foreground);
+
+  @variant lg {
+    --content-font-size: var(--text-md);
+    --content-line-height: 1.625;
+  }
+
+  /* Spacing comes from the flex gap, not margins */
+  & :where(p, ul, ol, dl, pre, table, blockquote, address, figure):not(:where(.not-prose, .not-prose *)) {
+    margin-block: 0;
+  }
+
+  & :where(p):not(:where(.not-prose, .not-prose *)) {
+    text-wrap: pretty;
+  }
+
+  /* Lists (Reboot: padding-inline-start var(--spacer-7) = 1.5rem; Preflight removes the bullets) */
+  & :where(ul):not([class], :where(.not-prose, .not-prose *)) {
+    padding-inline-start: 1.5rem;
+    list-style-type: disc;
+  }
+
+  & :where(ol):not([class], :where(.not-prose, .not-prose *)) {
+    padding-inline-start: 1.5rem;
+    list-style-type: decimal;
+  }
+
+  & :where(ul, ol):not([class], :where(.not-prose, .not-prose *)) li:not(:last-child) {
+    margin-bottom: calc(var(--content-gap) / 4);
+  }
+
+  & :where(li ul, li ol):not(:where(.not-prose, .not-prose *)) {
+    margin-top: calc(var(--content-gap) / 4);
+  }
+
+  /* Description lists (Reboot: dt bold, dd margin-bottom var(--spacer-2); Prose: dt medium) */
+  & :where(dt):not(:where(.not-prose, .not-prose *)) {
+    font-weight: 500;
+  }
+
+  & :where(dd):not(:where(.not-prose, .not-prose *)) {
+    margin-inline-start: 0;
+    margin-bottom: 0.375rem;
+  }
+
+  & :where(hr):not(:where(.not-prose, .not-prose *)) {
+    margin: calc(var(--content-gap) * 1.5) 0;
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  /* Headings */
+  & :where(h1, h2, h3, h4, h5, h6):not([class], :where(.not-prose, .not-prose *)) {
+    margin-top: 0;
+    margin-bottom: calc(var(--content-gap) / -2);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--color-heading);
+  }
+
+  & :where(h1, h2, h3, h4, h5, h6):not([class], :where(.not-prose, .not-prose *)) code {
+    font-weight: 600;
+    color: inherit;
+  }
+
+  & :where(h1, h2):not(:first-child, :where(.not-prose, .not-prose *)) {
+    margin-top: calc(var(--content-gap) * 0.75);
+  }
+
+  & :where(h3, h4, h5, h6):not(:first-child, :where(.not-prose, .not-prose *)) {
+    margin-top: calc(var(--content-gap) * 0.5);
+  }
+
+  & :where(h1):not(:where(.not-prose, .not-prose *)) {
+    font-size: 2.25em;
+    line-height: 1.1;
+  }
+
+  & :where(h2):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.75em;
+  }
+
+  & :where(h3):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.5em;
+  }
+
+  & :where(h4):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.25em;
+  }
+
+  & :where(h5):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1.125em;
+  }
+
+  & :where(h6):not(:where(.not-prose, .not-prose *)) {
+    font-size: 1em;
+  }
+
+  /* Links */
+  & :where(a:not([class])):not(:where(.not-prose, .not-prose *)) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-link) 25%, transparent);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.1s ease-in-out;
+
+    &:hover {
+      color: var(--color-link-hover);
+      text-decoration-color: var(--color-link-hover);
+    }
+  }
+
+  /* Blockquotes and disclosures */
+  & :where(blockquote):not(:where(.not-prose, .not-prose *)) {
+    padding-inline-start: calc(var(--content-gap) / 2);
+    margin: 0;
+    border-inline-start: 4px solid var(--color-border);
+  }
+
+  & :where(blockquote, details):not(:where(.not-prose, .not-prose *)) > :not(:first-child, :where(.not-prose, .not-prose *)) {
+    margin-block-start: calc(var(--content-gap) / 2);
+  }
+
+  & :where(blockquote, details):not(:where(.not-prose, .not-prose *)) > :where(p) {
+    margin-block-end: 0;
+  }
+
+  /* Tables */
+  & :where(table):not(:where(.not-prose, .not-prose *)) {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: collapse;
+  }
+
+  & :where(table:not([class])):not(:where(.not-prose, .not-prose *)) :where(td, th) {
+    padding: 6px 12px;
+    text-align: inherit;
+    border: 1px solid var(--color-border);
+  }
+
+  & :where(table:not([class])):not(:where(.not-prose, .not-prose *)) caption {
+    padding-block: 0.375rem;
+    color: var(--color-fg-3);
+    text-align: start;
+  }
+
+  /* Media */
+  & :where(video, img):not(:where(.not-prose, .not-prose *)) {
+    max-width: 100%;
+    height: auto;
+  }
+
+  & > :where(video, img):not(:where(.not-prose)) {
+    align-self: flex-start;
+  }
+}

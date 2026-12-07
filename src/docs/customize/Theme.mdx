@@ -1,0 +1,134 @@
+import { Meta, Unstyled } from '@storybook/addon-docs/blocks';
+import { ThemeShowcase } from '../components/ThemeShowcase';
+import { ThemeTokenTable } from '../components/ThemeTokenTable';
+
+<Meta title="Customize/Theme" />
+
+# Theme
+
+The theme is a layer on top of the [color palette](?path=/docs/customize-color--docs), following [Bootstrap 6's theme](https://getbootstrap.com/docs/6.0/customize/theme/) (v6.0.0-alpha.2). Components usually don't ask for "blue-600". They ask for a **theme color** (`primary`, `danger`, …) in a **role** (text, subtle background, border, …). Each role has **one value for light mode and one for dark mode**, so the same classes work in both modes.
+
+Bootstrap is only the source of the values. Everything is **transformed to Tailwind**: every theme color × role is a Tailwind theme variable, so you use it like any other Tailwind color.
+
+```tsx
+<div className="bg-primary-bg-subtle text-primary-fg border border-primary-border">…</div>
+// light mode: blue-100 background, blue-600 text, blue-300 border
+// dark mode:  blue-900 background, blue-400 text, blue-600 border (no dark: classes needed)
+```
+
+## How it works
+
+### Theme colors
+
+| Theme color | Palette color | Use it for |
+|---|---|---|
+| `primary` | blue | Main brand color for primary actions |
+| `accent` | indigo | Complementary brand color |
+| `success` | green | Positive actions and successful states |
+| `danger` | red | Destructive actions and error states |
+| `warning` | yellow | Cautionary messages and states |
+| `info` | cyan | Informational messages and neutral states |
+| `inverse` | gray | High contrast by inverting foreground and background |
+| `secondary` | gray | Less prominent actions and states |
+
+### Roles
+
+Every theme color has the same 9 roles. Some roles are designed to be used together:
+
+| Pair | Typical use |
+|---|---|
+| `contrast` text on `bg` | Solid buttons and badges |
+| `fg` text on `bg-subtle`, with a `border` | Alerts, callouts |
+| `fg-emphasis` text on `bg-muted` | Stronger tints, selected or disabled states |
+| `fg` text on the body background | Links, colored text, icons |
+
+Here are all roles of `primary`, with their Tailwind class, their theme variable, and the value each one takes in light and dark mode:
+
+<Unstyled>
+  <ThemeTokenTable color="primary" />
+</Unstyled>
+
+## Light and dark
+
+Each theme color below is rendered **twice with exactly the same markup and the same Tailwind classes**. The left panel is in light mode and the right panel in dark mode. The only thing that changes is which values the theme variables resolve to.
+
+- **Solid:** `bg-<color>-bg text-<color>-contrast outline-<color>-focus-ring`
+- **Subtle:** `bg-<color>-bg-subtle text-<color>-fg border-<color>-border`
+- **Muted:** `bg-<color>-bg-muted text-<color>-fg-emphasis`
+- **Text on background:** `text-<color>-fg` on `bg-background`
+
+Notice that most theme colors get *lighter* text and *darker* tints in dark mode, while `bg` stays the same. `inverse` flips completely: its solid fill is near-black in light mode and near-white in dark mode.
+
+<Unstyled>
+  <ThemeShowcase />
+</Unstyled>
+
+## Using the theme in Tailwind
+
+### Bootstrap → Tailwind
+
+| Bootstrap | Tailwind theme variable | Tailwind classes |
+|---|---|---|
+| `--bs-primary-base` | `--color-primary` | `bg-primary`, `text-primary` |
+| `--bs-primary-fg` | `--color-primary-fg` | `text-primary-fg` |
+| `--bs-primary-fg-emphasis` | `--color-primary-fg-emphasis` | `text-primary-fg-emphasis` |
+| `--bs-primary-bg` | `--color-primary-bg` | `bg-primary-bg` |
+| `--bs-primary-bg-subtle` | `--color-primary-bg-subtle` | `bg-primary-bg-subtle` |
+| `--bs-primary-bg-muted` | `--color-primary-bg-muted` | `bg-primary-bg-muted` |
+| `--bs-primary-border` | `--color-primary-border` | `border-primary-border` |
+| `--bs-primary-focus-ring` | `--color-primary-focus-ring` | `outline-primary-focus-ring`, `ring-primary-focus-ring` |
+| `--bs-primary-contrast` | `--color-primary-contrast` | `text-primary-contrast` |
+| body background / text | `--color-background` / `--color-foreground` | `bg-background`, `text-foreground` |
+| `--fg-1` … `--fg-4` (secondary text levels) | `--color-fg-1` … `--color-fg-4` | `text-fg-1` … `text-fg-4` |
+| `--bg-1` … `--bg-4` (surfaces) | `--color-surface-1` … `--color-surface-4` | `bg-surface-1` … `bg-surface-4` |
+| `--border-color` | `--color-border` | `border-border`, `divide-border` |
+| `--mark-bg` | `--color-mark` | `bg-mark` |
+| `--heading-color` | `--color-heading` | `text-heading` |
+| `--link-color` / `--link-hover-color` | `--color-link` / `--color-link-hover` | `text-link`, `hover:text-link-hover` |
+| `.theme-primary`, `.btn-solid`, … | (none) | compose the utilities above |
+
+The same pattern applies to `accent`, `success`, `danger`, `warning`, `info`, `inverse` and `secondary`. Because they are ordinary Tailwind colors, every color utility and modifier works: `bg-primary-bg/50`, `hover:bg-primary-bg-muted`, `ring-primary-focus-ring`, `divide-secondary-border`, …
+
+```tsx
+// A solid button and a callout, using only theme classes
+<button className="rounded-full bg-primary-bg px-4 py-2 font-bold text-primary-contrast hover:bg-primary-bg-muted focus-visible:outline-2 focus-visible:outline-primary-focus-ring">
+  Save
+</button>
+
+<aside className="rounded-lg border border-info-border bg-info-bg-subtle p-4 text-info-fg">
+  Heads up!
+</aside>
+```
+
+In plain CSS they are regular Tailwind theme variables: `color: var(--color-danger-fg);`.
+
+### Light and dark mode
+
+**You don't write `dark:` classes for theme colors.** Light values are the Tailwind theme defaults. Dark values override the same variables under the `dark` class, which is the same class Tailwind's `dark:` variant uses and the one `ThemeProvider` (and the Storybook toolbar) puts on `<html>`. To force a mode on just one part of the page, set `data-theme="light"` or `data-theme="dark"` on its container:
+
+```html
+<html class="dark">
+  …
+  <aside data-theme="light" class="bg-background text-foreground">Always light, even in dark mode</aside>
+</html>
+```
+
+## Customizing
+
+The theme lives in **`src/tokens/theme.ts`**, which is the single source of truth. `src/styles/theme.css` is generated from it, so never edit that file by hand.
+
+1. Change a role, for example make primary text darker in light mode:
+   ```ts
+   primary: { color: 'blue', …, roles: standard('blue', { fg: ld('blue-700', 'blue-400') }) },
+   ```
+2. Regenerate the CSS: `npm run tokens:theme`, or `npm run tokens` for colors and theme together.
+3. Run `npm test`. The theme tests check that the generated CSS matches `theme.ts` in both modes.
+
+## Differences from Bootstrap
+
+- **It's Tailwind:** Bootstrap's CSS variables, Sass maps and `.theme-*`/component classes are not used. The values became Tailwind theme variables (`--color-primary-fg`) and utilities (`text-primary-fg`).
+- **Mode switching:** Bootstrap uses `light-dark()` with `color-scheme` and `data-bs-theme`. This library uses the `dark` class (and `data-theme` for one subtree), matching `ThemeProvider` and Tailwind's `dark:` variant.
+- **Page colors:** Bootstrap's body background and text are `bg-background` / `text-foreground`, the usual Tailwind names. The other page colors (secondary text, surfaces, border, mark, heading, link) were added for the [Content](?path=/docs/content-reboot--docs) section. Two values differ from Bootstrap's for WCAG AA: the light link color is blue-600 (Bootstrap: blue-500, 3.6:1 on white), and dark `fg-3` is gray-400 (Bootstrap's gray-500 is tuned for its darker gray-975 body). Bootstrap's docs don't list their values. Ours (`white`/`gray-900` and `gray-900`/`gray-100`) match the Storybook canvas.
+- **secondary's base:** Bootstrap's table says `gray-300`, but its Sass map says `gray-200`. We follow the Sass map.
+- **Contrast:** these are Bootstrap's values unchanged, and a few solid fills don't reach WCAG AA for normal text. For example, white on `primary` `bg` (blue-500) is about 3.6:1, which is why our Button uses blue-600 (see Customize › Color). Check contrast before using a pair for small text.
+- **Components:** the existing components still use palette classes (see Customize › Color). The theme classes are available, but the components don't use them yet.

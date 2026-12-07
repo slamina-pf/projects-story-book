@@ -1,0 +1,81 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as InputStories from '../../components/Input/Input.stories';
+import * as TextareaStories from '../../components/Textarea/Textarea.stories';
+import * as SelectStories from '../../components/Select/Select.stories';
+
+<Meta title="Forms/Form control" />
+
+# Form control
+
+Bootstrap's `.form-control` styles text inputs, textareas and selects alike. Here they're `Input`, `Textarea` and `Select`, built from one shared set of Tailwind classes.
+
+<Canvas of={InputStories.Default} />
+
+| Bootstrap 6 token | Value | Tailwind |
+|---|---|---|
+| `--btn-input-min-height` | 2.375rem (38px) | `min-h-[2.375rem]` |
+| padding | .375rem .75rem | `py-1.5 px-3` |
+| font size, line height | 1rem / 1.5 | `text-md` |
+| border | 1px, border color | `border border-border` |
+| radius | `radius-5` (.5rem) | `rounded-lg` |
+| shadow | inset (8% black, 26% in dark mode) | `shadow-[inset_0_1px_2px_…]` |
+| placeholder | `fg-3` | `placeholder:text-fg-3` |
+| disabled | `bg-2` | `disabled:bg-surface-2` |
+| focus | 3px `focus-ring`, offset -1px | 2px `primary-fg` outline, offset -1px (accessible contrast) |
+
+## Textarea
+
+<Canvas of={TextareaStories.Default} />
+
+## Select
+
+A native `<select>` with Bootstrap's chevron. Selects with `multiple` or more than one visible row (`visibleRows`) are list boxes and have no chevron.
+
+<Canvas of={SelectStories.Default} />
+
+<Canvas of={SelectStories.Multiple} />
+
+## Sizes
+
+`size="small"` (32px, `text-sm`) and `size="large"` (44px, `rounded-xl`), Bootstrap's `.form-control-sm` / `-lg`:
+
+<Canvas of={InputStories.Small} />
+
+<Canvas of={InputStories.Large} />
+
+## States
+
+<Canvas of={InputStories.Disabled} />
+
+<Canvas of={InputStories.Readonly} />
+
+Bootstrap's `.form-control-plaintext` (a read-only value without the frame) is `plaintext`:
+
+<Canvas of={InputStories.Plaintext} />
+
+## Types
+
+<Canvas of={InputStories.Date} />
+
+<Canvas of={InputStories.Color} />
+
+<Canvas of={InputStories.File} />
+
+Datalists: Bootstrap's `.form-control-caret` adds the dropdown arrow. Here that's `caret`:
+
+<Canvas of={InputStories.Datalist} />
+
+Bootstrap's `.form-ghost` (a frameless input inside a composite control) is used internally by [Form adorn](?path=/docs/forms-form-adorn--docs).
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<input class="form-control">` | `<Input />` |
+| `<textarea class="form-control">` | `<Textarea />` |
+| `<select class="form-control">` | `<Select>…</Select>` |
+| `.form-control-sm` / `-lg` | `size="small"` / `"large"` |
+| `.form-control-plaintext` | `plaintext` |
+| `.form-control-color` | `type="color"` |
+| `.form-control-caret` | `caret` |
+| `select[size]` | `visibleRows` |

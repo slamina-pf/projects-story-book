@@ -1,0 +1,42 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Stories from '../../components/FloatingLabel/FloatingLabel.stories';
+
+<Meta title="Forms/Floating labels" />
+
+# Floating labels
+
+The label sits inside the control and floats up (scaled to 85%) when the control is focused or filled. Bootstrap requires a placeholder to detect "empty". `FloatingLabel` sets one for you.
+
+<Canvas of={Stories.Default} />
+
+<Canvas of={Stories.Filled} />
+
+## Textareas, selects, dates
+
+Selects and date/time inputs always show their label floated, because they're never visually empty.
+
+<Canvas of={Stories.TextareaControl} />
+
+<Canvas of={Stories.SelectControl} />
+
+<Canvas of={Stories.DateControl} />
+
+## Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## Always floating
+
+Bootstrap's `.form-floating-always`: keep the label up and show the placeholder.
+
+<Canvas of={Stories.AlwaysFloat} />
+
+## Bootstrap → Tailwind
+
+| Bootstrap 6 | Here |
+|---|---|
+| `<div class="form-floating"><label>…</label><input class="form-control" placeholder="…">` | `<FloatingLabel label="…"><Input /></FloatingLabel>` |
+| height `calc(3.75rem + 2px)`, padding `1rem .9375rem` | `h-[calc(3.75rem+2px)] py-4 px-[calc(0.75rem*1.25)]` |
+| floated: `scale(.85) translateY(-.5rem) translateX(.15rem)` | `scale-[0.85] -translate-y-2 translate-x-[0.15rem]` via `group-has-[…]` |
+| filled padding `1.625rem` / `.625rem` | `pt-[1.625rem] pb-[0.625rem]` |
+| `.form-floating-always` | `alwaysFloat` |

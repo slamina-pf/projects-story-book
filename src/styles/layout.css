@@ -1,0 +1,34 @@
+/* GENERATED from src/tokens/layout.ts by `npm run tokens:layout`. Do not edit by hand. */
+/* Layout: Bootstrap 6 (v6.0.0-alpha.2) values, as Tailwind theme variables and utilities.   */
+
+/* Breakpoints: Tailwind's sm: … 2xl: variants, at Bootstrap's widths. */
+@theme static {
+  --breakpoint-*: initial;
+  --breakpoint-sm: 36rem; /* 576px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 96rem; /* 1536px */
+}
+
+/* Tailwind's `container`, extended to behave like Bootstrap's .container: centered, padded, and */
+/* capped at Bootstrap's max-widths instead of the breakpoint widths.                           */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 0.75rem;
+  @variant sm {
+    max-width: 540px;
+  }
+  @variant md {
+    max-width: 720px;
+  }
+  @variant lg {
+    max-width: 960px;
+  }
+  @variant xl {
+    max-width: 1200px;
+  }
+  @variant 2xl {
+    max-width: 1440px;
+  }
+}

@@ -41,6 +41,11 @@ const preview: Preview = {
     )
   ],
   parameters: {
+    options: {
+      storySort: {
+        order: ['Customize', ['Color', 'Theme'], 'Layout', ['Breakpoints', 'Containers', 'Grid', 'Columns', 'Gutters'], 'Content', ['Reboot', 'Typography', 'Images', 'Tables', 'Prose'], 'Forms', ['Overview', 'Field', 'Form control', 'Checkbox', 'Radio', 'Switch', 'Range', 'Input group', 'Floating labels', 'Form adorn', 'OTP input', 'Password strength', 'Layout', 'Validation'], 'Components']
+      }
+    },
     controls: {
       matchers: {
        color: /(background|color)$/i,
@@ -49,10 +54,9 @@ const preview: Preview = {
     },
 
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
-      test: 'todo'
+      // Accessibility violations fail the story tests (locally and in CI).
+      // A single story can opt out with parameters: { a11y: { test: 'todo' } }, with a comment saying why.
+      test: 'error'
     }
   },
 };

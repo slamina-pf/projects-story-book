@@ -1,0 +1,25 @@
+version: 2
+updates:
+  # npm: weekly, grouped so related packages update together in one PR each.
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 10
+    groups:
+      storybook:
+        patterns: ['storybook', '@storybook/*', '@chromatic-com/*']
+      testing:
+        patterns: ['vitest', '@vitest/*', 'playwright', 'vitest-browser-react']
+      tailwind:
+        patterns: ['tailwindcss', '@tailwindcss/*']
+      build:
+        patterns: ['vite', '@vitejs/*', 'vite-plugin-dts', 'typescript', 'oxlint']
+      types:
+        patterns: ['@types/*']
+    # @floating-ui/react (the runtime dependency) and react/react-dom get their own PRs.
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
