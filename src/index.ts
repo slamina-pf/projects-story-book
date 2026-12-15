@@ -83,5 +83,19 @@ export type { PasswordStrengthProps } from './components/PasswordStrength/Passwo
 export { scorePassword, passwordCriteria } from './components/PasswordStrength/scorePassword';
 export type { PasswordScore, PasswordStrengthLevel } from './components/PasswordStrength/scorePassword';
 
+// Templates: homelab (screens for the homelab-api; presentational, the app wires the API)
+export { SignInPage } from './templates/homelab/SignInPage/SignInPage';
+export type { SignInPageProps, SignInValues } from './templates/homelab/SignInPage/SignInPage';
+export { ProfilePage } from './templates/homelab/ProfilePage/ProfilePage';
+export type { ProfilePageProps } from './templates/homelab/ProfilePage/ProfilePage';
+export type { ChangePasswordProps, ChangePasswordValues } from './templates/homelab/ProfilePage/ChangePasswordForm';
+export { DevicesPage } from './templates/homelab/DevicesPage/DevicesPage';
+export type { DevicesPageProps } from './templates/homelab/DevicesPage/DevicesPage';
+export { AddMemberPage } from './templates/homelab/AddMemberPage/AddMemberPage';
+export type { AddMemberPageProps, AddMemberValues } from './templates/homelab/AddMemberPage/AddMemberPage';
+export { MemberDetailPage } from './templates/homelab/MemberDetailPage/MemberDetailPage';
+export type { MemberDetailPageProps } from './templates/homelab/MemberDetailPage/MemberDetailPage';
+export type { Role, User, Session, ApiProblem, ApiFieldError } from './templates/homelab/apiTypes';
+
 export { ThemeProvider, useTheme } from './theme/ThemeProvider';
 export type { Theme } from './theme/ThemeProvider';

@@ -27,6 +27,7 @@ Before calling component work done, run `npm run lint`, `npm test -- src/compone
 - `src/components/<Name>/<Name>.tsx`: the component
 - `src/components/<Name>/<Name>.stories.tsx`: its stories
 - `src/components/<Name>/<Name>.test.tsx`: its tests (**required**, see Testing). Stories and tests are excluded from the `.d.ts` build.
+- `src/templates/<app>/<Name>/`: app screens built from the components (see Templates)
 - `src/test/setup.ts`: setup for the `unit` test project (loads the Tailwind styles)
 - `src/index.ts`: the public API. Every public component **and** its prop types must be exported here.
 - `src/theme/ThemeProvider.tsx`: `ThemeProvider` / `useTheme`. It toggles the `dark` class on `<html>`.
@@ -130,6 +131,19 @@ Follow the existing components (`Button`, `Alert`, `Menu`, `ButtonClose`, `Table
 - Focus on controls: `focus-visible:outline-2 -outline-offset-1 outline-primary-fg` (not Bootstrap's translucent 3px ring, which is under 3:1).
 - Validation: server-side `invalid`/`valid` props (→ `aria-invalid` / `data-valid`); client-side `data-validate` on the `<form>` (styles `:user-invalid` via `in-data-validate:user-invalid:`). Valid text uses `success-fg-emphasis` (Bootstrap's `success-fg` fails AA).
 - Phase 2 (not built yet): Combobox and Datepicker. Tooltip-style validation messages come with the tooltip component.
+
+## Templates (app screens, see Storybook › Templates)
+
+The components are general purpose. Screens made for one app are **templates** and live in that app's namespace, never in `src/components/`:
+
+- `src/templates/<app>/<Name>/` with `<Name>.tsx`, `<Name>.stories.tsx` and `<Name>.test.tsx` (the same trio and test rules as components; the hook checks them too). Story titles are `Templates/<App>/<Name>`, usually with `parameters: { layout: 'fullscreen' }`.
+- App-wide pieces sit next to them: `src/templates/<app>/apiTypes.ts` (exported), `shared/` (internal helpers and page shells, not exported), `shared/fixtures.ts` (sample API data for stories and tests only; excluded from the `.d.ts` build).
+- **Presentational only:** no `fetch`, no routing, no global state. Data comes in through props and actions go out through callbacks (`onSubmit`, `onSignOutDevice`…), plus `submitting`/`loading`/`error` props for the request states.
+- **Props mirror the API's JSON** (snake_case field names, ISO date strings), so responses can be passed in unchanged, and `onSubmit` receives exactly the request body.
+- **Errors:** take the API's problem+json as `error?: ApiProblem`. Map each known `code` to a friendly message, put 422 `errors[]` and field-specific codes (`WRONG_PASSWORD`, `USERNAME_TAKEN`) on their field, and fall back to the API's `detail`. Mirror the API's validation rules client-side (lengths, patterns) so most mistakes never reach it.
+- Compose existing components only. If a template needs a new general-purpose piece, build it as a component first.
+- Export each template and its prop types from `src/index.ts` under the app's "Templates" group, and add its main states to the palette guard's `cases`.
+- **homelab** (`src/templates/homelab/`, for the homelab-api): `SignInPage` (`POST /sessions`), `ProfilePage` (`GET /users/me`, `POST /users/me:change-password`; its change-password form is internal), `DevicesPage` (`GET`/`DELETE /sessions`), `AddMemberPage` (`POST /users`), `MemberDetailPage` (`GET /users/{id}`). When the API changes a schema or an error code, update `apiTypes.ts` and the template's messages and tests.
 
 ## Accessibility (required, not optional)
 

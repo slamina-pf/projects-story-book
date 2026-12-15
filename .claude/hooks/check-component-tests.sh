@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Stop / SubagentStop hook: enforces the CLAUDE.md rule that every component in
-# src/components/<Name>/ has a <Name>.test.tsx that is kept up to date and passing.
+# src/components/<Name>/ (and every template in src/templates/<app>/<Name>/) has a <Name>.test.tsx
+# that is kept up to date and passing.
 #
 # Exit 0  -> Claude may finish.
 # Exit 2  -> Claude is blocked from finishing; stderr is fed back to it as the reason.
@@ -20,7 +21,8 @@ stop_hook_active="$(printf '%s' "$input" | jq -r '.stop_hook_active // false' 2>
 
 # --- 1. every component folder needs its test file -------------------------------
 missing=()
-for dir in src/components/*/; do
+for dir in src/components/*/ src/templates/*/*/; do
+  [ -d "$dir" ] || continue
   name="$(basename "$dir")"
   if [ -f "$dir$name.tsx" ] && [ ! -f "$dir$name.test.tsx" ]; then
     missing+=("$dir$name.test.tsx")
@@ -37,7 +39,7 @@ if [ ${#missing[@]} -gt 0 ]; then
 fi
 
 # --- which components have uncommitted changes? ----------------------------------
-changed_files="$(git status --porcelain --untracked-files=all -- src/components 2>/dev/null | sed -E 's/^.{3}//; s/.* -> //')"
+changed_files="$(git status --porcelain --untracked-files=all -- src/components src/templates 2>/dev/null | sed -E 's/^.{3}//; s/.* -> //')"
 [ -n "$changed_files" ] || exit 0
 
 # A second stop attempt after we already blocked once: don't loop, let Claude finish.
@@ -45,15 +47,15 @@ changed_files="$(git status --porcelain --untracked-files=all -- src/components 
 
 changed_dirs=()
 stale_tests=()
-while IFS= read -r name; do
-  [ -n "$name" ] || continue
-  dir="src/components/$name"
+while IFS= read -r dir; do
+  [ -n "$dir" ] || continue
+  name="$(basename "$dir")"
   [ -f "$dir/$name.tsx" ] || continue
   changed_dirs+=("$dir")
   if grep -qx "$dir/$name.tsx" <<<"$changed_files" && ! grep -qx "$dir/$name.test.tsx" <<<"$changed_files"; then
     stale_tests+=("$dir/$name.test.tsx")
   fi
-done < <(sed -nE 's#^src/components/([^/]+)/.*#\1#p' <<<"$changed_files" | sort -u)
+done < <(sed -nE 's#^(src/components/[^/]+|src/templates/[^/]+/[^/]+)/.*#\1#p' <<<"$changed_files" | sort -u)
 
 [ ${#changed_dirs[@]} -gt 0 ] || exit 0
 
