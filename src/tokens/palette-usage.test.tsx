@@ -54,7 +54,7 @@ const cases: [string, () => ReactElement][] = [
       <SignInPage onSubmit={() => {}} error={problem(429, 'TOO_MANY_REQUESTS')} />
     </div>
   )],
-  ['Homelab ProfilePage (+ ChangePasswordForm error, success)', () => (
+  ['Homelab ProfilePage (change-password error, success)', () => (
     <div>
       <ProfilePage user={sampleUser} changePassword={{ onSubmit: () => {}, error: problem(400, 'WRONG_PASSWORD') }} />
       <ProfilePage user={{ ...sampleUser, role: 'ADMIN' }} changePassword={{ onSubmit: () => {}, success: true }} />

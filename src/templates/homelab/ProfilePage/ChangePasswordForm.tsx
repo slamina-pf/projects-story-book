@@ -13,7 +13,8 @@ export interface ChangePasswordValues {
   new_password: string;
 }
 
-export interface ChangePasswordFormProps {
+/** The change-password part of `ProfilePage`. */
+export interface ChangePasswordProps {
   /** Called with both passwords once the form passes its checks (filled, 8+ characters, confirmation matches) */
   onSubmit: (values: ChangePasswordValues) => void;
   /** The request is in flight: the button is disabled */
@@ -34,8 +35,8 @@ const messages: Record<string, string> = {
 
 type Field = 'current_password' | 'new_password' | 'confirm';
 
-/** Change-password form for `POST /users/me:change-password`, with a strength meter and the API's error states. */
-export const ChangePasswordForm = ({ onSubmit, submitting = false, error, success = false }: ChangePasswordFormProps) => {
+/** Change-password form for `POST /users/me:change-password` (internal to `ProfilePage`, not exported). */
+export const ChangePasswordForm = ({ onSubmit, submitting = false, error, success = false }: ChangePasswordProps) => {
   const newId = `new-password-${useId()}`;
   const [values, setValues] = useState({ current_password: '', new_password: '', confirm: '' });
   const [clientErrors, setClientErrors] = useState<Partial<Record<Field, string>>>({});

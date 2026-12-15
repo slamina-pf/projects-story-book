@@ -1,5 +1,5 @@
 import { Badge } from '../../../components/Badge/Badge';
-import { ChangePasswordForm, type ChangePasswordFormProps } from '../ChangePasswordForm/ChangePasswordForm';
+import { ChangePasswordForm, type ChangePasswordProps } from './ChangePasswordForm';
 import type { User } from '../apiTypes';
 import { PageShell, Section } from '../shared/layout';
 import { formatDate, roleBadgeVariant, roleLabels } from '../shared/problems';
@@ -8,7 +8,7 @@ export interface ProfilePageProps {
   /** The signed-in user, from `GET /users/me` */
   user: User;
   /** Props for the change-password form (its `onSubmit`, `submitting`, `error`, `success`) */
-  changePassword: ChangePasswordFormProps;
+  changePassword: ChangePasswordProps;
 }
 
 /** The signed-in user's profile (`GET /users/me`) and the change-password form. */

@@ -143,7 +143,7 @@ The components are general purpose. Screens made for one app are **templates** a
 - **Errors:** take the API's problem+json as `error?: ApiProblem`. Map each known `code` to a friendly message, put 422 `errors[]` and field-specific codes (`WRONG_PASSWORD`, `USERNAME_TAKEN`) on their field, and fall back to the API's `detail`. Mirror the API's validation rules client-side (lengths, patterns) so most mistakes never reach it.
 - Compose existing components only. If a template needs a new general-purpose piece, build it as a component first.
 - Export each template and its prop types from `src/index.ts` under the app's "Templates" group, and add its main states to the palette guard's `cases`.
-- **homelab** (`src/templates/homelab/`, for the homelab-api): `SignInPage` (`POST /sessions`), `ProfilePage` + `ChangePasswordForm` (`GET /users/me`, `POST /users/me:change-password`), `DevicesPage` (`GET`/`DELETE /sessions`), `AddMemberPage` (`POST /users`), `MemberDetailPage` (`GET /users/{id}`). When the API changes a schema or an error code, update `apiTypes.ts` and the template's messages and tests.
+- **homelab** (`src/templates/homelab/`, for the homelab-api): `SignInPage` (`POST /sessions`), `ProfilePage` (`GET /users/me`, `POST /users/me:change-password`; its change-password form is internal), `DevicesPage` (`GET`/`DELETE /sessions`), `AddMemberPage` (`POST /users`), `MemberDetailPage` (`GET /users/{id}`). When the API changes a schema or an error code, update `apiTypes.ts` and the template's messages and tests.
 
 ## Accessibility (required, not optional)
 
