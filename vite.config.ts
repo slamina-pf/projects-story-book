@@ -19,7 +19,7 @@ export default defineConfig({
     dts({
       tsconfigPath: path.resolve(dirname, 'tsconfig.app.json'),
       include: ['src'],
-      exclude: ['**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx', 'src/test/**', 'src/docs/**', 'src/tokens/**', 'src/App.tsx', 'src/main.tsx']
+      exclude: ['**/*.stories.tsx', '**/*.test.ts', '**/*.test.tsx', 'src/test/**', 'src/templates/**/fixtures.ts', 'src/docs/**', 'src/tokens/**', 'src/App.tsx', 'src/main.tsx']
     })
   ],
   // Pre-bundle runtime deps up front: if Vite discovers them mid-test-run it re-optimizes and the

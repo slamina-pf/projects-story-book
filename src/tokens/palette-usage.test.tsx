@@ -32,6 +32,12 @@ import { FloatingLabel } from '../components/FloatingLabel/FloatingLabel';
 import { OtpInput } from '../components/OtpInput/OtpInput';
 import { PasswordStrength } from '../components/PasswordStrength/PasswordStrength';
 import { ThemeProvider } from '../theme/ThemeProvider';
+import { SignInPage } from '../templates/homelab/SignInPage/SignInPage';
+import { ProfilePage } from '../templates/homelab/ProfilePage/ProfilePage';
+import { DevicesPage } from '../templates/homelab/DevicesPage/DevicesPage';
+import { AddMemberPage } from '../templates/homelab/AddMemberPage/AddMemberPage';
+import { MemberDetailPage } from '../templates/homelab/MemberDetailPage/MemberDetailPage';
+import { problem, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
 import { colorNames, colorStops, colorVar } from './colors';
 
 // Guard: every color a component actually paints (text, background, borders, outline, box-shadow,
@@ -41,6 +47,37 @@ import { colorNames, colorStops, colorVar } from './colors';
 const variants = ['primary', 'secondary', 'success', 'danger', 'warning', 'info'] as const;
 
 const cases: [string, () => ReactElement][] = [
+  // Templates (src/templates/<app>/): their main states.
+  ['Homelab SignInPage (401, 429)', () => (
+    <div>
+      <SignInPage onSubmit={() => {}} error={problem(401, 'INVALID_CREDENTIALS')} />
+      <SignInPage onSubmit={() => {}} error={problem(429, 'TOO_MANY_REQUESTS')} />
+    </div>
+  )],
+  ['Homelab ProfilePage (+ ChangePasswordForm error, success)', () => (
+    <div>
+      <ProfilePage user={sampleUser} changePassword={{ onSubmit: () => {}, error: problem(400, 'WRONG_PASSWORD') }} />
+      <ProfilePage user={{ ...sampleUser, role: 'ADMIN' }} changePassword={{ onSubmit: () => {}, success: true }} />
+    </div>
+  )],
+  ['Homelab DevicesPage (more pages, error)', () => (
+    <DevicesPage sessions={sampleSessions} onSignOutDevice={() => {}} onSignOutHere={() => {}} hasMore onLoadMore={() => {}} error={problem(404, 'NOT_FOUND')} />
+  )],
+  ['Homelab AddMemberPage (409, 403, created)', () => (
+    <div>
+      <AddMemberPage onSubmit={() => {}} error={problem(409, 'USERNAME_TAKEN')} />
+      <AddMemberPage onSubmit={() => {}} error={problem(403, 'FORBIDDEN')} />
+      <AddMemberPage onSubmit={() => {}} created={sampleUser} onAddAnother={() => {}} />
+    </div>
+  )],
+  ['Homelab MemberDetailPage (every role, inactive, 404)', () => (
+    <div>
+      {(['ADMIN', 'ADULT', 'CHILD', 'GUEST'] as const).map((role) => (
+        <MemberDetailPage key={role} member={{ ...sampleUser, role, is_active: role !== 'GUEST' }} />
+      ))}
+      <MemberDetailPage error={problem(404, 'NOT_FOUND')} />
+    </div>
+  )],
   ...themeVariants.map((variant): [string, () => ReactElement] => [
     `Button ${variant} (solid, outline, subtle, text, link, pressed, styled)`,
     () => (
