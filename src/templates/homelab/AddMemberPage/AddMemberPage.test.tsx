@@ -89,4 +89,15 @@ describe('AddMemberPage', () => {
     const screen = await render(<AddMemberPage onSubmit={vi.fn()} created={sampleUser} />);
     await expect.element(screen.getByRole('button', { name: 'Add another member' })).not.toBeInTheDocument();
   });
+
+  test('links to the new member when memberHref is given', async () => {
+    const screen = await render(<AddMemberPage onSubmit={vi.fn()} created={sampleUser} memberHref={(id) => `/members/${id}`} />);
+    await expect.element(screen.getByRole('link', { name: 'View member' })).toHaveAttribute('href', `/members/${sampleUser.id}`);
+  });
+
+  test('has no “View member” link without memberHref', async () => {
+    const screen = await render(<AddMemberPage onSubmit={vi.fn()} created={sampleUser} />);
+    await expect.element(screen.getByRole('alert')).toMatchTextContent('Sofía was added');
+    await expect.element(screen.getByRole('link', { name: 'View member' })).not.toBeInTheDocument();
+  });
 });

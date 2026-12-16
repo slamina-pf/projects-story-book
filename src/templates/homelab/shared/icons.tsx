@@ -1,0 +1,14 @@
+// Outline icons for the homelab templates (24×24, stroke = currentColor, decorative).
+
+const Icon = ({ d }: { d: string }) => (
+  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round">
+    <path d={d} />
+  </svg>
+);
+
+export const HomeIcon = () => <Icon d="M3 11.5 12 4l9 7.5M5.5 9.5V20h4.5v-5.5h4V20h4.5V9.5" />;
+export const ProfileIcon = () => <Icon d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5a7.5 7.5 0 0 1 15 0" />;
+export const DevicesIcon = () => <Icon d="M3 5h14v9H3zM7 18h6M10 14v4M17 9h4v11h-4z" />;
+export const MembersIcon = () => <Icon d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.5M18 14a6.5 6.5 0 0 1 3.5 6" />;
+export const AddMemberIcon = () => <Icon d="M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3.5 20a6.5 6.5 0 0 1 12.2-3.2M19 14v6M16 17h6" />;
+export const SignOutIcon = () => <Icon d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />;

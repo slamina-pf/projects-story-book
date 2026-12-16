@@ -1,5 +1,7 @@
+import type { ElementType } from 'react';
 import { Alert } from '../../../components/Alert/Alert';
 import { Badge } from '../../../components/Badge/Badge';
+import { focusRingClasses } from '../../../components/variantStyles';
 import type { ApiProblem, User } from '../apiTypes';
 import { PageShell, Section } from '../shared/layout';
 import { formatDate, roleBadgeVariant, roleLabels } from '../shared/problems';
@@ -9,16 +11,28 @@ export interface MemberDetailPageProps {
   member?: User;
   /** The API's error (404 when the member doesn't exist or is in another family) */
   error?: ApiProblem;
+  /** Where "All members" goes (`MembersPage`); no back link when left out */
+  backHref?: string;
+  /** Element or component that renders links, e.g. Next.js `Link` (default `a`) */
+  linkAs?: ElementType;
 }
 
 const errorMessage = (error: ApiProblem) =>
   error.code === 'NOT_FOUND' ? 'This member doesn’t exist or isn’t in your family.' : (error.detail ?? 'Something went wrong. Please try again.');
 
 /** One family member's details (`GET /users/{id}`), with loading and not-found states. */
-export const MemberDetailPage = ({ member, error }: MemberDetailPageProps) => {
+export const MemberDetailPage = ({ member, error, backHref, linkAs: Link = 'a' }: MemberDetailPageProps) => {
+  const back = backHref && (
+    <p>
+      <Link href={backHref} className={['rounded-sm text-link hover:text-link-hover', focusRingClasses].join(' ')}>
+        ← All members
+      </Link>
+    </p>
+  );
   if (error) {
     return (
       <PageShell title="Family member">
+        {back}
         <Alert variant="danger" message={errorMessage(error)} />
       </PageShell>
     );
@@ -34,6 +48,7 @@ export const MemberDetailPage = ({ member, error }: MemberDetailPageProps) => {
   }
   return (
     <PageShell title={member.display_name} description={<span className="font-mono">@{member.username}</span>}>
+      {back}
       <Section title="Details">
         <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[auto_1fr]">
           <dt className="text-fg-3">Role</dt>

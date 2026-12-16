@@ -59,3 +59,11 @@ export interface ApiProblem {
   /** Seconds from the `Retry-After` header, on 429 responses (not part of the body: set it from the header) */
   retryAfterSeconds?: number;
 }
+
+/** One page of a list (`GET /sessions`, `GET /users`): pass `next_cursor` as `cursor` for the next page. */
+export interface Page<T> {
+  /** The items of this page */
+  items: T[];
+  /** Cursor for the next page; null on the last page */
+  next_cursor: string | null;
+}

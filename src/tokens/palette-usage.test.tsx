@@ -37,7 +37,10 @@ import { ProfilePage } from '../templates/homelab/ProfilePage/ProfilePage';
 import { DevicesPage } from '../templates/homelab/DevicesPage/DevicesPage';
 import { AddMemberPage } from '../templates/homelab/AddMemberPage/AddMemberPage';
 import { MemberDetailPage } from '../templates/homelab/MemberDetailPage/MemberDetailPage';
-import { problem, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
+import { MembersPage } from '../templates/homelab/MembersPage/MembersPage';
+import { AppShell } from '../templates/homelab/AppShell/AppShell';
+import { Sidebar } from '../components/Sidebar/Sidebar';
+import { problem, sampleAdmin, sampleMembers, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
 import { colorNames, colorStops, colorVar } from './colors';
 
 // Guard: every color a component actually paints (text, background, borders, outline, box-shadow,
@@ -77,6 +80,16 @@ const cases: [string, () => ReactElement][] = [
       ))}
       <MemberDetailPage error={problem(404, 'NOT_FOUND')} />
     </div>
+  )],
+  ['Homelab MembersPage (can add, more pages, error)', () => (
+    <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} canAddMember hasMore onLoadMore={() => {}} error={problem(400, 'INVALID_CURSOR')} />
+  )],
+  ['Homelab AppShell (admin, current page)', () => (
+    <ThemeProvider>
+      <AppShell user={sampleAdmin} current="members" onSignOut={() => {}}>
+        <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} />
+      </AppShell>
+    </ThemeProvider>
   )],
   ...themeVariants.map((variant): [string, () => ReactElement] => [
     `Button ${variant} (solid, outline, subtle, text, link, pressed, styled)`,
@@ -142,6 +155,18 @@ const cases: [string, () => ReactElement][] = [
     )
   ],
   ['ThemeToggle', () => <ThemeProvider><ThemeToggle /></ThemeProvider>],
+  ['Sidebar (current item, brand, footer)', () => (
+    <Sidebar
+      brand={{ label: 'Acme', href: '#', icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor"><path d="M12 3l9 16H3z" /></svg> }}
+      items={[
+        { label: 'Home', href: '#home', icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor"><path d="M3 11l9-8 9 8" /></svg>, current: true },
+        { label: 'Settings', href: '#settings', icon: <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6" fill="none" stroke="currentColor"><path d="M4 12h16" /></svg> }
+      ]}
+      footer={<span>Footer</span>}
+    >
+      <p>Content</p>
+    </Sidebar>
+  )],
   ...(['default', ...variants] as const).map((variant): [string, () => ReactElement] => [
     `Table ${variant} (striped, hover, active, row/cell variants, divider, caption, card)`,
     () => (

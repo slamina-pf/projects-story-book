@@ -16,6 +16,8 @@ export type { BadgeProps } from './components/Badge/Badge';
 
 export { Breadcrumb } from './components/Breadcrumb/Breadcrumb';
 export type { BreadcrumbProps, BreadcrumbItem } from './components/Breadcrumb/Breadcrumb';
+export { Sidebar } from './components/Sidebar/Sidebar';
+export type { SidebarProps, SidebarItem, SidebarBrand } from './components/Sidebar/Sidebar';
 
 export { Menu } from './components/Menu/Menu';
 export type { MenuProps, MenuEntry } from './components/Menu/Menu';
@@ -95,7 +97,11 @@ export { AddMemberPage } from './templates/homelab/AddMemberPage/AddMemberPage';
 export type { AddMemberPageProps, AddMemberValues } from './templates/homelab/AddMemberPage/AddMemberPage';
 export { MemberDetailPage } from './templates/homelab/MemberDetailPage/MemberDetailPage';
 export type { MemberDetailPageProps } from './templates/homelab/MemberDetailPage/MemberDetailPage';
-export type { Role, User, Session, ApiProblem, ApiFieldError } from './templates/homelab/apiTypes';
+export { MembersPage } from './templates/homelab/MembersPage/MembersPage';
+export type { MembersPageProps } from './templates/homelab/MembersPage/MembersPage';
+export { AppShell } from './templates/homelab/AppShell/AppShell';
+export type { AppShellProps, AppShellPage, AppShellHrefs } from './templates/homelab/AppShell/AppShell';
+export type { Role, User, Session, Page, ApiProblem, ApiFieldError } from './templates/homelab/apiTypes';
 
 export { ThemeProvider, useTheme } from './theme/ThemeProvider';
 export type { Theme } from './theme/ThemeProvider';
