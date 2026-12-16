@@ -39,3 +39,19 @@ export const sampleSessions: Session[] = [
 ];
 
 export const problem = (status: number, code: string, extra: Partial<ApiProblem> = {}): ApiProblem => ({ status, code, ...extra });
+
+export const sampleAdmin: User = {
+  ...sampleUser,
+  id: '0193b5c4-7e2a-7c3d-9f10-2b4c6d8e0a10',
+  username: 'mama',
+  display_name: 'Mamá',
+  role: 'ADMIN',
+  created_at: '2026-12-01T09:00:00Z'
+};
+
+export const sampleMembers: User[] = [
+  sampleAdmin,
+  sampleUser,
+  { ...sampleUser, id: '0193b5c4-7e2a-7c3d-9f10-2b4c6d8e0a20', username: 'leo', display_name: 'Leo', role: 'CHILD', created_at: '2026-12-11T17:30:00Z' },
+  { ...sampleUser, id: '0193b5c4-7e2a-7c3d-9f10-2b4c6d8e0a30', username: 'abuela', display_name: 'Abuela', role: 'GUEST', is_active: false, created_at: '2026-12-12T10:00:00Z' }
+];

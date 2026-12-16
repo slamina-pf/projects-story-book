@@ -28,6 +28,8 @@ export interface AddMemberPageProps {
   created?: User;
   /** "Add another member" on the confirmation: clear `created` and show an empty form */
   onAddAnother?: () => void;
+  /** Link to a member's page, for "View member" on the confirmation, e.g. `(id) => '/members/' + id` */
+  memberHref?: (id: string) => string;
 }
 
 // Same rules as the API (USERNAME_PATTERN, Password, display_name).
@@ -54,7 +56,7 @@ type Field = keyof AddMemberValues;
 const empty: AddMemberValues = { username: '', display_name: '', password: '', role: 'ADULT' };
 
 /** Form to add a family member (`POST /users`, admins only), with the API's rules and error states. */
-export const AddMemberPage = ({ onSubmit, submitting = false, error, created, onAddAnother }: AddMemberPageProps) => {
+export const AddMemberPage = ({ onSubmit, submitting = false, error, created, onAddAnother, memberHref }: AddMemberPageProps) => {
   const passwordId = `member-password-${useId()}`;
   const [values, setValues] = useState<AddMemberValues>(empty);
   const [clientErrors, setClientErrors] = useState<Partial<Record<Field, string>>>({});
@@ -67,16 +69,19 @@ export const AddMemberPage = ({ onSubmit, submitting = false, error, created, on
           heading={`${created.display_name} was added`}
           message={`They can sign in with the username “${created.username}” and the password you chose.`}
         />
-        {onAddAnother && (
-          <div>
-            <Button
-              label="Add another member"
-              onClick={() => {
-                setValues(empty);
-                setClientErrors({});
-                onAddAnother();
-              }}
-            />
+        {(onAddAnother || memberHref) && (
+          <div className="flex flex-wrap gap-2">
+            {memberHref && <Button label="View member" appearance="outline" href={memberHref(created.id)} />}
+            {onAddAnother && (
+              <Button
+                label="Add another member"
+                onClick={() => {
+                  setValues(empty);
+                  setClientErrors({});
+                  onAddAnother();
+                }}
+              />
+            )}
           </div>
         )}
       </PageShell>

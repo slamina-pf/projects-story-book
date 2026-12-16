@@ -33,4 +33,20 @@ describe('MemberDetailPage', () => {
     const screen = await render(<MemberDetailPage error={problem(500, 'INTERNAL_ERROR', { detail: 'Unexpected error.' })} />);
     await expect.element(screen.getByRole('alert')).toHaveTextContent('Unexpected error.');
   });
+
+  test('links back to the members list when backHref is given', async () => {
+    const screen = await render(<MemberDetailPage member={sampleUser} backHref="/members" />);
+    await expect.element(screen.getByRole('link', { name: '← All members' })).toHaveAttribute('href', '/members');
+  });
+
+  test('keeps the back link on errors', async () => {
+    const screen = await render(<MemberDetailPage error={problem(404, 'NOT_FOUND')} backHref="/members" />);
+    await expect.element(screen.getByRole('link', { name: '← All members' })).toHaveAttribute('href', '/members');
+  });
+
+  test('has no back link without backHref', async () => {
+    const screen = await render(<MemberDetailPage member={sampleUser} />);
+    await expect.element(screen.getByRole('heading', { level: 1, name: 'Sofía' })).toBeInTheDocument();
+    await expect.element(screen.getByRole('link', { name: '← All members' })).not.toBeInTheDocument();
+  });
 });

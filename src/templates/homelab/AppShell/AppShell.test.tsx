@@ -1,0 +1,88 @@
+import type { ReactNode } from 'react';
+import { render } from 'vitest-browser-react';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
+import { ThemeProvider } from '../../../theme/ThemeProvider';
+import { sampleAdmin, sampleUser } from '../shared/fixtures';
+import { AppShell, type AppShellProps } from './AppShell';
+
+const renderShell = (props: Partial<AppShellProps> = {}) =>
+  render(
+    <ThemeProvider>
+      <AppShell user={sampleUser} onSignOut={vi.fn()} {...props}>
+        <main>Page body</main>
+      </AppShell>
+    </ThemeProvider>
+  );
+
+describe('AppShell', () => {
+  beforeEach(() => {
+    localStorage.clear();
+    document.documentElement.classList.remove('dark');
+  });
+
+  test('links to the profile, devices and members pages at their default paths', async () => {
+    const screen = await renderShell();
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    await expect.element(nav.getByRole('link', { name: 'Profile' })).toHaveAttribute('href', '/profile');
+    await expect.element(nav.getByRole('link', { name: 'Devices' })).toHaveAttribute('href', '/devices');
+    await expect.element(nav.getByRole('link', { name: 'Members' })).toHaveAttribute('href', '/members');
+  });
+
+  test('hides “Add member” from non-ADMINs', async () => {
+    const screen = await renderShell();
+    await expect.element(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument();
+    await expect.element(screen.getByRole('link', { name: 'Add member' })).not.toBeInTheDocument();
+  });
+
+  test('shows “Add member” to ADMINs', async () => {
+    const screen = await renderShell({ user: sampleAdmin });
+    await expect.element(screen.getByRole('link', { name: 'Add member' })).toHaveAttribute('href', '/members/new');
+  });
+
+  test('marks the current page', async () => {
+    const screen = await renderShell({ current: 'devices' });
+    await expect.element(screen.getByRole('link', { name: 'Devices' })).toHaveAttribute('aria-current', 'page');
+    await expect.element(screen.getByRole('link', { name: 'Profile' })).not.toHaveAttribute('aria-current');
+  });
+
+  test('uses custom paths from hrefs', async () => {
+    const screen = await renderShell({ hrefs: { devices: '/account/devices', home: '/home' } });
+    await expect.element(screen.getByRole('link', { name: 'Devices' })).toHaveAttribute('href', '/account/devices');
+    await expect.element(screen.getByRole('link', { name: 'Homelab' })).toHaveAttribute('href', '/home');
+  });
+
+  test('shows who is signed in', async () => {
+    const screen = await renderShell();
+    await expect.element(screen.getByText('Sofía', { exact: true })).toBeInTheDocument();
+    await expect.element(screen.getByText('@sofia')).toBeInTheDocument();
+  });
+
+  test('signs out once from the sign-out button', async () => {
+    const onSignOut = vi.fn();
+    const screen = await renderShell({ onSignOut });
+    await screen.getByRole('button', { name: 'Sign out' }).click();
+    expect(onSignOut).toHaveBeenCalledTimes(1);
+  });
+
+  test('disables sign-out while it is in flight', async () => {
+    const screen = await renderShell({ signingOut: true });
+    await expect.element(screen.getByRole('button', { name: 'Signing out…' })).toBeDisabled();
+  });
+
+  test('has the theme switch', async () => {
+    const screen = await renderShell();
+    await screen.getByRole('switch', { name: 'Toggle dark mode' }).click();
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
+  });
+
+  test('renders links with linkAs and shows the page', async () => {
+    const RouterLink = ({ href, children, ...rest }: { href: string; children: ReactNode }) => (
+      <a href={href} data-router="yes" {...rest}>
+        {children}
+      </a>
+    );
+    const screen = await renderShell({ linkAs: RouterLink });
+    await expect.element(screen.getByRole('link', { name: 'Profile' })).toHaveAttribute('data-router', 'yes');
+    await expect.element(screen.getByRole('main')).toHaveTextContent('Page body');
+  });
+});

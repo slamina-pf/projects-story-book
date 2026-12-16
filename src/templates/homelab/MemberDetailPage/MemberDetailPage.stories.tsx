@@ -17,3 +17,5 @@ export const Deactivated: Story = { args: { member: { ...sampleUser, is_active: 
 export const Loading: Story = { args: {} };
 /** 404 `NOT_FOUND`: no such member, or one from another family */
 export const NotFound: Story = { args: { error: problem(404, 'NOT_FOUND') } };
+/** With a link back to the members list */
+export const WithBackLink: Story = { args: { member: sampleUser, backHref: '#members' } };
