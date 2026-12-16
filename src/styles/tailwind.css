@@ -1,4 +1,7 @@
 @import "tailwindcss";
+
+/* Tailwind scans every file in the repo; the docs quote example class strings that must not be compiled. */
+@source not "../../*.md";
 @import "./colors.css";
 @import "./theme.css";
 @import "./layout.css";
