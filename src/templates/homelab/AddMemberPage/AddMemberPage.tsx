@@ -1,6 +1,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Alert } from '../../../components/Alert/Alert';
 import { Button } from '../../../components/Button/Button';
+import { Checkbox } from '../../../components/Checkbox/Checkbox';
 import { FormField } from '../../../components/FormField/FormField';
 import { Input } from '../../../components/Input/Input';
 import { PasswordStrength } from '../../../components/PasswordStrength/PasswordStrength';
@@ -15,6 +16,8 @@ export interface AddMemberValues {
   display_name: string;
   password: string;
   role: Role;
+  /** They must choose their own password at first sign-in (on by default) */
+  must_change_password: boolean;
 }
 
 export interface AddMemberPageProps {
@@ -39,7 +42,7 @@ const MAX_PASSWORD = 128;
 const MAX_NAME = 100;
 
 const roleDescriptions: Record<Role, string> = {
-  ADMIN: 'Manages the family: can add members.',
+  ADMIN: 'Manages the family: adds and manages members, sees the security log.',
   ADULT: 'A grown-up member of the family.',
   CHILD: 'A child in the family.',
   GUEST: 'A visitor with limited access.'
@@ -53,7 +56,7 @@ const messages: Record<string, string> = {
 };
 
 type Field = keyof AddMemberValues;
-const empty: AddMemberValues = { username: '', display_name: '', password: '', role: 'ADULT' };
+const empty: AddMemberValues = { username: '', display_name: '', password: '', role: 'ADULT', must_change_password: true };
 
 /** Form to add a family member (`POST /users`, admins only), with the API's rules and error states. */
 export const AddMemberPage = ({ onSubmit, submitting = false, error, created, onAddAnother, memberHref }: AddMemberPageProps) => {
@@ -67,7 +70,11 @@ export const AddMemberPage = ({ onSubmit, submitting = false, error, created, on
         <Alert
           variant="success"
           heading={`${created.display_name} was added`}
-          message={`They can sign in with the username “${created.username}” and the password you chose.`}
+          message={
+            created.must_change_password
+              ? `They can sign in with the username “${created.username}” and the password you chose, then choose their own.`
+              : `They can sign in with the username “${created.username}” and the password you chose.`
+          }
         />
         {(onAddAnother || memberHref) && (
           <div className="flex flex-wrap gap-2">
@@ -110,8 +117,8 @@ export const AddMemberPage = ({ onSubmit, submitting = false, error, created, on
     onSubmit({ ...values, username: values.username.trim().toLowerCase(), display_name: values.display_name.trim() });
   };
 
-  const errorOf = (field: Field) => clientErrors[field] ?? apiFields[field];
-  const set = (field: Field) => (e: { target: { value: string } }) => setValues({ ...values, [field]: e.target.value });
+  const errorOf = (field: Exclude<Field, 'must_change_password'>) => clientErrors[field] ?? apiFields[field];
+  const set = (field: Exclude<Field, 'must_change_password'>) => (e: { target: { value: string } }) => setValues({ ...values, [field]: e.target.value });
 
   return (
     <PageShell title="Add a family member" description="They join your family and can sign in right away.">
@@ -133,6 +140,13 @@ export const AddMemberPage = ({ onSubmit, submitting = false, error, created, on
             <Input name="password" type="password" autoComplete="new-password" maxLength={MAX_PASSWORD} value={values.password} onChange={set('password')} />
           </FormField>
           <PasswordStrength value={values.password} minLength={MIN_PASSWORD} controls={passwordId} showText />
+          <Checkbox
+            name="must_change_password"
+            label="Ask them to choose their own password"
+            description="At their first sign-in they replace the password you chose, so only they know it."
+            checked={values.must_change_password}
+            onChange={(e) => setValues({ ...values, must_change_password: e.target.checked })}
+          />
           <FormField label="Role" description={roleDescriptions[values.role]} error={errorOf('role')} invalid={Boolean(errorOf('role'))}>
             <Select name="role" value={values.role} onChange={set('role')}>
               {roles.map((role) => (

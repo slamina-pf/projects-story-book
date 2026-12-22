@@ -28,14 +28,30 @@ describe('AddMemberPage', () => {
     await screen.getByRole('combobox', { name: 'Role' }).selectOptions('CHILD');
     await screen.getByRole('button', { name: 'Add member' }).click();
     expect(onSubmit).toHaveBeenCalledTimes(1);
-    expect(onSubmit).toHaveBeenCalledWith({ username: 'sofia', display_name: 'Sofía', password: 'correct horse battery', role: 'CHILD' });
+    expect(onSubmit).toHaveBeenCalledWith({ username: 'sofia', display_name: 'Sofía', password: 'correct horse battery', role: 'CHILD', must_change_password: true });
+  });
+
+  test('asks the member to choose their own password by default, and can be turned off', async () => {
+    const onSubmit = vi.fn();
+    const screen = await render(<AddMemberPage onSubmit={onSubmit} />);
+    const box = screen.getByRole('checkbox', { name: 'Ask them to choose their own password' });
+    await expect.element(box).toBeChecked();
+    await box.click();
+    await fill(screen);
+    await screen.getByRole('button', { name: 'Add member' }).click();
+    expect(onSubmit).toHaveBeenCalledWith(expect.objectContaining({ must_change_password: false }));
+  });
+
+  test('the confirmation says when they must choose their own password', async () => {
+    const screen = await render(<AddMemberPage onSubmit={vi.fn()} created={{ ...sampleUser, must_change_password: true }} />);
+    await expect.element(screen.getByRole('alert')).toMatchTextContent('then choose their own.');
   });
 
   test('describes the selected role', async () => {
     const screen = await render(<AddMemberPage onSubmit={vi.fn()} />);
     await expect.element(screen.getByRole('combobox', { name: 'Role' })).toHaveAccessibleDescription('A grown-up member of the family.');
     await screen.getByRole('combobox', { name: 'Role' }).selectOptions('ADMIN');
-    await expect.element(screen.getByRole('combobox', { name: 'Role' })).toHaveAccessibleDescription('Manages the family: can add members.');
+    await expect.element(screen.getByRole('combobox', { name: 'Role' })).toHaveAccessibleDescription('Manages the family: adds and manages members, sees the security log.');
   });
 
   test.each([

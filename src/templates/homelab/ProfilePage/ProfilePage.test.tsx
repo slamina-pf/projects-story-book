@@ -1,7 +1,9 @@
 import { render } from 'vitest-browser-react';
 import { describe, expect, test, vi } from 'vitest';
-import type { Role } from '../apiTypes';
-import { problem, sampleUser } from '../shared/fixtures';
+import type { ProfileUpdate, Role } from '../apiTypes';
+import type { AvatarActions } from '../shared/AvatarField';
+import { problem, sampleAvatarUrl, sampleUser } from '../shared/fixtures';
+import type { ProfileFormActions } from '../shared/ProfileForm';
 import type { ChangePasswordProps } from './ChangePasswordForm';
 import { ProfilePage } from './ProfilePage';
 
@@ -94,5 +96,135 @@ describe('ProfilePage', () => {
     const screen = await renderPage({ success: true });
     await expect.element(screen.getByRole('alert')).toMatchTextContent('Password changed');
     await expect.element(screen.getByLabelText('Current password')).not.toBeInTheDocument();
+  });
+});
+
+describe('ProfilePage editing', () => {
+  const editable = (profile: Partial<ProfileFormActions<ProfileUpdate>> = {}, user = sampleUser) =>
+    render(<ProfilePage user={user} changePassword={{ onSubmit: vi.fn() }} profile={{ onSubmit: vi.fn(), ...profile }} />);
+
+  test('is read-only without profile, showing the birthday', async () => {
+    const screen = await renderPage();
+    await expect.element(screen.getByText('April 23, 1990')).toBeInTheDocument();
+    await expect.element(screen.getByRole('region', { name: 'Profile' })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole('region', { name: 'Picture' })).not.toBeInTheDocument();
+  });
+
+  test('fills the form from the user', async () => {
+    const screen = await editable();
+    await expect.element(screen.getByRole('textbox', { name: 'Display name' })).toHaveValue('Sofía');
+    await expect.element(screen.getByLabelText('Calendar colour')).toHaveValue('#c2185b');
+    await expect.element(screen.getByLabelText('Birthday')).toHaveValue('1990-04-23');
+  });
+
+  test('submits only the changed fields, colour uppercased', async () => {
+    const onSubmit = vi.fn();
+    const screen = await editable({ onSubmit });
+    await screen.getByRole('textbox', { name: 'Display name' }).fill('  Sofi ');
+    await screen.getByLabelText('Calendar colour').fill('#00838f');
+    await screen.getByRole('button', { name: 'Save changes' }).click();
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ display_name: 'Sofi', calendar_color: '#00838F' });
+  });
+
+  test('clearing the birthday sends null', async () => {
+    const onSubmit = vi.fn();
+    const screen = await editable({ onSubmit });
+    await screen.getByLabelText('Birthday').fill('');
+    await screen.getByRole('button', { name: 'Save changes' }).click();
+    expect(onSubmit).toHaveBeenCalledExactlyOnceWith({ birth_date: null });
+  });
+
+  test('does not submit when nothing changed', async () => {
+    const onSubmit = vi.fn();
+    const screen = await editable({ onSubmit });
+    await screen.getByRole('button', { name: 'Save changes' }).click();
+    await expect.element(screen.getByText('Nothing changed, so there was nothing to save.')).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test.each([
+    ['display_name', '   ', 'Enter the name to show in the app.'],
+    ['birth_date', '2999-01-01', 'Enter a date between 1900 and today.'],
+    ['birth_date', '1899-12-31', 'Enter a date between 1900 and today.']
+  ])('rejects %s %j', async (field, value, message) => {
+    const onSubmit = vi.fn();
+    const screen = await editable({ onSubmit });
+    const control = field === 'display_name' ? screen.getByRole('textbox', { name: 'Display name' }) : screen.getByLabelText('Birthday');
+    await control.fill(value);
+    await screen.getByRole('button', { name: 'Save changes' }).click();
+    await expect.element(screen.getByText(message)).toBeInTheDocument();
+    expect(onSubmit).not.toHaveBeenCalled();
+  });
+
+  test('shows 422 errors on their fields', async () => {
+    const screen = await editable({ error: problem(422, 'VALIDATION_FAILED', { errors: [{ field: 'calendar_color', message: 'String should match pattern' }] }) });
+    await expect.element(screen.getByLabelText('Calendar colour')).toHaveAttribute('aria-invalid', 'true');
+    await expect.element(screen.getByText('String should match pattern')).toBeInTheDocument();
+  });
+
+  test('confirms a save and starts over from the saved user', async () => {
+    const screen = await editable({ saved: true }, { ...sampleUser, display_name: 'Sofi' });
+    await expect.element(screen.getByText('Changes saved.')).toBeInTheDocument();
+    await expect.element(screen.getByRole('textbox', { name: 'Display name' })).toHaveValue('Sofi');
+  });
+
+  test('disables saving while submitting', async () => {
+    const screen = await editable({ submitting: true });
+    await expect.element(screen.getByRole('button', { name: 'Saving…' })).toBeDisabled();
+  });
+});
+
+describe('ProfilePage picture', () => {
+  const withAvatar = (avatar: Partial<AvatarActions> = {}, user = sampleUser) =>
+    render(<ProfilePage user={user} avatarUrl={sampleAvatarUrl} changePassword={{ onSubmit: vi.fn() }} avatar={{ onUpload: vi.fn(), onRemove: vi.fn(), ...avatar }} />);
+  const file = (type: string, size = 10) => new File([new Uint8Array(size)], 'me.png', { type });
+
+  test('uploads a chosen picture once', async () => {
+    const onUpload = vi.fn();
+    const screen = await withAvatar({ onUpload });
+    const picture = file('image/png');
+    await screen.getByLabelText('New picture').upload(picture);
+    expect(onUpload).toHaveBeenCalledExactlyOnceWith(picture);
+  });
+
+  test.each([
+    ['a non-picture', file('application/pdf'), 'That file isn’t a JPEG, PNG, WebP or GIF picture.'],
+    ['a picture over the limit', file('image/jpeg', 2 * 1024 * 1024), 'That picture is too big. The limit is 1 MB.']
+  ])('refuses %s without uploading', async (_, picture, message) => {
+    const onUpload = vi.fn();
+    const screen = await withAvatar({ onUpload, maxBytes: 1024 * 1024 });
+    await screen.getByLabelText('New picture').upload(picture);
+    await expect.element(screen.getByText(message)).toBeInTheDocument();
+    expect(onUpload).not.toHaveBeenCalled();
+  });
+
+  test('shows the picture and removes it', async () => {
+    const onRemove = vi.fn();
+    const screen = await withAvatar({ onRemove }, { ...sampleUser, avatar_file_id: 'f1' });
+    await expect.element(screen.getByRole('img', { name: 'Sofía' })).toHaveAttribute('src', sampleAvatarUrl('f1'));
+    await screen.getByRole('button', { name: 'Remove picture' }).click();
+    expect(onRemove).toHaveBeenCalledTimes(1);
+  });
+
+  test('has no remove button without a picture, and shows initials', async () => {
+    const screen = await withAvatar();
+    await expect.element(screen.getByRole('img', { name: 'Sofía' })).toHaveTextContent('S');
+    await expect.element(screen.getByRole('button', { name: 'Remove picture' })).not.toBeInTheDocument();
+  });
+
+  test.each([
+    ['INVALID_IMAGE', 415, 'That picture is damaged or can’t be read. Try another one.'],
+    ['CONTENT_TOO_LARGE', 413, 'That picture is too big. Choose a smaller one.'],
+    ['SERVICE_UNAVAILABLE', 503, 'Pictures can’t be saved right now. Try again in a moment.']
+  ])('shows %s', async (code, status, message) => {
+    const screen = await withAvatar({ error: problem(status, code) });
+    await expect.element(screen.getByRole('alert')).toHaveTextContent(message);
+  });
+
+  test('disables the controls while uploading', async () => {
+    const screen = await withAvatar({ uploading: true }, { ...sampleUser, avatar_file_id: 'f1' });
+    await expect.element(screen.getByLabelText('New picture')).toBeDisabled();
+    await expect.element(screen.getByRole('status')).toHaveTextContent('Uploading picture…');
+    await expect.element(screen.getByRole('button', { name: 'Remove picture' })).toBeDisabled();
   });
 });

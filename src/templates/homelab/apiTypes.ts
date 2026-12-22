@@ -18,8 +18,104 @@ export interface User {
   family_id: string;
   /** False once the member is deactivated; they can't sign in */
   is_active: boolean;
+  /** True after an ADMIN reset the password, until the member chooses their own */
+  must_change_password: boolean;
+  /** Colour of the member's calendar events, `#RRGGBB` */
+  calendar_color: string;
+  /** Birthday (`YYYY-MM-DD`), or null when not set */
+  birth_date: string | null;
+  /** Profile picture: download it from `GET /files/{avatar_file_id}/content`; null when there is none */
+  avatar_file_id: string | null;
   /** When the account was created (RFC 3339) */
   created_at: string;
+}
+
+/**
+ * A permission name (`<module>.<action>`). The known ones are listed; the API may add more,
+ * so any string is accepted.
+ */
+export type Permission =
+  | 'users.write'
+  | 'sessions.manage'
+  | 'audit.read'
+  | 'calendar.read'
+  | 'calendar.write'
+  | 'shopping.read'
+  | 'shopping.write'
+  | 'chores.read'
+  | 'chores.write'
+  | 'chores.complete'
+  | 'chores.approve'
+  | 'finances.read'
+  | 'finances.write'
+  | (string & {});
+
+/** The signed-in user (`MeOut`), as returned by `GET /users/me`: a `User` plus what they may do. */
+export interface Me extends User {
+  /** Every permission the user's role grants, sorted */
+  permissions: Permission[];
+}
+
+/** The body of `PATCH /users/me`: only the fields to change (`birth_date: null` clears it). */
+export interface ProfileUpdate {
+  display_name?: string;
+  calendar_color?: string;
+  birth_date?: string | null;
+}
+
+/** The body of `PATCH /users/{id}` (ADMINs): the profile fields plus the role. */
+export interface MemberUpdate extends ProfileUpdate {
+  role?: Role;
+}
+
+/** The body of `POST /users/{id}:reset-password` (ADMINs). */
+export interface ResetPasswordValues {
+  /** The temporary password, 8–128 characters; the member must replace it at next sign-in */
+  new_password: string;
+}
+
+/** Kind of security event in the audit log. */
+export type AuditEventType =
+  | 'LOGIN_SUCCEEDED'
+  | 'LOGIN_FAILED'
+  | 'LOGIN_RATE_LIMITED'
+  | 'SIGNED_OUT'
+  | 'SESSION_REVOKED'
+  | 'ALL_SESSIONS_REVOKED'
+  | 'PASSWORD_CHANGED'
+  | 'PASSWORD_RESET'
+  | 'MEMBER_CREATED'
+  | 'MEMBER_UPDATED'
+  | 'MEMBER_DEACTIVATED'
+  | 'MEMBER_REACTIVATED'
+  | 'AVATAR_CHANGED';
+
+/** One security event (`AuditEventOut`), as returned by `GET /audit-events` (newest first). */
+export interface AuditEvent {
+  /** Event id (UUID) */
+  id: string;
+  /** When it happened (RFC 3339) */
+  created_at: string;
+  /** What happened. Unknown future types are shown by their name */
+  type: AuditEventType | (string & {});
+  /** Who did it; null when it was done from the server's command line */
+  actor_id: string | null;
+  /** The member it was about, if any */
+  subject_user_id: string | null;
+  /** Client IP of the request */
+  ip: string | null;
+  /** Browser or app of the request */
+  user_agent: string | null;
+  /** Extra facts, e.g. `{"reason": "WRONG_PASSWORD"}` or `{"role": {"from": "ADULT", "to": "ADMIN"}}` */
+  details: Record<string, unknown>;
+}
+
+/** Filters of `GET /audit-events`. */
+export interface AuditEventFilters {
+  /** Only events of this type */
+  type?: AuditEventType;
+  /** Only events about this member */
+  subject_user_id?: string;
 }
 
 /** A device the user is signed in on (`SessionOut`), as returned by `GET /sessions`. */
@@ -50,7 +146,7 @@ export interface ApiFieldError {
 export interface ApiProblem {
   /** HTTP status code */
   status: number;
-  /** Stable machine-readable code, e.g. `INVALID_CREDENTIALS`, `USERNAME_TAKEN` */
+  /** Stable machine-readable code, e.g. `INVALID_CREDENTIALS`, `USERNAME_TAKEN`, `LAST_ADMIN`, `PASSWORD_CHANGE_REQUIRED` */
   code: string;
   /** Human-readable explanation from the API */
   detail?: string;
@@ -60,7 +156,7 @@ export interface ApiProblem {
   retryAfterSeconds?: number;
 }
 
-/** One page of a list (`GET /sessions`, `GET /users`): pass `next_cursor` as `cursor` for the next page. */
+/** One page of a list (`GET /sessions`, `GET /users`, `GET /audit-events`): pass `next_cursor` as `cursor` for the next page. */
 export interface Page<T> {
   /** The items of this page */
   items: T[];

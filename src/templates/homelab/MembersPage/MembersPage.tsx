@@ -1,5 +1,6 @@
 import type { ElementType } from 'react';
 import { Alert } from '../../../components/Alert/Alert';
+import { Avatar } from '../../../components/Avatar/Avatar';
 import { Badge } from '../../../components/Badge/Badge';
 import { Button } from '../../../components/Button/Button';
 import { Table } from '../../../components/Table/Table';
@@ -27,6 +28,8 @@ export interface MembersPageProps {
   error?: ApiProblem;
   /** Element or component that renders links, e.g. Next.js `Link` (default `a`) */
   linkAs?: ElementType;
+  /** URL of a stored file, for members' pictures, e.g. `(id) => '/files/' + id` */
+  avatarUrl?: (fileId: string) => string;
 }
 
 const errorMessage = (error: ApiProblem) => {
@@ -45,7 +48,8 @@ export const MembersPage = ({
   onLoadMore,
   loading = false,
   error,
-  linkAs: Link = 'a'
+  linkAs: Link = 'a',
+  avatarUrl
 }: MembersPageProps) => (
   <PageShell title="Family members" description="Everyone in your family who can sign in to the homelab.">
     {error && <Alert variant={alertVariantOf(error)} message={errorMessage(error)} />}
@@ -71,10 +75,13 @@ export const MembersPage = ({
             {members.map((member) => (
               <tr key={member.id}>
                 <th scope="row" data-cell="Name" className="font-normal">
-                  <Link href={memberHref(member.id)} className={['grid rounded-sm text-link no-underline hover:text-link-hover hover:underline', focusRingClasses].join(' ')}>
-                    <span className="font-medium">{member.display_name}</span>
-                    <span className="font-mono text-sm text-fg-3">@{member.username}</span>
-                  </Link>
+                  <span className="flex items-center gap-3">
+                    <Avatar name={member.display_name} src={member.avatar_file_id && avatarUrl ? avatarUrl(member.avatar_file_id) : undefined} decorative />
+                    <Link href={memberHref(member.id)} className={['grid rounded-sm text-link no-underline hover:text-link-hover hover:underline', focusRingClasses].join(' ')}>
+                      <span className="font-medium">{member.display_name}</span>
+                      <span className="font-mono text-sm text-fg-3">@{member.username}</span>
+                    </Link>
+                  </span>
                 </th>
                 <td data-cell="Role">
                   <Badge label={roleLabels[member.role]} variant={roleBadgeVariant[member.role]} appearance="subtle" />

@@ -57,6 +57,21 @@ export const formatDateTime = (iso: string) => dateTime.format(new Date(iso));
 /** "December 10, 2026" in the viewer's time zone. */
 export const formatDate = (iso: string) => dateOnly.format(new Date(iso));
 
+// A `YYYY-MM-DD` date has no time zone: format it as UTC so it never shifts a day.
+const calendarDate = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+
+/** "April 23, 1990" for a `YYYY-MM-DD` date (birthdays), the same in every time zone. */
+export const formatCalendarDate = (date: string) => calendarDate.format(new Date(`${date}T00:00:00Z`));
+
+/** Today as `YYYY-MM-DD` in the viewer's time zone (the `max` of a birthday field). */
+export const todayIso = () => {
+  const now = new Date();
+  return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+};
+
+/** Whether a permission list (from `GET /users/me`) includes `permission`. */
+export const can = (permissions: readonly string[] | undefined, permission: string) => Boolean(permissions?.includes(permission));
+
 const platforms: [RegExp, string][] = [
   [/iPhone/, 'iPhone'],
   [/iPad/, 'iPad'],

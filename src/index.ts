@@ -32,6 +32,9 @@ export type { ThemeVariant, Appearance, ButtonSize } from './components/variantS
 export { Table } from './components/Table/Table';
 export type { TableProps, TableVariant, TableBreakpoint } from './components/Table/Table';
 
+export { Avatar } from './components/Avatar/Avatar';
+export { initialsOf } from './components/Avatar/initials';
+export type { AvatarProps, AvatarSize } from './components/Avatar/Avatar';
 export { Image } from './components/Image/Image';
 export type { ImageProps } from './components/Image/Image';
 
@@ -96,12 +99,34 @@ export type { DevicesPageProps } from './templates/homelab/DevicesPage/DevicesPa
 export { AddMemberPage } from './templates/homelab/AddMemberPage/AddMemberPage';
 export type { AddMemberPageProps, AddMemberValues } from './templates/homelab/AddMemberPage/AddMemberPage';
 export { MemberDetailPage } from './templates/homelab/MemberDetailPage/MemberDetailPage';
-export type { MemberDetailPageProps } from './templates/homelab/MemberDetailPage/MemberDetailPage';
+export type { MemberDetailPageProps, MemberStatusActions, MemberSessionsActions } from './templates/homelab/MemberDetailPage/MemberDetailPage';
+export type { ProfileFormActions } from './templates/homelab/shared/ProfileForm';
+export type { AvatarActions } from './templates/homelab/shared/AvatarField';
+export type { ResetPasswordActions } from './templates/homelab/shared/ResetPasswordForm';
+export { ChangePasswordRequiredPage } from './templates/homelab/ChangePasswordRequiredPage/ChangePasswordRequiredPage';
+export type { ChangePasswordRequiredPageProps } from './templates/homelab/ChangePasswordRequiredPage/ChangePasswordRequiredPage';
+export { AuditLogPage } from './templates/homelab/AuditLogPage/AuditLogPage';
+export type { AuditLogPageProps } from './templates/homelab/AuditLogPage/AuditLogPage';
 export { MembersPage } from './templates/homelab/MembersPage/MembersPage';
 export type { MembersPageProps } from './templates/homelab/MembersPage/MembersPage';
 export { AppShell } from './templates/homelab/AppShell/AppShell';
 export type { AppShellProps, AppShellPage, AppShellHrefs } from './templates/homelab/AppShell/AppShell';
-export type { Role, User, Session, Page, ApiProblem, ApiFieldError } from './templates/homelab/apiTypes';
+export type {
+  Role,
+  User,
+  Me,
+  Permission,
+  ProfileUpdate,
+  MemberUpdate,
+  ResetPasswordValues,
+  AuditEvent,
+  AuditEventType,
+  AuditEventFilters,
+  Session,
+  Page,
+  ApiProblem,
+  ApiFieldError
+} from './templates/homelab/apiTypes';
 
 export { ThemeProvider, useTheme } from './theme/ThemeProvider';
 export type { Theme } from './theme/ThemeProvider';

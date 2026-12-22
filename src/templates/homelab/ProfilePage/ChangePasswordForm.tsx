@@ -35,23 +35,36 @@ const messages: Record<string, string> = {
 
 type Field = 'current_password' | 'new_password' | 'confirm';
 
-/** Change-password form for `POST /users/me:change-password` (internal to `ProfilePage`, not exported). */
-export const ChangePasswordForm = ({ onSubmit, submitting = false, error, success = false }: ChangePasswordProps) => {
+/** Wording that differs on `ChangePasswordRequiredPage` (internal). */
+interface ChangePasswordWording {
+  currentLabel?: string;
+  successMessage?: string;
+}
+
+/** Change-password form for `POST /users/me:change-password` (internal to `ProfilePage` and `ChangePasswordRequiredPage`, not exported). */
+export const ChangePasswordForm = ({
+  onSubmit,
+  submitting = false,
+  error,
+  success = false,
+  currentLabel = 'Current password',
+  successMessage = 'Your other devices were signed out. This one stays signed in.'
+}: ChangePasswordProps & ChangePasswordWording) => {
   const newId = `new-password-${useId()}`;
   const [values, setValues] = useState({ current_password: '', new_password: '', confirm: '' });
   const [clientErrors, setClientErrors] = useState<Partial<Record<Field, string>>>({});
 
   if (success) {
-    return <Alert variant="success" heading="Password changed" message="Your other devices were signed out. This one stays signed in." />;
+    return <Alert variant="success" heading="Password changed" message={successMessage} />;
   }
 
   const apiFields = fieldErrorsOf(error);
-  if (error?.code === 'WRONG_PASSWORD') apiFields.current_password = 'That isn’t your current password.';
+  if (error?.code === 'WRONG_PASSWORD') apiFields.current_password = `That isn’t your ${currentLabel.toLowerCase()}.`;
   const alert = error?.code === 'WRONG_PASSWORD' ? null : alertMessageOf(error, messages, ['current_password', 'new_password']);
 
   const validate = (): Partial<Record<Field, string>> => {
     const found: Partial<Record<Field, string>> = {};
-    if (!values.current_password) found.current_password = 'Enter your current password.';
+    if (!values.current_password) found.current_password = `Enter your ${currentLabel.toLowerCase()}.`;
     if (values.new_password.length < MIN_LENGTH) found.new_password = `Use at least ${MIN_LENGTH} characters.`;
     else if (!values.new_password.trim()) found.new_password = 'The password can’t be only spaces.';
     if (values.confirm !== values.new_password) found.confirm = 'The passwords don’t match.';
@@ -72,7 +85,7 @@ export const ChangePasswordForm = ({ onSubmit, submitting = false, error, succes
   return (
     <form noValidate onSubmit={handleSubmit} className="grid gap-4">
       {alert && <Alert variant={alertVariantOf(error)} message={alert} />}
-      <FormField label="Current password" error={errorOf('current_password')} invalid={Boolean(errorOf('current_password'))}>
+      <FormField label={currentLabel} error={errorOf('current_password')} invalid={Boolean(errorOf('current_password'))}>
         <Input name="current_password" type="password" autoComplete="current-password" maxLength={MAX_LENGTH} value={values.current_password} onChange={set('current_password')} />
       </FormField>
       <FormField id={newId} label="New password" description={`${MIN_LENGTH}–${MAX_LENGTH} characters.`} error={errorOf('new_password')} invalid={Boolean(errorOf('new_password'))}>

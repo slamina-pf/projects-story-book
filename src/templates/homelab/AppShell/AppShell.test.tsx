@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { render } from 'vitest-browser-react';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 import { ThemeProvider } from '../../../theme/ThemeProvider';
-import { sampleAdmin, sampleUser } from '../shared/fixtures';
+import { sampleAdmin, sampleAdultMe, sampleAvatarUrl, sampleMe, sampleUser } from '../shared/fixtures';
 import { AppShell, type AppShellProps } from './AppShell';
 
 const renderShell = (props: Partial<AppShellProps> = {}) =>
@@ -37,6 +37,26 @@ describe('AppShell', () => {
   test('shows “Add member” to ADMINs', async () => {
     const screen = await renderShell({ user: sampleAdmin });
     await expect.element(screen.getByRole('link', { name: 'Add member' })).toHaveAttribute('href', '/members/new');
+  });
+
+  test('shows admin pages from the user’s permissions', async () => {
+    const screen = await renderShell({ user: sampleMe, current: 'audit' });
+    await expect.element(screen.getByRole('link', { name: 'Add member' })).toHaveAttribute('href', '/members/new');
+    await expect.element(screen.getByRole('link', { name: 'Security log' })).toHaveAttribute('href', '/audit');
+    await expect.element(screen.getByRole('link', { name: 'Security log' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('permissions win over the role', async () => {
+    const screen = await renderShell({ user: { ...sampleAdultMe, role: 'ADMIN' } });
+    await expect.element(screen.getByRole('link', { name: 'Profile' })).toBeInTheDocument();
+    await expect.element(screen.getByRole('link', { name: 'Add member' })).not.toBeInTheDocument();
+    await expect.element(screen.getByRole('link', { name: 'Security log' })).not.toBeInTheDocument();
+  });
+
+  test('shows the user’s picture when there is one', async () => {
+    const screen = await renderShell({ user: { ...sampleUser, avatar_file_id: 'f1' }, avatarUrl: sampleAvatarUrl });
+    const img = screen.container.querySelector('img');
+    expect(img?.getAttribute('src')).toBe(sampleAvatarUrl('f1'));
   });
 
   test('marks the current page', async () => {

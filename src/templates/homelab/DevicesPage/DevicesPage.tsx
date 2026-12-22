@@ -1,10 +1,9 @@
 import { Alert } from '../../../components/Alert/Alert';
-import { Badge } from '../../../components/Badge/Badge';
 import { Button } from '../../../components/Button/Button';
-import { Table } from '../../../components/Table/Table';
 import type { ApiProblem, Session } from '../apiTypes';
 import { PageShell, Section } from '../shared/layout';
-import { alertVariantOf, describeDevice, formatDateTime, retryText } from '../shared/problems';
+import { alertVariantOf, retryText } from '../shared/problems';
+import { SessionsTable } from '../shared/SessionsTable';
 
 export interface DevicesPageProps {
   /** The user's sessions, from `GET /sessions` (every page loaded so far) */
@@ -39,53 +38,7 @@ export const DevicesPage = ({ sessions, onSignOutDevice, onSignOutHere, hasMore 
       {sessions.length === 0 ? (
         <p className="text-fg-3">{loading ? 'Loading devices…' : 'No signed-in devices.'}</p>
       ) : (
-        <Table caption="Devices signed in to your account" captionPosition="top" stacked="md" align="middle">
-          <thead>
-            <tr>
-              <th scope="col">Device</th>
-              <th scope="col">Signed in</th>
-              <th scope="col">Last active</th>
-              <th scope="col">
-                <span className="sr-only">Actions</span>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {sessions.map((session) => {
-              const device = describeDevice(session.user_agent);
-              return (
-                <tr key={session.id}>
-                  <th scope="row" data-cell="Device" className="font-normal">
-                    <span className="inline-flex flex-wrap items-center gap-2">
-                      <span title={session.user_agent ?? undefined}>{device}</span>
-                      {session.current && <Badge label="This device" variant="success" appearance="subtle" />}
-                    </span>
-                  </th>
-                  <td data-cell="Signed in">
-                    <time dateTime={session.created_at}>{formatDateTime(session.created_at)}</time>
-                  </td>
-                  <td data-cell="Last active">
-                    <time dateTime={session.last_used_at}>{formatDateTime(session.last_used_at)}</time>
-                  </td>
-                  <td data-cell="Actions">
-                    {session.current ? (
-                      <Button label="Sign out here" variant="danger" appearance="outline" size="small" disabled={pendingId === session.id} onClick={onSignOutHere} />
-                    ) : (
-                      <Button
-                        label="Sign out"
-                        variant="danger"
-                        appearance="outline"
-                        size="small"
-                        disabled={pendingId === session.id}
-                        onClick={() => onSignOutDevice(session.id)}
-                      />
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </Table>
+        <SessionsTable caption="Devices signed in to your account" sessions={sessions} onSignOut={onSignOutDevice} onSignOutHere={onSignOutHere} pendingId={pendingId} />
       )}
       {hasMore && onLoadMore && (
         <div>
