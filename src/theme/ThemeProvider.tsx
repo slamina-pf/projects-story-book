@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react';
+import { THEME_STORAGE_KEY } from './themeScript';
 
 export type Theme = 'light' | 'dark';
 
@@ -10,34 +11,61 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 
-const STORAGE_KEY = 'psb:theme';
+// The theme lives outside React (localStorage, else the system preference) and is read with
+// useSyncExternalStore. Server rendering and hydration use the server snapshot ('light'), so
+// the HTML always matches; React then re-renders with the stored theme straight after
+// hydration. Reading localStorage during render instead caused hydration mismatches in SSR
+// apps (the server can't see it).
 
-function getInitialTheme(): Theme {
+const listeners = new Set<() => void>();
+// Used only when localStorage can't be written (privacy mode), so toggling still works.
+let unsaved: Theme | null = null;
+
+const readTheme = (): Theme => {
+  if (unsaved) return unsaved;
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
     if (stored === 'light' || stored === 'dark') return stored;
   } catch {
-    // localStorage unavailable (SSR, privacy mode) — fall through to system preference
+    // localStorage unavailable: fall through to the system preference
   }
-  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-    return 'dark';
+  return typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+const writeTheme = (theme: Theme) => {
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    unsaved = null;
+  } catch {
+    unsaved = theme;
   }
-  return 'light';
-}
+  listeners.forEach((listener) => listener());
+};
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  // Another tab changed the theme.
+  const onStorage = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY) listener();
+  };
+  window.addEventListener('storage', onStorage);
+  return () => {
+    listeners.delete(listener);
+    window.removeEventListener('storage', onStorage);
+  };
+};
+
+const getServerSnapshot = (): Theme => 'light';
 
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<Theme>(getInitialTheme);
+  const theme = useSyncExternalStore(subscribe, readTheme, getServerSnapshot);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
-    try {
-      localStorage.setItem(STORAGE_KEY, theme);
-    } catch {
-      // ignore write failures
-    }
   }, [theme]);
 
-  const toggleTheme = () => setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
+  const setTheme = (next: Theme) => writeTheme(next);
+  const toggleTheme = () => writeTheme(theme === 'dark' ? 'light' : 'dark');
 
   return <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>{children}</ThemeContext.Provider>;
 };

@@ -130,3 +130,4 @@ export type {
 
 export { ThemeProvider, useTheme } from './theme/ThemeProvider';
 export type { Theme } from './theme/ThemeProvider';
+export { themeScript, THEME_STORAGE_KEY } from './theme/themeScript';
