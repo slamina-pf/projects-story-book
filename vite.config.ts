@@ -25,7 +25,7 @@ export default defineConfig({
   // Pre-bundle runtime deps up front: if Vite discovers them mid-test-run it re-optimizes and the
   // browser ends up with two copies of React ("Cannot read properties of null (reading 'useContext')").
   optimizeDeps: {
-    include: ['@floating-ui/react']
+    include: ['@floating-ui/react', 'react-dom/server', 'react-dom/client']
   },
   build: {
     lib: {

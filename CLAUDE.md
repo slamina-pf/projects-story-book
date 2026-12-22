@@ -30,7 +30,7 @@ Before calling component work done, run `npm run lint`, `npm test -- src/compone
 - `src/templates/<app>/<Name>/`: app screens built from the components (see Templates)
 - `src/test/setup.ts`: setup for the `unit` test project (loads the Tailwind styles)
 - `src/index.ts`: the public API. Every public component **and** its prop types must be exported here.
-- `src/theme/ThemeProvider.tsx`: `ThemeProvider` / `useTheme`. It toggles the `dark` class on `<html>`.
+- `src/theme/ThemeProvider.tsx`: `ThemeProvider` / `useTheme`. It toggles the `dark` class on `<html>`. The theme is read with `useSyncExternalStore` (server snapshot `'light'`), never during render, so server-rendered apps hydrate without a mismatch. `src/theme/themeScript.ts`: `themeScript`, an inline `<head>` script that sets `.dark` before the first paint in SSR apps.
 - `src/styles/tailwind.css`: Tailwind entry. `dark:` is a custom variant bound to the `.dark` class, not `prefers-color-scheme`.
 - `src/tokens/colors.ts`: the color palette (Bootstrap 6), the **single source of truth** for colors
 - `src/styles/colors.css`: **generated** from `colors.ts` by `npm run tokens:colors`. Never edit it by hand.
