@@ -39,8 +39,14 @@ import { AddMemberPage } from '../templates/homelab/AddMemberPage/AddMemberPage'
 import { MemberDetailPage } from '../templates/homelab/MemberDetailPage/MemberDetailPage';
 import { MembersPage } from '../templates/homelab/MembersPage/MembersPage';
 import { AppShell } from '../templates/homelab/AppShell/AppShell';
+import { AuditLogPage } from '../templates/homelab/AuditLogPage/AuditLogPage';
+import { ChangePasswordRequiredPage } from '../templates/homelab/ChangePasswordRequiredPage/ChangePasswordRequiredPage';
+import { Avatar } from '../components/Avatar/Avatar';
 import { Sidebar } from '../components/Sidebar/Sidebar';
-import { problem, sampleAdmin, sampleMembers, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
+import { adminPermissions, problem, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
+
+// A member's calendar colour is their own hex, painted inline; in the guard it must be a palette colour.
+const paletteMember = { ...sampleUser, calendar_color: 'var(--color-pink-700)' };
 import { colorNames, colorStops, colorVar } from './colors';
 
 // Guard: every color a component actually paints (text, background, borders, outline, box-shadow,
@@ -76,9 +82,55 @@ const cases: [string, () => ReactElement][] = [
   ['Homelab MemberDetailPage (every role, inactive, 404)', () => (
     <div>
       {(['ADMIN', 'ADULT', 'CHILD', 'GUEST'] as const).map((role) => (
-        <MemberDetailPage key={role} member={{ ...sampleUser, role, is_active: role !== 'GUEST' }} />
+        <MemberDetailPage key={role} member={{ ...paletteMember, role, is_active: role !== 'GUEST' }} />
       ))}
       <MemberDetailPage error={problem(404, 'NOT_FOUND')} />
+    </div>
+  )],
+  ['Homelab MemberDetailPage (admin tools, errors, devices)', () => (
+    <MemberDetailPage
+      member={{ ...paletteMember, must_change_password: true, avatar_file_id: 'f1' }}
+      avatarUrl={sampleAvatarUrl}
+      permissions={adminPermissions}
+      edit={{ onSubmit: () => {}, error: problem(409, 'LAST_ADMIN'), saved: false }}
+      avatar={{ onUpload: () => {}, onRemove: () => {}, error: problem(415, 'INVALID_IMAGE') }}
+      status={{ onDeactivate: () => {}, onReactivate: () => {}, error: problem(409, 'LAST_ADMIN') }}
+      resetPassword={{ onSubmit: () => {}, error: problem(409, 'CANNOT_CHANGE_SELF') }}
+      sessions={{ sessions: sampleSessions.map((s) => ({ ...s, current: false })), onSignOut: () => {}, onSignOutEverywhere: () => {}, hasMore: true, onLoadMore: () => {}, error: problem(404, 'NOT_FOUND') }}
+    />
+  )],
+  ['Homelab MemberDetailPage (saved, reset done, deactivated)', () => (
+    <MemberDetailPage
+      member={{ ...paletteMember, is_active: false }}
+      permissions={adminPermissions}
+      edit={{ onSubmit: () => {}, saved: true }}
+      status={{ onDeactivate: () => {}, onReactivate: () => {} }}
+      resetPassword={{ onSubmit: () => {}, success: true }}
+    />
+  )],
+  ['Homelab ProfilePage (editable, picture, saved)', () => (
+    <ProfilePage
+      user={{ ...paletteMember, avatar_file_id: 'f1' }}
+      avatarUrl={sampleAvatarUrl}
+      changePassword={{ onSubmit: () => {} }}
+      profile={{ onSubmit: () => {}, saved: true }}
+      avatar={{ onUpload: () => {}, onRemove: () => {}, error: problem(503, 'SERVICE_UNAVAILABLE') }}
+    />
+  )],
+  ['Homelab ChangePasswordRequiredPage (error, success)', () => (
+    <div>
+      <ChangePasswordRequiredPage displayName="Leo" changePassword={{ onSubmit: () => {}, error: problem(400, 'WRONG_PASSWORD') }} onSignOut={() => {}} />
+      <ChangePasswordRequiredPage changePassword={{ onSubmit: () => {}, success: true }} continueHref="#" onSignOut={() => {}} />
+    </div>
+  )],
+  ['Homelab AuditLogPage (every event type, filters, error)', () => (
+    <AuditLogPage events={sampleAuditEvents} members={sampleMembers} filters={{ type: 'LOGIN_FAILED' }} onFiltersChange={() => {}} hasMore onLoadMore={() => {}} error={problem(400, 'INVALID_CURSOR')} />
+  )],
+  ['Avatar (initials, picture, sizes)', () => (
+    <div>
+      <Avatar name="Sofía Pérez" size="small" />
+      <Avatar name="Leo" size="xlarge" />
+      <Avatar name="Ana" src={sampleAvatarUrl('x')} />
     </div>
   )],
   ['Homelab MembersPage (can add, more pages, error)', () => (
@@ -86,7 +138,7 @@ const cases: [string, () => ReactElement][] = [
   )],
   ['Homelab AppShell (admin, current page)', () => (
     <ThemeProvider>
-      <AppShell user={sampleAdmin} current="members" onSignOut={() => {}}>
+      <AppShell user={sampleMe} avatarUrl={sampleAvatarUrl} current="audit" onSignOut={() => {}}>
         <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} />
       </AppShell>
     </ThemeProvider>

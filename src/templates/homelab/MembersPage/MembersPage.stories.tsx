@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fn } from 'storybook/test';
-import { problem, sampleMembers } from '../shared/fixtures';
+import { problem, sampleAvatarUrl, sampleMembers } from '../shared/fixtures';
 import { MembersPage } from './MembersPage';
 
 const meta = {
@@ -24,3 +24,5 @@ export const Loading: Story = { args: { members: [], loading: true } };
 export const Empty: Story = { args: { members: [] } };
 /** 400 `INVALID_CURSOR` while loading more */
 export const InvalidCursor: Story = { args: { error: problem(400, 'INVALID_CURSOR') } };
+/** Members' pictures (Leo has one; the others show initials) */
+export const WithPictures: Story = { args: { avatarUrl: sampleAvatarUrl } };

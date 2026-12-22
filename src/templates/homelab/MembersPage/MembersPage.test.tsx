@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { render } from 'vitest-browser-react';
 import { describe, expect, test, vi } from 'vitest';
-import { problem, sampleMembers } from '../shared/fixtures';
+import { problem, sampleAvatarUrl, sampleMembers } from '../shared/fixtures';
 import { MembersPage } from './MembersPage';
 
 const memberHref = (id: string) => `/members/${id}`;
@@ -73,5 +73,13 @@ describe('MembersPage', () => {
     );
     const screen = await render(<MembersPage members={sampleMembers} memberHref={memberHref} linkAs={RouterLink} />);
     await expect.element(screen.getByRole('link', { name: /Leo/ })).toHaveAttribute('data-router', 'yes');
+  });
+
+  test('shows each member’s picture, or their initials', async () => {
+    const screen = await render(<MembersPage members={sampleMembers} memberHref={(id) => `/members/${id}`} avatarUrl={sampleAvatarUrl} />);
+    const leo = sampleMembers.find((m) => m.avatar_file_id)!;
+    const srcs = [...screen.container.querySelectorAll('img')].map((img) => img.getAttribute('src'));
+    expect(srcs).toEqual([sampleAvatarUrl(leo.avatar_file_id!)]);
+    await expect.element(screen.getByRole('link', { name: /Leo/ })).toBeInTheDocument();
   });
 });

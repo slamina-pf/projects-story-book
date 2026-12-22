@@ -25,5 +25,7 @@ export const ValidationFailed: Story = {
   args: { error: problem(422, 'VALIDATION_FAILED', { errors: [{ field: 'display_name', message: 'String should have at most 100 characters' }] }) }
 };
 export const Created: Story = { args: { created: { ...sampleUser, role: 'CHILD' } } };
+/** Created with `must_change_password` */
+export const CreatedMustChangePassword: Story = { args: { created: { ...sampleUser, role: 'CHILD', must_change_password: true } } };
 /** With a link to the new member's page */
 export const CreatedWithLink: Story = { args: { created: { ...sampleUser, role: 'CHILD' }, memberHref: (id: string) => `#members/${id}` } };

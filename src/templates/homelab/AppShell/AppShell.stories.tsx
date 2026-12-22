@@ -3,7 +3,8 @@ import { fn } from 'storybook/test';
 import { DevicesPage } from '../DevicesPage/DevicesPage';
 import { MembersPage } from '../MembersPage/MembersPage';
 import { ProfilePage } from '../ProfilePage/ProfilePage';
-import { sampleAdmin, sampleMembers, sampleSessions, sampleUser } from '../shared/fixtures';
+import { AuditLogPage } from '../AuditLogPage/AuditLogPage';
+import { sampleAdmin, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleUser } from '../shared/fixtures';
 import { AppShell } from './AppShell';
 
 const meta = {
@@ -29,6 +30,15 @@ export const Devices: Story = {
 /** ADMINs also get "Add member" */
 export const Admin: Story = {
   args: { user: sampleAdmin, current: 'members', children: <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} canAddMember /> }
+};
+/** Permissions from `GET /users/me` add "Add member" and "Security log"; with a picture */
+export const AdminWithPermissions: Story = {
+  args: {
+    user: { ...sampleMe, avatar_file_id: 'f1' },
+    avatarUrl: sampleAvatarUrl,
+    current: 'audit',
+    children: <AuditLogPage events={sampleAuditEvents} members={sampleMembers} onFiltersChange={fn()} />
+  }
 };
 export const SigningOut: Story = { args: { signingOut: true } };
 export const Tablet: Story = { globals: { viewport: { value: 'tablet' } } };
