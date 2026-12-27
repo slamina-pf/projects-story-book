@@ -134,6 +134,117 @@ export interface Session {
   current: boolean;
 }
 
+/**
+ * Who sees a shared thing: `FAMILY` everyone except guests, `PRIVATE` only its owner,
+ * `SHARED` its owner and the members in `shared_with`.
+ */
+export type Visibility = 'FAMILY' | 'PRIVATE' | 'SHARED';
+
+/** Aisle of the store, in the order the lists show them. */
+export type ItemCategory =
+  | 'PRODUCE'
+  | 'MEAT'
+  | 'DAIRY'
+  | 'BAKERY'
+  | 'PANTRY'
+  | 'FROZEN'
+  | 'DRINKS'
+  | 'CLEANING'
+  | 'PERSONAL_CARE'
+  | 'PHARMACY'
+  | 'HOUSEHOLD'
+  | 'OTHER';
+
+/** A shopping list without its items (`ShoppingListOut`), as returned by `GET /shopping-lists`. */
+export interface ShoppingList {
+  /** List id (UUID) */
+  id: string;
+  /** Name of the list */
+  name: string;
+  /** Who created it: the only one who can change who sees it */
+  owner_id: string;
+  /** Who sees it */
+  visibility: Visibility;
+  /** Members who see a `SHARED` list besides its owner; empty otherwise */
+  shared_with: string[];
+  /** Items still to buy */
+  open_items: number;
+  /** Items already checked off */
+  checked_items: number;
+  /** When it was created (RFC 3339) */
+  created_at: string;
+  /** When the list itself last changed; its items don't count (RFC 3339) */
+  updated_at: string;
+}
+
+/** The body of `POST /shopping-lists`. */
+export interface ShoppingListCreate {
+  /** 1–80 characters */
+  name: string;
+  /** Who sees it (the API's default is `FAMILY`) */
+  visibility?: Visibility;
+  /** Member ids; only with `visibility: 'SHARED'` */
+  shared_with?: string[];
+}
+
+/** The body of `PATCH /shopping-lists/{id}`: only the fields to change. */
+export interface ShoppingListUpdate {
+  name?: string;
+  /** Owner only. Leaving `SHARED` forgets who it was shared with */
+  visibility?: Visibility;
+  /** Owner only. Replaces the whole selection */
+  shared_with?: string[];
+}
+
+/** An item of a shopping list (`ShoppingItemOut`), as returned by `GET /shopping-lists/{id}/items`. */
+export interface ShoppingItem {
+  /** Item id (UUID) */
+  id: string;
+  /** The list it is on (UUID) */
+  list_id: string;
+  /** What to buy */
+  name: string;
+  /** How much, as free text ("2 L") */
+  quantity: string | null;
+  /** Anything else to know */
+  note: string | null;
+  /** Aisle of the store. Unknown future categories are shown under "Other" */
+  category: ItemCategory | (string & {});
+  /** True when it is in the cart */
+  checked: boolean;
+  /** When it was checked off (RFC 3339); null while unchecked */
+  checked_at: string | null;
+  /** Who checked it off */
+  checked_by_id: string | null;
+  /** Who added it */
+  added_by_id: string | null;
+  /** When it was added (RFC 3339) */
+  created_at: string;
+  /** When it last changed (RFC 3339) */
+  updated_at: string;
+}
+
+/** The body of `POST /shopping-lists/{id}/items`. */
+export interface ShoppingItemCreate {
+  /** 1–120 characters */
+  name: string;
+  /** Up to 30 characters */
+  quantity?: string;
+  /** Up to 200 characters */
+  note?: string;
+  /** The API's default is `OTHER` */
+  category?: ItemCategory;
+}
+
+/** The body of `PATCH /shopping-lists/{id}/items/{item_id}`: only the fields to change (`null` clears quantity and note). */
+export interface ShoppingItemUpdate {
+  name?: string;
+  quantity?: string | null;
+  note?: string | null;
+  category?: ItemCategory;
+  checked?: boolean;
+}
+
 /** One invalid field of a 422 response. */
 export interface ApiFieldError {
   /** Field name, e.g. `username`; query and path parameters start with `query.` / `path.` */

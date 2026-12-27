@@ -4,7 +4,8 @@ import { DevicesPage } from '../DevicesPage/DevicesPage';
 import { MembersPage } from '../MembersPage/MembersPage';
 import { ProfilePage } from '../ProfilePage/ProfilePage';
 import { AuditLogPage } from '../AuditLogPage/AuditLogPage';
-import { sampleAdmin, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleUser } from '../shared/fixtures';
+import { ShoppingListsPage } from '../ShoppingListsPage/ShoppingListsPage';
+import { sampleAdmin, sampleAdultMe, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleShoppingLists, sampleUser } from '../shared/fixtures';
 import { AppShell } from './AppShell';
 
 const meta = {
@@ -30,6 +31,10 @@ export const Devices: Story = {
 /** ADMINs also get "Add member" */
 export const Admin: Story = {
   args: { user: sampleAdmin, current: 'members', children: <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} canAddMember /> }
+};
+/** `shopping.read` adds "Shopping" */
+export const Shopping: Story = {
+  args: { user: sampleAdultMe, current: 'shopping', children: <ShoppingListsPage user={sampleAdultMe} lists={sampleShoppingLists} members={sampleMembers} listHref={(id) => `#${id}`} create={{ onSubmit: fn() }} /> }
 };
 /** Permissions from `GET /users/me` add "Add member" and "Security log"; with a picture */
 export const AdminWithPermissions: Story = {

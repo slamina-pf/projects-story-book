@@ -1,5 +1,5 @@
 // Sample API data for the homelab templates' stories and tests (shaped like real API responses).
-import type { ApiProblem, AuditEvent, Me, Session, User } from '../apiTypes';
+import type { ApiProblem, AuditEvent, Me, Session, ShoppingItem, ShoppingList, User } from '../apiTypes';
 
 export const sampleUser: User = {
   id: '0193b5c4-7e2a-7c3d-9f10-2b4c6d8e0a1f',
@@ -109,4 +109,38 @@ export const sampleAuditEvents: AuditEvent[] = [
   { id: 'e03', created_at: '2026-12-21T10:00:00Z', type: 'LOGIN_SUCCEEDED', actor_id: sampleUser.id, subject_user_id: sampleUser.id, ip: '100.64.0.3', user_agent: ua, details: {} },
   { id: 'e02', created_at: '2026-12-20T10:00:00Z', type: 'MEMBER_CREATED', actor_id: sampleAdmin.id, subject_user_id: sampleUser.id, ip: '100.64.0.2', user_agent: ua, details: { role: 'ADULT', via: 'api' } },
   { id: 'e01', created_at: '2026-12-01T09:00:00Z', type: 'MEMBER_CREATED', actor_id: null, subject_user_id: sampleAdmin.id, ip: null, user_agent: null, details: { role: 'ADMIN', via: 'cli' } }
+];
+
+/** One list of each visibility: the family's, one Sofía shares with Leo, and her private one. */
+export const sampleShoppingLists: ShoppingList[] = [
+  { id: 'l1', name: 'Súper', owner_id: sampleAdmin.id, visibility: 'FAMILY', shared_with: [], open_items: 5, checked_items: 2, created_at: '2026-12-20T10:00:00Z', updated_at: '2026-12-20T10:00:00Z' },
+  { id: 'l2', name: 'Cumpleaños de Mamá', owner_id: sampleUser.id, visibility: 'SHARED', shared_with: [sampleMembers[2].id], open_items: 1, checked_items: 0, created_at: '2026-12-21T10:00:00Z', updated_at: '2026-12-21T10:00:00Z' },
+  { id: 'l3', name: 'Farmacia', owner_id: sampleUser.id, visibility: 'PRIVATE', shared_with: [], open_items: 0, checked_items: 0, created_at: '2026-12-22T10:00:00Z', updated_at: '2026-12-22T10:00:00Z' }
+];
+
+const sampleItem: ShoppingItem = {
+  id: 'i1',
+  list_id: 'l1',
+  name: 'Leche',
+  quantity: '2 L',
+  note: 'La deslactosada',
+  category: 'DAIRY',
+  checked: false,
+  checked_at: null,
+  checked_by_id: null,
+  added_by_id: sampleAdmin.id,
+  created_at: '2026-12-26T15:04:05Z',
+  updated_at: '2026-12-26T15:04:05Z'
+};
+const checkedBySofia = { checked: true, checked_at: '2026-12-26T18:30:00Z', checked_by_id: sampleUser.id };
+
+/** The items of the first sample list: five to buy and two in the cart. */
+export const sampleShoppingItems: ShoppingItem[] = [
+  sampleItem,
+  { ...sampleItem, id: 'i2', name: 'Tomates', quantity: '1 kg', note: null, category: 'PRODUCE' },
+  { ...sampleItem, id: 'i3', name: 'Aguacates', quantity: '4', note: 'Que estén maduros', category: 'PRODUCE' },
+  { ...sampleItem, id: 'i4', name: 'Pan integral', quantity: null, note: null, category: 'BAKERY' },
+  { ...sampleItem, id: 'i5', name: 'Pilas AA', quantity: null, note: null, category: 'OTHER' },
+  { ...sampleItem, ...checkedBySofia, id: 'i6', name: 'Huevos', quantity: '1 docena', note: null, category: 'DAIRY' },
+  { ...sampleItem, ...checkedBySofia, id: 'i7', name: 'Detergente', quantity: null, note: null, category: 'CLEANING' }
 ];
