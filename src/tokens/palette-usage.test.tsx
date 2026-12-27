@@ -38,12 +38,14 @@ import { DevicesPage } from '../templates/homelab/DevicesPage/DevicesPage';
 import { AddMemberPage } from '../templates/homelab/AddMemberPage/AddMemberPage';
 import { MemberDetailPage } from '../templates/homelab/MemberDetailPage/MemberDetailPage';
 import { MembersPage } from '../templates/homelab/MembersPage/MembersPage';
+import { ShoppingListPage } from '../templates/homelab/ShoppingListPage/ShoppingListPage';
+import { ShoppingListsPage } from '../templates/homelab/ShoppingListsPage/ShoppingListsPage';
 import { AppShell } from '../templates/homelab/AppShell/AppShell';
 import { AuditLogPage } from '../templates/homelab/AuditLogPage/AuditLogPage';
 import { ChangePasswordRequiredPage } from '../templates/homelab/ChangePasswordRequiredPage/ChangePasswordRequiredPage';
 import { Avatar } from '../components/Avatar/Avatar';
 import { Sidebar } from '../components/Sidebar/Sidebar';
-import { adminPermissions, problem, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleUser } from '../templates/homelab/shared/fixtures';
+import { adminPermissions, problem, sampleAuditEvents, sampleAvatarUrl, sampleMe, sampleMembers, sampleSessions, sampleShoppingItems, sampleShoppingLists, sampleUser } from '../templates/homelab/shared/fixtures';
 
 // A member's calendar colour is their own hex, painted inline; in the guard it must be a palette colour.
 const paletteMember = { ...sampleUser, calendar_color: 'var(--color-pink-700)' };
@@ -135,6 +137,32 @@ const cases: [string, () => ReactElement][] = [
   )],
   ['Homelab MembersPage (can add, more pages, error)', () => (
     <MembersPage members={sampleMembers} memberHref={(id) => `#${id}`} canAddMember hasMore onLoadMore={() => {}} error={problem(400, 'INVALID_CURSOR')} />
+  )],
+  ['Homelab ShoppingListsPage (lists, more pages, notice, error)', () => (
+    <ShoppingListsPage user={sampleMe} lists={sampleShoppingLists} members={sampleMembers} listHref={(id) => `#${id}`} create={{ onSubmit: () => {} }} hasMore onLoadMore={() => {}} notice="Deleted" error={problem(503, 'SERVICE_UNAVAILABLE')} />
+  )],
+  ['Homelab ShoppingListPage (editing, errors, settings)', () => (
+    <ShoppingListPage
+      user={sampleMe}
+      list={sampleShoppingLists[0]}
+      items={sampleShoppingItems}
+      members={sampleMembers}
+      backHref="#"
+      onToggleItem={() => {}}
+      error={problem(404, 'NOT_FOUND')}
+      onDismissError={() => {}}
+      add={{ onSubmit: () => {}, error: problem(503, 'SERVICE_UNAVAILABLE'), failed: { name: 'Queso', quantity: '1' } }}
+      editing={{ itemId: 'i1', onEdit: () => {}, onCancel: () => {}, onSubmit: () => {}, onDelete: () => {}, error: problem(404, 'NOT_FOUND') }}
+      onClearChecked={() => {}}
+      settings={{ onSubmit: () => {}, onDelete: () => {}, saved: true }}
+    />
+  )],
+  ['Homelab ShoppingListPage (shopping mode, read-only, 404)', () => (
+    <div>
+      <ShoppingListPage user={sampleMe} list={sampleShoppingLists[0]} items={sampleShoppingItems} onToggleItem={() => {}} defaultShoppingMode />
+      <ShoppingListPage user={{ ...sampleMe, permissions: ['shopping.read'] }} list={sampleShoppingLists[0]} items={sampleShoppingItems} />
+      <ShoppingListPage user={sampleMe} loadError={problem(404, 'NOT_FOUND')} />
+    </div>
   )],
   ['Homelab AppShell (admin, current page)', () => (
     <ThemeProvider>

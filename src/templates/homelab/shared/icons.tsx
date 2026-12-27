@@ -13,3 +13,5 @@ export const MembersIcon = () => <Icon d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 
 export const AddMemberIcon = () => <Icon d="M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3.5 20a6.5 6.5 0 0 1 12.2-3.2M19 14v6M16 17h6" />;
 export const AuditIcon = () => <Icon d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6zM9 12l2 2 4-4" />;
 export const SignOutIcon = () => <Icon d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10" />;
+export const ShoppingIcon = () => <Icon d="M3 4h2.5l2.3 11h10l2.2-8H6.3M9.5 20.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM16.5 20.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" />;
+export const EditIcon = () => <Icon d="M4 20l1-4.5L16 4.5l3.5 3.5L8.5 19zM13.5 7l3.5 3.5" />;

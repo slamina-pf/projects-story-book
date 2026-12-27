@@ -5,14 +5,14 @@ import { ThemeProvider } from '../../../theme/ThemeProvider';
 import { sampleAdmin, sampleAdultMe, sampleAvatarUrl, sampleMe, sampleUser } from '../shared/fixtures';
 import { AppShell, type AppShellProps } from './AppShell';
 
-const renderShell = (props: Partial<AppShellProps> = {}) =>
-  render(
-    <ThemeProvider>
-      <AppShell user={sampleUser} onSignOut={vi.fn()} {...props}>
-        <main>Page body</main>
-      </AppShell>
-    </ThemeProvider>
-  );
+const shell = (props: Partial<AppShellProps> = {}) => (
+  <ThemeProvider>
+    <AppShell user={sampleUser} onSignOut={vi.fn()} {...props}>
+      <main>Page body</main>
+    </AppShell>
+  </ThemeProvider>
+);
+const renderShell = (props: Partial<AppShellProps> = {}) => render(shell(props));
 
 describe('AppShell', () => {
   beforeEach(() => {
@@ -44,6 +44,14 @@ describe('AppShell', () => {
     await expect.element(screen.getByRole('link', { name: 'Add member' })).toHaveAttribute('href', '/members/new');
     await expect.element(screen.getByRole('link', { name: 'Security log' })).toHaveAttribute('href', '/audit');
     await expect.element(screen.getByRole('link', { name: 'Security log' })).toHaveAttribute('aria-current', 'page');
+  });
+
+  test('links to Shopping for who has shopping.read', async () => {
+    const screen = await renderShell({ user: sampleAdultMe, current: 'shopping' });
+    await expect.element(screen.getByRole('link', { name: 'Shopping' })).toHaveAttribute('href', '/shopping');
+    await expect.element(screen.getByRole('link', { name: 'Shopping' })).toHaveAttribute('aria-current', 'page');
+    await screen.rerender(shell({ user: { ...sampleAdultMe, permissions: [] } }));
+    await expect.element(screen.getByRole('link', { name: 'Shopping' })).not.toBeInTheDocument();
   });
 
   test('permissions win over the role', async () => {

@@ -109,6 +109,13 @@ export { AuditLogPage } from './templates/homelab/AuditLogPage/AuditLogPage';
 export type { AuditLogPageProps } from './templates/homelab/AuditLogPage/AuditLogPage';
 export { MembersPage } from './templates/homelab/MembersPage/MembersPage';
 export type { MembersPageProps } from './templates/homelab/MembersPage/MembersPage';
+export { ShoppingListsPage } from './templates/homelab/ShoppingListsPage/ShoppingListsPage';
+export type { ShoppingListsPageProps, CreateListActions } from './templates/homelab/ShoppingListsPage/ShoppingListsPage';
+export { ShoppingListPage } from './templates/homelab/ShoppingListPage/ShoppingListPage';
+export type { ShoppingListPageProps } from './templates/homelab/ShoppingListPage/ShoppingListPage';
+export type { QuickAddActions } from './templates/homelab/ShoppingListPage/QuickAdd';
+export type { ItemEditingActions } from './templates/homelab/ShoppingListPage/ItemForm';
+export type { ListSettingsActions } from './templates/homelab/ShoppingListPage/ListSettings';
 export { AppShell } from './templates/homelab/AppShell/AppShell';
 export type { AppShellProps, AppShellPage, AppShellHrefs } from './templates/homelab/AppShell/AppShell';
 export type {
@@ -123,6 +130,14 @@ export type {
   AuditEventType,
   AuditEventFilters,
   Session,
+  Visibility,
+  ItemCategory,
+  ShoppingList,
+  ShoppingListCreate,
+  ShoppingListUpdate,
+  ShoppingItem,
+  ShoppingItemCreate,
+  ShoppingItemUpdate,
   Page,
   ApiProblem,
   ApiFieldError
